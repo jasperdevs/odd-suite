@@ -7,43 +7,43 @@
     "source": "https://github.com/jasperdevs/odd-snap",
     "site": "https://getoddsnap.com/",
     "open": null,
-    "version": "0.11.1",
+    "version": "0.11.2",
     "date": "2026-12-25",
     "files": [
       {
         "system": "linux",
         "chip": "arm64",
-        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.1/App-OddSnap-Linux-arm64.AppImage",
+        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.2/App-OddSnap-Linux-arm64.AppImage",
         "mb": 67.9
       },
       {
         "system": "linux",
         "chip": "x64",
-        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.1/App-OddSnap-Linux-x64.AppImage",
+        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.2/App-OddSnap-Linux-x64.AppImage",
         "mb": 72.5
       },
       {
         "system": "mac",
         "chip": "arm64",
-        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.1/App-OddSnap-Mac-arm64.dmg",
-        "mb": 74.4
+        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.2/App-OddSnap-Mac-arm64.dmg",
+        "mb": 74.6
       },
       {
         "system": "mac",
         "chip": "x64",
-        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.1/App-OddSnap-Mac-x64.dmg",
+        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.2/App-OddSnap-Mac-x64.dmg",
         "mb": 75.2
       },
       {
         "system": "windows",
         "chip": "arm64",
-        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.1/App-OddSnap-Setup-arm64.exe",
+        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.2/App-OddSnap-Setup-arm64.exe",
         "mb": 18.7
       },
       {
         "system": "windows",
         "chip": "x64",
-        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.1/App-OddSnap-Setup-x64.exe",
+        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.2/App-OddSnap-Setup-x64.exe",
         "mb": 19.0
       }
     ],
@@ -182,44 +182,44 @@
     "source": "https://github.com/jasperdevs/odd-uninstaller",
     "site": "https://jasperdevs.github.io/odd-uninstaller/",
     "open": null,
-    "version": "0.1.0",
+    "version": "0.3.1",
     "date": "2026-12-25",
     "files": [
       {
         "system": "linux",
         "chip": "arm64",
-        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.1.0/App-OddUninstaller-Linux-arm64.AppImage",
-        "mb": 46.7
+        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.3.1/App-OddUninstaller-Linux-arm64.AppImage",
+        "mb": 46.9
       },
       {
         "system": "linux",
         "chip": "x64",
-        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.1.0/App-OddUninstaller-Linux-x64.AppImage",
-        "mb": 48.9
+        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.3.1/App-OddUninstaller-Linux-x64.AppImage",
+        "mb": 49.0
       },
       {
         "system": "mac",
         "chip": "arm64",
-        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.1.0/App-OddUninstaller-Mac-arm64.dmg",
-        "mb": 50.4
+        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.3.1/App-OddUninstaller-Mac-arm64.dmg",
+        "mb": 50.5
       },
       {
         "system": "mac",
         "chip": "x64",
-        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.1.0/App-OddUninstaller-Mac-x64.dmg",
-        "mb": 52.9
+        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.3.1/App-OddUninstaller-Mac-x64.dmg",
+        "mb": 53.0
       },
       {
         "system": "windows",
         "chip": "arm64",
-        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.1.0/App-OddUninstaller-Setup-arm64.exe",
-        "mb": 8.7
-      },
-      {
-        "system": "windows",
-        "chip": "x64",
-        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.1.0/App-OddUninstaller-Setup-x64.exe",
+        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.3.1/App-OddUninstaller-Setup-arm64.exe",
         "mb": 8.8
+      },
+      {
+        "system": "windows",
+        "chip": "x64",
+        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.3.1/App-OddUninstaller-Setup-x64.exe",
+        "mb": 8.9
       }
     ],
     "speed": [
@@ -227,12 +227,12 @@
         "what": "Finding what belongs to Notepad++",
         "runs": [
           {
-            "name": "OddUninstaller 0.1.0",
-            "ms": 1400.0
+            "name": "OddUninstaller 0.2.0",
+            "ms": 700.0
           },
           {
             "name": "Bulk Crap Uninstaller 6.3",
-            "ms": 30700.0
+            "ms": 24200.0
           }
         ],
         "how": "Measured on December 25, 2026, on a clean GitHub machine with 4 processors, Windows Server 2025, and 62 apps. The middle of 7 runs. Bulk Crap Uninstaller does more in that time. It also searches all drives for programs that have no uninstaller.",
