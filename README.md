@@ -32,6 +32,7 @@ OddSuite is not an app. It is what the apps share:
 |---|---|
 | [`design/`](design/README.md) | How the apps, websites, logos, and texts look and sound, with a script that checks a logo |
 | [`font/`](font/README.md) | Oddface, the family's typeface, and the names set in it |
+| [`core/`](core/README.md) | The Rust start for every app: the border to C#, and what several apps need |
 | [`logos/`](logos) | The logo of every app |
 | [`site/`](site) | The website |
 | [`data/`](data) | Which apps there are, and how far they are |
