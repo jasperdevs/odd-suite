@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { chipNames, coming, family, listed, released, repo, states, systemNames, systems, useHere, type OddApp } from "../data";
+import { chipNames, colors, coming, family, listed, released, names, repo, states, systemNames, systems, useHere, type OddApp } from "../data";
 import Field from "../components/Field";
 import { ArrowIcon, DownloadIcon, GitHubIcon, systemIcons } from "../components/Icons";
 import { AppLinks, Lights, Name, Shape, Tile, Title, useSeen } from "../components/Parts";
@@ -19,7 +19,7 @@ export function DownloadButton({ app }: { app: OddApp }) {
 function Card({ app }: { app: OddApp }) {
   const [ref, seen] = useSeen<HTMLElement>();
   return (
-    <article ref={ref}>
+    <article ref={ref} data-app={app.name}>
       <div className="picture"><Shape of={app.repo} /><Scene of={app.repo} playing={seen} /></div>
       <div className="words">
         <h3><Tile of={app.repo} />{app.name}</h3>
@@ -42,15 +42,15 @@ const facts: { title: string; text: string; picture: ReactNode }[] = [
   { title: "One job each", text: "Take the apps you need and leave the rest. None of them needs another.", picture: <One /> },
 ];
 
-const Square = ({ children }: { children: ReactNode }) => <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#0b2fb8" d="M0 0h100v100H0z" />{children}</svg>;
+const Square = ({ children }: { children: ReactNode }) => <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M0 0h100v100H0z" />{children}</svg>;
 const Pane = ({ x, y, w = 14, h = 14, className, fill = "#fff", i = 0 }: { x: number; y: number; w?: number; h?: number; className?: string; fill?: string; i?: number }) => <rect x={x} y={y} width={w} height={h} rx="3.500" fill={fill} className={className} style={{ animationDelay: `${i * 0.12}s` }} />;
 /* The pictures of the facts are made of windows as well. */
 function Beat() { return <Square><g className="beat">{["01100110", "11111111", "11111111", "01111110", "00111100", "00011000"].flatMap((r, y) => [...r].map((c, x) => c === "1" && <Pane key={`${x} ${y}`} x={16 + x * 8.700} y={24 + y * 8.700} w={7} h={7} />))}</g></Square>; }
-function Code() { return <Square>{[[18, 38, 0], [30, 22, 12], [24, 46, 12], [36, 28, 24], [18, 34, 0]].map(([w, w2, x], i) => <g key={i}><Pane x={18 + x} y={20 + i * 13} w={w * 0.6} h={7} fill="#8ea6ff" className="write" i={i * 2} /><Pane x={18 + x + w * 0.6 + 5} y={20 + i * 13} w={w2 * 0.7} h={7} className="write" i={i * 2 + 1} /></g>)}</Square>; }
-function Nobody() { return <Square><g fill="#5b7cf2"><circle cx="50" cy="38" r="15" /><path d="M22 80a28 24 0 0 1 56 0Z" /></g><path className="strike" pathLength={1} d="M20 20 80 80" stroke="#fff" strokeWidth="9" strokeLinecap="round" /></Square>; }
-function Monitor() { return <Square><rect x="16" y="20" width="68" height="48" rx="7" fill="#1b44d2" stroke="#fff" strokeWidth="5" /><path d="M50 68v12M34 81h32" stroke="#fff" strokeWidth="5" strokeLinecap="round" />{[0, 1, 2].map((i) => <Pane key={i} x={27 + i * 17} y={37} className="hop" i={i * 2} />)}</Square>; }
-function Homes() { return <Square>{([[20, 3], [38, 9], [56, 14]] as const).map(([y, r], i) => <rect key={i} x={22} y={y} width="56" height="13" rx={r / 2} fill={["#fff", "#8ea6ff", "#c3d0ff"][i]} className="hop" style={{ animationDelay: `${i * 0.24}s` }} />)}</Square>; }
-function One() { return <Square>{Array.from({ length: 9 }, (_, i) => <Pane key={i} x={20 + (i % 3) * 22} y={20 + Math.floor(i / 3) * 22} w={16} h={16} fill={i === 4 ? "#fff" : "#1b44d2"} className={i === 4 ? "blink-on" : undefined} />)}</Square>; }
+function Code() { return <Square>{[[18, 38, 0], [30, 22, 12], [24, 46, 12], [36, 28, 24], [18, 34, 0]].map(([w, w2, x], i) => <g key={i}><Pane x={18 + x} y={20 + i * 13} w={w * 0.6} h={7} fill="var(--brand-pale)" className="write" i={i * 2} /><Pane x={18 + x + w * 0.6 + 5} y={20 + i * 13} w={w2 * 0.7} h={7} className="write" i={i * 2 + 1} /></g>)}</Square>; }
+function Nobody() { return <Square><g fill="var(--brand-pale)"><circle cx="50" cy="38" r="15" /><path d="M22 80a28 24 0 0 1 56 0Z" /></g><path className="strike" pathLength={1} d="M20 20 80 80" stroke="#fff" strokeWidth="9" strokeLinecap="round" /></Square>; }
+function Monitor() { return <Square><rect x="16" y="20" width="68" height="48" rx="7" fill="none" stroke="#fff" strokeWidth="5" /><path d="M50 68v12M34 81h32" stroke="#fff" strokeWidth="5" strokeLinecap="round" />{[0, 1, 2].map((i) => <Pane key={i} x={27 + i * 17} y={37} className="hop" i={i * 2} />)}</Square>; }
+function Homes() { return <Square>{([[20, 3], [38, 9], [56, 14]] as const).map(([y, r], i) => <rect key={i} x={22} y={y} width="56" height="13" rx={r / 2} fill={["#fff", "var(--brand-pale)", "var(--brand-soft)"][i]} className="hop" style={{ animationDelay: `${i * 0.24}s` }} />)}</Square>; }
+function One() { return <Square>{Array.from({ length: 9 }, (_, i) => <Pane key={i} x={20 + (i % 3) * 22} y={20 + Math.floor(i / 3) * 22} w={16} h={16} fill={colors[family[i % family.length].name].color} className="blink-on" i={i * 3} />)}</Square>; }
 
 const questions: [string, ReactNode][] = [
   ["What's so odd about them?", "Most apps get more every year: more buttons, more accounts, more ads. These stay small and do one job, which is odd."],
@@ -64,10 +64,11 @@ const questions: [string, ReactNode][] = [
 ];
 
 export default function Home() {
+  const [at, setAt] = useState(0);
   const [strip, moving] = useSeen<HTMLDivElement>();
   return (
     <>
-      <section className="hero on-blue">
+      <section className="hero on-color" data-app={family[at].name}>
         <div className="ground" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="bursts" aria-hidden="true"><Lights /><Lights /></div>
         <div className="hero-text">
@@ -80,7 +81,7 @@ export default function Home() {
           </div>
           <ul className="systems">{systems.map((s) => <li key={s}>{systemIcons[s]}{systemNames[s]}</li>)}</ul>
         </div>
-        <Stage />
+        <Stage at={at} setAt={setAt} />
         <p className="so-far">{released.length > 0 && <>{listed(released.map((a) => a.name))} {released.length > 1 ? "are" : "is"} here. </>}{coming.length > 0 && <>{coming.length} more {coming.length > 1 ? "are" : "is"} in the works.</>}</p>
       </section>
 
@@ -99,16 +100,16 @@ export default function Home() {
       </div>
 
       <div ref={strip} className={`strip ${moving ? "" : "unseen"}`} aria-hidden="true">
-        <div>{[0, 1].map((n) => <span key={n}>{["OddSuite", ...family.map((a) => a.name)].map((name) => <Name key={name} of={name} />)}</span>)}</div>
+        <div>{[0, 1].map((n) => <span key={n}>{names.map((name) => <i key={name} data-app={name}><Name of={name} /></i>)}</span>)}</div>
       </div>
 
       <section className="wrap section">
         <Title>Made from the same parts</Title>
         <div className="two">
           <Link to="/design/" className="big-card">
-            <div className="swatches" aria-hidden="true">{["#08228a", "#0b2fb8", "#1b44d2", "#5b7cf2", "#8ea6ff", "#c3d0ff", "#fff"].map((c) => <i key={c} style={{ background: c }} />)}</div>
+            <div className="swatches" aria-hidden="true">{names.map((name) => <i key={name} style={{ background: colors[name].color }} />)}</div>
             <h3>Design <ArrowIcon /></h3>
-            <p>One blue, one kind of logo, and short sentences. The whole look is written down for everyone.</p>
+            <p>One kind of logo, a color for every app, and short sentences. The whole look is written down for everyone.</p>
           </Link>
           <Link to="/font/" className="big-card">
             <div className="font-picture" aria-hidden="true">Oddface</div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { family, states } from "../data";
 import { PauseIcon, PlayIcon } from "./Icons";
 import { Name, Tile } from "./Parts";
@@ -6,9 +6,8 @@ import { Scene } from "./Scenes";
 
 const ROUND = 7000; // one round of a scene
 
-/** All apps on one stage. Each shows what it does, then the next one comes. A click on a tile, or an arrow key, picks one. */
-export default function Stage() {
-  const [at, setAt] = useState(0);
+/** All apps on one stage, which takes the color of the one that is shown. Each shows what it does, then the next one comes. A click on a tile, or an arrow key, picks one. */
+export default function Stage({ at, setAt }: { at: number; setAt: Dispatch<SetStateAction<number>> }) {
   const [playing, setPlaying] = useState(false);
   const [round, setRound] = useState(0);
   const [waiting, setWaiting] = useState(false);
@@ -26,7 +25,7 @@ export default function Stage() {
     if (!playing || waiting) return;
     const next = setTimeout(() => { setAt((now) => (now + 1) % family.length); setRound((now) => now + 1); }, ROUND);
     return () => clearTimeout(next);
-  }, [playing, waiting, round]);
+  }, [playing, waiting, round, setAt]);
 
   const pick = (index: number, focus = false) => {
     const now = (index + family.length) % family.length;

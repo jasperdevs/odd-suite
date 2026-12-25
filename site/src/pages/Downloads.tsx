@@ -6,11 +6,11 @@ const day = (date: string) => new Date(date).toLocaleDateString("en-US", { year:
 
 function Released({ app }: { app: OddApp }) {
   const { system: here, chip } = useHere();
-  // The visitor's system comes first, and its file gets the blue button. Nobody knows a Mac's chip, so there it is both.
+  // The visitor's system comes first, and its file gets the full button. Nobody knows a Mac's chip, so there it is both.
   const order = [...systems].sort((a, b) => Number(b === here) - Number(a === here));
   const fits = (file: Program) => file.system === here && (here === "mac" || file.chip === chip);
   return (
-    <section className="release" id={app.repo}>
+    <section className="release" id={app.repo} data-app={app.name}>
       <h2><Tile of={app.repo} />{app.name}<small>{app.version}, {day(app.date!)}</small></h2>
       <p className="quiet">{app.about}</p>
       <div className="release-systems">
@@ -44,7 +44,7 @@ export default function Downloads() {
           <p className="quiet">These have no release, so there is nothing to download. You can follow them on GitHub.</p>
           <ul className="waiting">
             {coming.map((app) => (
-              <li key={app.repo} id={app.repo}>
+              <li key={app.repo} id={app.repo} data-app={app.name}>
                 <Tile of={app.repo} />
                 <div><h3>{app.name}</h3><p>{app.about}</p></div>
                 <span className="state">{states[app.state]}</span>

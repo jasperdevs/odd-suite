@@ -1,8 +1,11 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { colors, family } from "../data";
 
 const SIZE = 64;
+const DARK = [34, 36, 43];
+const lights = family.map((app) => [1, 3, 5].map((i) => parseInt(colors[app.name].pale.slice(i, i + 2), 16)));
 
-/** A wall of dark windows. The pointer turns on the light in them, and a click sends it out to all sides. */
+/** A wall of dark windows, one color for every app. The pointer turns on the light in them, and a click sends it out to all sides. */
 export default function Field({ children }: { children: ReactNode }) {
   const place = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -17,8 +20,8 @@ export default function Field({ children }: { children: ReactNode }) {
       const k = board.width / section.clientWidth, side = section.clientWidth / columns;
       for (let i = 0; i < light.length; i++) {
         const x = (i % columns) * side, y = Math.floor(i / columns) * side, on = light[i];
-        // From #1b44d2 on #0b2fb8 to white.
-        pen.fillStyle = on > 0.01 ? `rgb(${27 + 228 * on} ${68 + 187 * on} ${210 + 45 * on})` : "#1539c6";
+        const color = lights[(i * 7 + Math.floor(i / columns) * 4) % lights.length];
+        pen.fillStyle = `rgb(${DARK.map((dark, c) => dark + (color[c] - dark) * on).join(" ")})`;
         pen.beginPath();
         pen.roundRect((x + 5) * k, (y + 5) * k, (side - 10) * k, (side - 10) * k, 10 * k);
         pen.fill();
@@ -70,7 +73,7 @@ export default function Field({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <section ref={place} className="last on-blue">
+    <section ref={place} className="last on-color">
       <canvas ref={canvas} aria-hidden="true" />
       <div>{children}</div>
     </section>

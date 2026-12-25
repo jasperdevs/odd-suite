@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { shapes, wordmarks, type OddApp } from "../data";
+import { colorOf, family, shapes, wordmarks, type OddApp } from "../data";
 
 /** The logo of an app on its tile. */
 export const Tile = ({ of, className = "" }: { of: string; className?: string }) => (
-  <svg className={`tile ${className}`} viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="232" fill="#0b2fb8" /><path fill="#fff" fillRule="evenodd" d={shapes[of]} /></svg>
+  <svg className={`tile ${className}`} viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="232" fill={colorOf(of)} /><path fill="#fff" fillRule="evenodd" d={shapes[of]} /></svg>
 );
 
 /** Only the shape of a logo, in the color of the text around it. */
@@ -42,10 +42,10 @@ export function Title({ children }: { children: ReactNode }) {
   return <h2 ref={ref} className={seen ? "title seen" : "title"}><span>{children}</span></h2>;
 }
 
-/** Pictures made of windows with and without light. A # is lit, the rest is dark. */
+/** Pictures made of windows with and without light. A # is lit, a number is lit in the color of that app, the rest is dark. */
 export const pictures = {
   downloads: ["..............", "......##......", "......##......", "....######....", ".....####.....", "......##......", "...########..."],
-  design: ["..............", "..##..##..##..", "..##..##..##..", "..............", "..##..##..##..", "..##..##..##..", ".............."],
+  design: ["..............", ".00.11.22.33..", ".00.11.22.33..", "..............", ".44.55.66.77..", ".44.55.66.77..", ".............."],
   font: ["....###.......", "...#...#......", "...#...#.####.", "...#####.#..#.", "...#...#.#..#.", "...#...#.####.", ".............."],
   donate: ["....##..##....", "...########...", "...########...", "....######....", ".....####.....", "......##......", ".............."],
   privacy: [".....####.....", "....##..##....", "....##..##....", "...########...", "...###..###...", "...###..###...", "...########..."],
@@ -56,7 +56,7 @@ export function Windows({ picture }: { picture: keyof typeof pictures }) {
   const [ref, seen] = useSeen<HTMLDivElement>();
   return (
     <div ref={ref} className={`windows ${seen ? "" : "unseen"}`} aria-hidden="true">
-      {pictures[picture].flatMap((row, y) => [...row].map((c, x) => <i key={`${x} ${y}`} className={c === "#" ? "lit" : ""} style={{ "--d": `${((x + y * 0.8) * 0.09).toFixed(2)}s` } as CSSProperties} />))}
+      {pictures[picture].flatMap((row, y) => [...row].map((c, x) => <i key={`${x} ${y}`} className={c === "." ? "" : "lit"} data-app={family[Number(c)]?.name} style={{ "--d": `${((x + y * 0.8) * 0.09).toFixed(2)}s` } as CSSProperties} />))}
     </div>
   );
 }

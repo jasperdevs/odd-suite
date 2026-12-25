@@ -40,7 +40,7 @@ save(".nojekyll", "");
 save("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${address}sitemap.xml\n`);
 save("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(pages).map((p) => `  <url><loc>${at(p)}</loc></url>`).join("\n")}\n</urlset>\n`);
 save("site.webmanifest", JSON.stringify({
-  name: "OddSuite", description: pages["/"].about, start_url: new URL(address).pathname, display: "browser", theme_color: "#0b2fb8", background_color: "#0b2fb8",
+  name: "OddSuite", description: pages["/"].about, start_url: new URL(address).pathname, display: "browser", theme_color: "#15161a", background_color: "#15161a",
   icons: [192, 512].map((s) => ({ src: `assets/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png" })),
 }, null, 2));
 const state = { released: (a) => `released, version ${a.version}`, works: () => "in the works, no download yet", coming: () => "coming, no download yet" };

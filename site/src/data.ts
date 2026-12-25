@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import list from "../../data/family.json";
+import tokens from "../../design/tokens.json";
 import where from "../address.json";
 
 export const address = where.address;
@@ -20,6 +21,12 @@ export const states: Record<State, string> = { released: "Released", works: "In 
 export const systems: System[] = ["windows", "mac", "linux"];
 export const systemNames: Record<System, string> = { windows: "Windows", mac: "Mac", linux: "Linux" };
 export const chipNames = (system: System, chip: string) => (system === "mac" ? (chip === "arm64" ? "Apple silicon" : "Intel") : chip === "arm64" ? "Arm64" : "x64");
+
+/** The color of every app. In the page itself data-app="OddZip" is enough, see design/color.md. */
+export const colors: Record<string, { color: string; pale: string }> = tokens.apps;
+export const names = [...family.map((app) => app.name), "OddSuite"];
+const nameOf = Object.fromEntries([...family.map((app) => [app.repo, app.name]), ["odd-suite", "OddSuite"]]);
+export const colorOf = (repo: string) => colors[nameOf[repo]].color;
 
 /** The shape of each logo without its tile, on a square of 1024. */
 const files = import.meta.glob<string>("../../logos/*.svg", { query: "?raw", import: "default", eager: true });

@@ -73,11 +73,12 @@ def update_logo(app):
         if not logo.lines and svg.count(b"<path") == 1:          # only the shape, without a tile: put it on one
             open(temp, "wb").write(re.sub(rb'fill="(#\w+|currentColor)"', b"", svg).replace(b"<path", b'<path fill="#fff"'))
             logo = L.Logo(temp)
-            points = [p for l in logo.lines for p in l]
+        points = [p for l in logo.lines for p in l]
+        if points:                                               # too close to the edge, or drawn without a tile: make it fit
             x0, x1, y0, y1 = (f(p[i] for p in points) for i in (0, 1) for f in (min, max))
-            k = min(816 / (x1 - x0), 816 / (y1 - y0))
-            logo.lines = [[((x - (x0 + x1) / 2) * k + 512, (y - (y0 + y1) / 2) * k + 512) for x, y in l] for l in logo.lines]
-            open(temp, "w").write(L.logo_svg(L.path_of(logo), color))
+            if min(x0, y0, L.TILE - x1, L.TILE - y1) < 92 or logo.ground is None:
+                k = min(816 / (x1 - x0), 816 / (y1 - y0))
+                logo.lines = [[((x - (x0 + x1) / 2) * k + 512, (y - (y0 + y1) / 2) * k + 512) for x, y in l] for l in logo.lines]
         d = L.path_of(logo)
         if not d: return print(f"  {app['name']}: no white shape in its logo")
         open(temp, "w").write(L.logo_svg(d, color))         # always on the tile of the family, in the app's own color

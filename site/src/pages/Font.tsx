@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import otf from "../../../font/Oddface-Regular.otf?url";
 import ttf from "../../../font/Oddface-Regular.ttf?url";
 import woff2 from "../../../font/Oddface-Regular.woff2?url";
-import { family, repo } from "../data";
+import { colors, names, repo } from "../data";
 import { Name, PageHeader, Title } from "../components/Parts";
 import { DownloadIcon } from "../components/Icons";
 
@@ -12,7 +12,7 @@ const rows = ["ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz", "01234
 export default function Font() {
   const [text, setText] = useState(samples[0]);
   const [size, setSize] = useState(112);
-  const [ground, setGround] = useState<"blue" | "paper">("blue");
+  const [ground, setGround] = useState<string | null>("OddSnap");
   const [letter, setLetter] = useState("d");
   const field = useRef<HTMLTextAreaElement>(null);
 
@@ -37,12 +37,12 @@ export default function Font() {
 
       <section className="section try-section">
         <Title>Try it</Title>
-        <div className={`try ${ground === "blue" ? "blue on-blue" : ""}`} style={{ "--try": `${size}px` } as CSSProperties}>
+        <div className={`try ${ground ? "full on-color" : ""}`} data-app={ground ?? undefined} style={{ "--try": `${size}px` } as CSSProperties}>
           <textarea ref={field} rows={1} value={text} onChange={(e) => setText(e.target.value)} aria-label="Your own text in Oddface" spellCheck={false} placeholder="Type something" />
         </div>
         <div className="try-tools">
           <label>Size <input type="range" min={24} max={220} value={size} onChange={(e) => setSize(Number(e.target.value))} /> <output>{size} px</output></label>
-          <button type="button" className="button" onClick={() => setGround(ground === "blue" ? "paper" : "blue")}>{ground === "blue" ? "On paper" : "On blue"}</button>
+          <div className="grounds" role="group" aria-label="Color">{[...names, null].map((name) => <button key={name ?? "paper"} type="button" aria-pressed={name === ground} aria-label={name ? `The color of ${name}` : "Paper"} title={name ?? "Paper"} onClick={() => setGround(name)} style={{ background: name ? colors[name].color : "var(--band)" }} />)}</div>
           <div className="samples">{samples.map((s) => <button key={s} type="button" aria-pressed={s === text} onClick={() => setText(s)}>{s}</button>)}</div>
         </div>
       </section>
@@ -61,7 +61,7 @@ export default function Font() {
       <section className="section">
         <Title>The names</Title>
         <p className="lead">The logo of an app is the O of its name. You find these as SVG <a href={`${repo}/tree/main/font/wordmarks`}>on GitHub</a>.</p>
-        <div className="names">{["OddSuite", ...family.map((a) => a.name)].map((name) => <Name key={name} of={name} />)}</div>
+        <div className="names">{names.map((name) => <i key={name} data-app={name}><Name of={name} /></i>)}</div>
       </section>
 
       <section className="section split">
