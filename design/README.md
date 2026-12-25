@@ -6,7 +6,7 @@ This is how every app, website, and logo of the family looks and speaks. It was 
 
 ![OddSnap's Settings on Windows, macOS, and Linux](img/app-three.webp)
 
-![The ten logos in their colors](img/logo-family.svg)
+![The eleven logos in their colors](img/logo-family.svg)
 
 ## In twelve lines
 
@@ -19,7 +19,7 @@ This is how every app, website, and logo of the family looks and speaks. It was 
 7. On the website things spring. In the app they are short and still.
 8. Short sentences, everyday words, what you do and what happens. A joke only about ourselves.
 9. Only true things: no made-up numbers, reviews, or downloads.
-10. What works in the window also works from the command line.
+10. What works in the window also works from the command line. OddKeys, which runs in the browser, is the exception.
 11. Each app has one movement of its own, and uses it everywhere on its site.
 12. Every picture shows the app on a Mac, dark, with a plain grey sidebar, on its own color.
 
@@ -63,6 +63,7 @@ One word, two capitals. Each has its color, and [color.md](color.md) has the sha
 | OddVoice | purple | `#6d28c9` |
 | OddExplorer | teal | `#067a94` |
 | OddDownloader | pink | `#c81e78` |
+| OddKeys | black | `#14171a` |
 | OddSuite, for all of them | black | `#15161a` |
 
 ## Is it finished?

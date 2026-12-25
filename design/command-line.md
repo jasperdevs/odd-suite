@@ -6,7 +6,7 @@ OddSnap started it: `OddSnap.exe capture`, `text`, `pin a.png`. One everyday wor
 
 ## Names
 
-One command per app, its name in small letters: `oddconverter`, `oddpdfs`, `oddclipboard`, `oddzip`, `odduninstaller`, `oddvoice`, `oddexplorer`, `odddownloader`. No short forms such as `oz`, because nobody guesses them.
+One command per app, its name in small letters: `oddconverter`, `oddpdfs`, `oddclipboard`, `oddzip`, `odduninstaller`, `oddvoice`, `oddexplorer`, `odddownloader`. OddKeys runs in the browser and has none. No short forms such as `oz`, because nobody guesses them.
 
 - **A command is a verb the person would say:** `oddzip pack holiday`, `oddpdfs merge a.pdf b.pdf -o all.pdf`. A list may be a noun: `odduninstaller history`.
 - **The word is the one in the window.** If the button says "Black out", the command is `black-out`.

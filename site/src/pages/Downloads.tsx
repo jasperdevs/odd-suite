@@ -1,5 +1,6 @@
-import { chipNames, coming, released, states, systemNames, systems, useHere, type OddApp, type Program } from "../data";
+import { chipNames, coming, released, states, systemNames, systems, useHere, web, type OddApp, type Program } from "../data";
 import { AppLinks, PageHeader, Tile } from "../components/Parts";
+import { OpenButton } from "./Home";
 import { DownloadIcon, systemIcons } from "../components/Icons";
 
 const day = (date: string) => new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
@@ -36,8 +37,16 @@ function Released({ app }: { app: OddApp }) {
 export default function Downloads() {
   return (
     <div className="wrap">
-      <PageHeader title="Downloads" picture="downloads">Every app is free, for Windows, Mac, and Linux.</PageHeader>
+      <PageHeader title="Downloads" picture="downloads">Every app is free, for Windows, Mac, Linux, and your browser.</PageHeader>
       {released.map((app) => <Released key={app.repo} app={app} />)}
+      {web.map((app) => (
+        <section className="release" key={app.repo} id={app.repo} data-app={app.name}>
+          <h2><Tile of={app.repo} />{app.name}</h2>
+          <p className="quiet">{app.about} There is nothing to install.</p>
+          <div className="get open-it"><OpenButton app={app} /></div>
+          <p className="more-links"><AppLinks app={app} /></p>
+        </section>
+      ))}
       {coming.length > 0 && (
         <section className="release">
           <h2>Not here yet</h2>

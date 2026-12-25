@@ -9,19 +9,22 @@ export const discord = "https://discord.gg/SbqR2C2wBC";
 export const guide = `${repo}/blob/main/design`;
 
 export type System = "windows" | "mac" | "linux";
-export type State = "released" | "works" | "coming";
+export type State = "released" | "web" | "works" | "coming";
 export interface Program { system: System; chip: "x64" | "arm64"; url: string; mb: number }
 /** One measurement: the app first, then what it was measured against. Read from docs-internal/SPEED.md of the app. */
 export interface Speed { what: string; runs: { name: string; ms: number }[]; how: string; source: string }
-export interface OddApp { name: string; repo: string; about: string; speed: Speed[]; state: State; source: string | null; site: string | null; version: string | null; date: string | null; files: Program[]; stars: number }
+export interface OddApp { name: string; repo: string; about: string; speed: Speed[]; state: State; source: string | null; site: string | null; open: string | null; version: string | null; date: string | null; files: Program[]; stars: number }
 
 /** Made by scripts/update.py from what GitHub says. The README uses the same file. */
 export const family = list as OddApp[];
 export const released = family.filter((app) => app.state === "released");
-export const coming = family.filter((app) => app.state !== "released");
+/** These run in the browser, so there is nothing to download. */
+export const web = family.filter((app) => app.state === "web");
+export const here = [...released, ...web];
+export const coming = family.filter((app) => !here.includes(app));
 /** The apps that have measured how fast they are. */
 export const fast = family.filter((app) => app.speed.length > 0);
-export const states: Record<State, string> = { released: "Released", works: "In the works", coming: "Coming" };
+export const states: Record<State, string> = { released: "Released", web: "In your browser", works: "In the works", coming: "Coming" };
 
 export const systems: System[] = ["windows", "mac", "linux"];
 export const systemNames: Record<System, string> = { windows: "Windows", mac: "Mac", linux: "Linux" };
@@ -59,7 +62,7 @@ export function useHere() {
 const what = "Small free apps for Windows, Mac, and Linux that each do one job. Open source, no account, and they work on your own computer.";
 export const pages: Record<string, { title: string; about: string }> = {
   "/": { title: "OddSuite - free apps for Windows, Mac, and Linux", about: what },
-  "/downloads": { title: "Downloads - OddSuite", about: "Every Odd app that is released, for Windows, Mac, and Linux, and what is in the works." },
+  "/downloads": { title: "Downloads - OddSuite", about: "Every Odd app that you can use now, for Windows, Mac, Linux, and your browser, and what is in the works." },
   "/design": { title: "Design - OddSuite", about: "How the Odd apps, their websites, and their logos look and speak: colors, sizes, words, and the rules of the logo." },
   "/font": { title: "Oddface, the font - OddSuite", about: "Oddface is the typeface of the Odd family: heavy, square, and a little uneven. Try it here. It is free under the SIL Open Font License." },
   "/donate": { title: "Donate - OddSuite", about: "The Odd apps are free, and donations help keep them that way." },

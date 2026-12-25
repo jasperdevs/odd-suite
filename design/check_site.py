@@ -3,7 +3,7 @@
 Opens the pages in a browser that nobody sees, 1280, 390 and 320 wide, and says
 - which heading or big number isn't Oddface 400 without letter spacing, and which language should not have it
 - which heading is wider than its column
-- what is in the menu besides Downloads, Donate, Discord, GitHub, or is missing there
+- what is in the menu besides Downloads, Donate, Discord, GitHub, or is missing there (an app that runs in the browser has no Downloads)
 - whether all-three.webp is there, in 1600 x 827 (or 2400 x 1240 for sharp screens), on the app's color
 - which part of a page and which picture has the color of another app
 - in which picture a Mac window has a colored sidebar or toolbar (it looks beside the three buttons of the window)
@@ -30,8 +30,11 @@ GROUNDS = {
     "OddVoice": ["#6d28c9", "#51079f", "#7c3ddc"],
     "OddExplorer": ["#067a94", "#02586c", "#18819c"],
     "OddDownloader": ["#c81e78", "#980058", "#d63084"],
+    "OddKeys": ["#14171a", "#000000", "#2a2f35"],
     "OddSuite": ["#15161a", "#000000", "#272930"],
 }
+BLACK = ("OddKeys", "OddSuite")
+IN_BROWSER = ("OddKeys",)     # nothing to install, so no Downloads and no picture of the three systems
 WIDTHS = (1280, 390, 320)
 NOT_IN_ODDFACE = ("ar", "bg", "el", "he", "hi", "ja", "ko", "ru", "th", "uk", "zh")
 
@@ -181,8 +184,9 @@ class Check:
         self.app = next((known[h.lower()] for h in hints if h.lower() in known), None)
         if not self.app: sys.exit("Which app is this? Add <html data-app=\"OddZip\">, see design/color.md.")
         if self.app != "OddSnap" and app[0] != self.app: self.fault(f'<html data-app="{self.app}"> is missing, so the page has no color of its own')
+        right = ["Downloads"] * (self.app not in IN_BROWSER) + ["Donate", "Discord", "GitHub"]
         for width, menu in menus.items():
-            if menu != ["Downloads", "Donate", "Discord", "GitHub"]: self.fault(f"the menu at {width} is {', '.join(menu) or 'empty'}. It has to be Downloads, Donate, Discord, GitHub")
+            if menu != right: self.fault(f"the menu at {width} is {', '.join(menu) or 'empty'}. It has to be {', '.join(right)}")
         names = list(dict.fromkeys([""] + [l[len(home):] for l in links if l.startswith(home) and not re.search(r"\.\w+$", l)]))
         other = [n for n in names if re.match(r"^[a-z]{2}(-[a-z]+)?/", n)]
         # Every page in English, and the first one in every other language.
@@ -216,7 +220,7 @@ class Check:
             b.close()
         return pictures
 
-    def grounds(self): return {n: c for n, c in GROUNDS.items() if n != "OddSuite"}     # black and white are everywhere
+    def grounds(self): return {n: c for n, c in GROUNDS.items() if n not in BLACK or n == self.app}     # black and white are everywhere
 
     def look_at_pictures(self, urls):
         # The app's own folder, or where OddSnap has it.
@@ -227,7 +231,9 @@ class Check:
         for f in found:
             name = f["url"][len(self.base):]
             if f["url"] == three:
-                if f.get("broken"): self.fault("all-three.webp is missing"); continue
+                if f.get("broken"):
+                    if self.app not in IN_BROWSER: self.fault("all-three.webp is missing")
+                    continue
                 if (f["width"], f["height"]) not in ((1600, 827), (2400, 1240), (2400, 1241)): self.fault(f"all-three.webp is {f['width']} x {f['height']}, not 1600 x 827")
                 if f["app"] is None: self.fault("all-three.webp does not have the color of the app all around it")
             if f.get("tinted"): self.fault("a Mac window with a colored sidebar or toolbar. It has to be plain grey, #26272B", name)

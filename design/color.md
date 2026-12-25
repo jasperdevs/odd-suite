@@ -2,7 +2,7 @@
 
 Every app has its own color. The tile, the white burst, the font, and the layout are the same for all, so you know the family by its shapes and the app by its color.
 
-![The ten logos in their colors](img/logo-family.svg)
+![The eleven logos in their colors](img/logo-family.svg)
 
 The numbers are in [`tokens.json`](tokens.json) under `apps`. [`tokens.css`](tokens.css) and [`tokens.xaml`](tokens.xaml) are made from it: use those, and never type a color into your code.
 
@@ -21,6 +21,7 @@ The numbers are in [`tokens.json`](tokens.json) under `apps`. [`tokens.css`](tok
 | `band`, `raised`, `raisedOnBand` | grounds in the light, with a breath of the color |
 
 - **One app, one color.** On the site of OddZip nothing is blue. The color of another app shows up only in that app's own logo or card.
+- **OddKeys is the one exception.** It is black and white like the keys of a piano, so it is nearly as black as OddSuite. Between the two only the hole makes the difference. No other app may be black.
 - White, black, and the greys are the same for all. No gradients. Shadow only under a picture on the color.
 - `#ff5a4f` is for one small detail, such as a recording dot in a picture. Not for buttons, and never two on a page. OddPDFs and OddConverter take white for it.
 - `python design/build.py --check` measures the contrast of every pair of text and ground above. All have 4.5.

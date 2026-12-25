@@ -100,6 +100,8 @@ A new app may start with 1, 2, 5, 9, and 10. Fewer parts that are good beat ten 
 
 **Without a release:** the first button says "Coming soon" and does nothing else: `<button disabled>`, not a link. The second is still GitHub. No third button, no "Follow us", no date. The Downloads page is there and says the same, with the systems it will run on.
 
+**An app that runs in the browser**, such as OddKeys, has nothing to download. The first button says "Open OddKeys" and leads to the app, and the menu has only Donate, Discord, and GitHub. There is no Downloads page and no picture of the three systems. Its pictures show the page without a browser around it. This website follows the rules here. In the app, once something has to be learned or done, the screen is quiet.
+
 ## The download button
 
 It knows the visitor's system.

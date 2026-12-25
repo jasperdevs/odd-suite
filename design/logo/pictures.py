@@ -124,13 +124,13 @@ def small():
 
 
 def family():
-    """The ten logos in their colors, from ../../logos."""
+    """The eleven logos in their colors, from ../../logos."""
     body = ""
     for i, (name, (color, _)) in enumerate(L.COLORS.items()):
-        x, y = 40 + i % 5 * 290, 40 + i // 5 * 290
+        x, y = 40 + i % 6 * 290, 40 + i // 5 * 290
         shape = L.path_of(L.Logo(os.path.join(HERE, "..", "..", "logos", re.sub("(?<!^)([A-Z].*)", r"-\1", name).lower() + ".svg")))
         body += f"<g transform='translate({x + 25} {y})'>{tile(0, 0, 200, shape, ground=color)}</g>" + text(x + 125, y + 234, name, 20, weight=600) + text(x + 125, y + 258, color, 17, QUIET, weight=400)
-    save("logo-family.svg", 1490, 620, body)
+    save("logo-family.svg", 1780, 620, body)
 
 
 for make in (grid, ray, steps, wrong, tray, small, family): make()

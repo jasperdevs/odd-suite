@@ -6,6 +6,7 @@
     "state": "released",
     "source": "https://github.com/jasperdevs/odd-snap",
     "site": "https://getoddsnap.com/",
+    "open": null,
     "version": "0.11.0",
     "date": "2026-12-24",
     "files": [
@@ -56,6 +57,7 @@
     "state": "works",
     "source": "https://github.com/jasperdevs/odd-converter",
     "site": "https://jasperdevs.github.io/odd-converter/",
+    "open": null,
     "version": null,
     "date": null,
     "files": [],
@@ -64,15 +66,15 @@
         "what": "100 HEIC photos to JPG",
         "runs": [
           {
-            "name": "OddConverter 0.1.0",
-            "ms": 59400.0
+            "name": "OddConverter 1.0.0",
+            "ms": 41100.0
           },
           {
             "name": "ImageMagick 7.1.2-25",
-            "ms": 132000.0
+            "ms": 96000.0
           }
         ],
-        "how": "Measured on December 25, 2026, on a computer of GitHub with AMD EPYC 9V74 (4 threads), 16 GB and AMD EPYC 7763 (4 threads), 16 GB, and Windows. The middle of 5 runs.",
+        "how": "Measured on December 25, 2026, on a computer of GitHub with AMD EPYC 9V45 (4 threads), 16 GB and AMD EPYC 7763 (4 threads), 16 GB, and Windows. The middle of 5 runs.",
         "source": "https://github.com/jasperdevs/odd-converter/blob/HEAD/docs-internal/SPEED.md"
       }
     ],
@@ -85,10 +87,35 @@
     "state": "works",
     "source": "https://github.com/jasperdevs/odd-pdfs",
     "site": "https://jasperdevs.github.io/odd-pdfs/",
+    "open": null,
     "version": null,
     "date": null,
     "files": [],
-    "speed": [],
+    "speed": [
+      {
+        "what": "Finding a word on the last of 3,000 pages",
+        "runs": [
+          {
+            "name": "OddPDFs 0.1.0",
+            "ms": 5100.0
+          },
+          {
+            "name": "Firefox 162.0",
+            "ms": 7100.0
+          },
+          {
+            "name": "SumatraPDF 3.6.1",
+            "ms": 9300.0
+          },
+          {
+            "name": "Microsoft Edge 159.0",
+            "ms": 36700.0
+          }
+        ],
+        "how": "The middle of 5 runs with the same file on one of GitHub's Windows computers, on December 25, 2026. SumatraPDF opens files faster than OddPDFs.",
+        "source": "https://github.com/jasperdevs/odd-pdfs/blob/HEAD/docs-internal/SPEED.md"
+      }
+    ],
     "stars": 0
   },
   {
@@ -98,6 +125,7 @@
     "state": "works",
     "source": "https://github.com/jasperdevs/odd-clipboard",
     "site": "https://jasperdevs.github.io/odd-clipboard/",
+    "open": null,
     "version": null,
     "date": null,
     "files": [],
@@ -111,10 +139,31 @@
     "state": "works",
     "source": "https://github.com/jasperdevs/odd-zip",
     "site": "https://jasperdevs.github.io/odd-zip/",
+    "open": null,
     "version": null,
     "date": null,
     "files": [],
-    "speed": [],
+    "speed": [
+      {
+        "what": "Unpacking a ZIP with 3,520 files of all kinds, 380 MB",
+        "runs": [
+          {
+            "name": "OddZip 0.1.0",
+            "ms": 1400.0
+          },
+          {
+            "name": "7-Zip 26.06",
+            "ms": 4100.0
+          },
+          {
+            "name": "Windows Explorer",
+            "ms": 13000.0
+          }
+        ],
+        "how": "Measured on December 25, 2026, on GitHub's machine with Windows: AMD EPYC 9V74 80-Core Processor, 4 threads. The middle of 3 runs.",
+        "source": "https://github.com/jasperdevs/odd-zip/blob/HEAD/docs-internal/SPEED.md"
+      }
+    ],
     "stars": 0
   },
   {
@@ -124,6 +173,7 @@
     "state": "released",
     "source": "https://github.com/jasperdevs/odd-uninstaller",
     "site": "https://jasperdevs.github.io/odd-uninstaller/",
+    "open": null,
     "version": "0.1.0",
     "date": "2026-12-25",
     "files": [
@@ -190,10 +240,31 @@
     "state": "works",
     "source": "https://github.com/jasperdevs/odd-voice",
     "site": "https://jasperdevs.github.io/odd-voice/",
+    "open": null,
     "version": null,
     "date": null,
     "files": [],
-    "speed": [],
+    "speed": [
+      {
+        "what": "Nine seconds of talking, until the text is there",
+        "runs": [
+          {
+            "name": "OddVoice",
+            "ms": 940.0
+          },
+          {
+            "name": "Handy with OddVoice's model",
+            "ms": 1500.0
+          },
+          {
+            "name": "Handy",
+            "ms": 2200.0
+          }
+        ],
+        "how": "Measured on December 25, 2026, on a small computer from GitHub (AMD EPYC 7763, 4 threads, 16 GB, Ubuntu 24.04), with OddVoice 0.2.0 and Handy 0.10.3. The middle of 5 runs.",
+        "source": "https://github.com/jasperdevs/odd-voice/blob/HEAD/docs-internal/SPEED.md"
+      }
+    ],
     "stars": 0
   },
   {
@@ -203,6 +274,7 @@
     "state": "works",
     "source": "https://github.com/jasperdevs/odd-explorer",
     "site": "https://jasperdevs.github.io/odd-explorer/",
+    "open": null,
     "version": null,
     "date": null,
     "files": [],
@@ -216,6 +288,7 @@
     "state": "works",
     "source": "https://github.com/jasperdevs/odd-downloader",
     "site": "https://jasperdevs.github.io/odd-downloader/",
+    "open": null,
     "version": null,
     "date": null,
     "files": [],
@@ -244,6 +317,20 @@
         "source": "https://github.com/jasperdevs/odd-downloader/blob/HEAD/docs-internal/SPEED.md"
       }
     ],
+    "stars": 0
+  },
+  {
+    "name": "OddKeys",
+    "repo": "odd-keys",
+    "about": "Learn piano in your browser, with a teacher that listens.",
+    "state": "web",
+    "source": "https://github.com/jasperdevs/odd-keys",
+    "site": "https://jasperdevs.github.io/odd-keys/",
+    "open": "https://jasperdevs.github.io/odd-keys/play/",
+    "version": null,
+    "date": null,
+    "files": [],
+    "speed": [],
     "stars": 0
   }
 ]

@@ -26,6 +26,7 @@ const Photo = ({ w, h }: { w: number; h: number }) => (
   <g><rect width={w} height={h} rx="6" fill={PALE} /><circle cx={w * 0.72} cy={h * 0.3} r={h * 0.13} fill={W} /><path d={`M0 ${h * 0.85}L${w * 0.32} ${h * 0.42}L${w * 0.56} ${h * 0.7}L${w * 0.72} ${h * 0.55}L${w} ${h * 0.82}V${h - 6}a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6Z`} fill={MID} /></g>
 );
 const Pointer = ({ className }: { className: string }) => <g className={className}><path d="M0 0v27l6.500-5.500L11 32l5.500-2.400L12 19.500h9Z" fill={INK} stroke={W} strokeWidth="2.200" strokeLinejoin="round" /></g>;
+const octave = "CDEFGABC";
 const bars = [34, 52, 44, 68, 84, 60];
 
 const scenes: Record<string, ReactNode> = {
@@ -140,6 +141,18 @@ const scenes: Record<string, ReactNode> = {
       <rect x="140" y="256" width="200" height="10" rx="5" fill={LIGHT} /><rect className="progress" x="140" y="256" width="200" height="10" rx="5" fill={W} />
     </>
   ),
+  "odd-keys": (
+    <>
+      {[...octave].map((letter, i) => <g key={i}><rect x={64 + i * 44} y="172" width="42" height="108" rx="6" fill={W} /><Text x={85 + i * 44} y={268} size={14} fill={QUIET} anchor="middle">{letter}</Text></g>)}
+      {[0, 2, 4].map((key, i) => (
+        <g key={key} style={{ "--i": i } as CSSProperties}>
+          <rect className="falls" x={70 + key * 44} y={[70, 98, 48][i]} width="30" height={[92, 64, 114][i]} rx="7" fill={W} />
+          <g className="pressed"><rect x={64 + key * 44} y="172" width="42" height="108" rx="6" fill={MID} /><Text x={85 + key * 44} y={268} size={14} fill={INK} weight={700} anchor="middle">{octave[key]}</Text></g>
+        </g>
+      ))}
+      {[0, 1, 3, 4, 5].map((i) => <path key={i} d={`M${94 + i * 44} 168h26v64a5 5 0 0 1-5 5h-16a5 5 0 0 1-5-5Z`} fill={INK} />)}
+    </>
+  ),
 };
 
 const told: Record<string, string> = {
@@ -152,6 +165,7 @@ const told: Record<string, string> = {
   "odd-voice": "Spoken words are typed",
   "odd-explorer": "A few letters are typed and only the right file is left",
   "odd-downloader": "A link is pasted and the video arrives",
+  "odd-keys": "Three notes fall onto the keys of a piano, and each key is pressed in time",
 };
 
 export const Scene = ({ of, playing = true }: { of: string; playing?: boolean }) => (

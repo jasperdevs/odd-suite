@@ -27,6 +27,7 @@ COLORS = {
     "OddVoice": ("#6d28c9", "#7c3ddc"),
     "OddExplorer": ("#067a94", "#18819c"),
     "OddDownloader": ("#c81e78", "#d63084"),
+    "OddKeys": ("#14171a", "#2a2f35"),
     "OddSuite": ("#15161a", "#272930"),
 }
 WHITE = (255, 255, 255)

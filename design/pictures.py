@@ -36,7 +36,7 @@ def brand():
         for i, k in enumerate(keys):
             dark = sum(int(c[k][n:n + 2], 16) * w for n, w in ((1, 0.3), (3, 0.59), (5, 0.11))) < 150
             body += f"<rect x='{190 + i * 156}' y='{y}' width='152' height='56' rx='8' fill='{c[k]}'/>" + text(202 + i * 156, y + 34, c[k], 14, "#fff" if dark else "#14171a", 500)
-    save("color-brand.svg", 1470, 710, body)
+    save("color-brand.svg", 1470, 90 + 62 * len(T["apps"]), body)
 
 
 def site():

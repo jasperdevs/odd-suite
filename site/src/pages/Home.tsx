@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { chipNames, colors, coming, discord, family, fast, listed, released, names, repo, states, systemNames, systems, useHere, type OddApp } from "../data";
+import { chipNames, colors, coming, discord, family, fast, listed, here, names, repo, states, systemNames, systems, useHere, type OddApp } from "../data";
 import Field from "../components/Field";
 import { ArrowIcon, DownloadIcon, GitHubIcon, systemIcons } from "../components/Icons";
 import { AppLinks, Lights, Name, Shape, Tile, Title, useSeen } from "../components/Parts";
@@ -17,6 +17,8 @@ export function DownloadButton({ app }: { app: OddApp }) {
     : <Link className="button primary" to={`/downloads/#${app.repo}`}><DownloadIcon />Download</Link>;
 }
 
+export const OpenButton = ({ app }: { app: OddApp }) => <a className="button primary" href={app.open!} aria-label={`Open ${app.name}`}>Open</a>;
+
 function Card({ app }: { app: OddApp }) {
   const [ref, seen] = useSeen<HTMLElement>();
   return (
@@ -26,7 +28,7 @@ function Card({ app }: { app: OddApp }) {
         <h3><Tile of={app.repo} />{app.name}</h3>
         <p>{app.about}</p>
         <div className="card-links">
-          {app.state === "released" ? <DownloadButton app={app} /> : <span className="state">{states[app.state]}</span>}
+          {app.state === "released" ? <DownloadButton app={app} /> : app.open ? <OpenButton app={app} /> : <span className="state">{states[app.state]}</span>}
           <AppLinks app={app} />
         </div>
       </div>
@@ -38,9 +40,9 @@ const facts: { title: string; text: string; picture: ReactNode }[] = [
   { title: "Fast", text: "Half a second to start, and an answer to every click within 0.1. That is the goal, and what we measure is shown here.", picture: <Run /> },
   { title: "Free", text: "No ads and no paid version. Donations help, but nothing waits behind them.", picture: <Beat /> },
   { title: "Open source", text: "The code of every app is public, and so is the code of this website.", picture: <Code /> },
-  { title: "Modern", text: "Each app takes the fonts, buttons, and colors of your system, light or dark.", picture: <Homes /> },
+  { title: "Modern", text: "An app that you install takes the fonts, buttons, and colors of your system, light or dark.", picture: <Homes /> },
   { title: "Stays on your computer", text: "No account. Your files stay with you, unless you send them somewhere.", picture: <Monitor /> },
-  { title: "In the terminal too", text: "Each app also takes commands, so your scripts can use it as well.", picture: <Prompt /> },
+  { title: "In the terminal too", text: "What you install also takes commands, so your scripts can use it as well.", picture: <Prompt /> },
 ];
 
 const Square = ({ children }: { children: ReactNode }) => <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M0 0h100v100H0z" />{children}</svg>;
@@ -56,7 +58,7 @@ function Prompt() { return <Square><path d="m22 30 20 20-20 20" fill="none" stro
 const questions: [string, ReactNode][] = [
   ["What's so odd about them?", "Most apps get more every year: more buttons, more accounts, more ads. These stay small and do one job, which is odd."],
   ["Do I need all of them?", "No. Every app works alone, and none installs another."],
-  ["Which ones can I download now?", released.length ? <>{listed(released.map((a) => a.name))}. The others get a download button here on the day they are released.</> : "None yet. Each gets a download button here on the day it is released."],
+  ["Which ones can I use now?", here.length ? <>{listed(here.map((a) => a.name))}. The others get a button here on the day they are released.</> : "None yet. Each gets a button here on the day it is released."],
   ["When do the others come?", "When they are good. There is no date, but their source code is on GitHub, so you can watch."],
   ["Is there one program that installs everything?", "No. OddSuite is this website, the design, and the font that the apps share. It is not a program."],
   ["Who makes them?", <>The maker of <a href="https://getoddsnap.com/">OddSnap</a>, which was the first of them. The code is public, so you can check it.</>],
@@ -84,7 +86,7 @@ export default function Home() {
           <ul className="systems">{systems.map((s) => <li key={s}>{systemIcons[s]}{systemNames[s]}</li>)}</ul>
         </div>
         <Stage at={at} setAt={setAt} />
-        <p className="so-far">{released.length > 0 && <>{listed(released.map((a) => a.name))} {released.length > 1 ? "are" : "is"} here. </>}{coming.length > 0 && <>{coming.length} more {coming.length > 1 ? "are" : "is"} in the works.</>}</p>
+        <p className="so-far">{here.length > 0 && <>{listed(here.map((a) => a.name))} {here.length > 1 ? "are" : "is"} here. </>}{coming.length > 0 && <>{coming.length} more {coming.length > 1 ? "are" : "is"} in the works.</>}</p>
       </section>
 
       <section className="wrap section" id="apps">

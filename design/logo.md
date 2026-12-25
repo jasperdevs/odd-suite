@@ -4,7 +4,7 @@ Every app of the family has the same tile with one white shape on it. The tile h
 
 All numbers are pixels of a tile of 1024 x 1024. They were measured from OddSnap's own logo.
 
-![The ten logos in their colors](img/logo-family.svg)
+![The eleven logos in their colors](img/logo-family.svg)
 
 ![The grid](img/logo-grid.svg)
 
@@ -105,4 +105,4 @@ Inside the app, for example at the top of Settings, it is also the shape without
 
 ## The name
 
-The logo is the O of the name. The other letters come from the family's font, [Oddface](../font/README.md), which is drawn from OddSnap's name. Don't type an O and don't put the tile in the name: the shape stands there in the color of the letters. [`font/wordmark.py`](../font/wordmark.py) writes it for you, and the ten names are in [`font/wordmarks`](../font/wordmarks).
+The logo is the O of the name. The other letters come from the family's font, [Oddface](../font/README.md), which is drawn from OddSnap's name. Don't type an O and don't put the tile in the name: the shape stands there in the color of the letters. [`font/wordmark.py`](../font/wordmark.py) writes it for you, and the eleven names are in [`font/wordmarks`](../font/wordmarks).

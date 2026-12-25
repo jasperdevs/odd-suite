@@ -6,6 +6,7 @@ data/apps.json says which apps there are. Everything else comes from GitHub:
   released   there is a release that is not a draft or a test version, with files to download
   works      the repository has source code
   coming     anything else
+  web        the app has "open" in apps.json, the address where it runs in the browser, and that answers
 Measured speeds come from docs-internal/SPEED.md of the app, see "Speed" in design/website.md.
 A website is linked only if it answers. If GitHub doesn't answer, nothing is changed.
 """
@@ -18,7 +19,7 @@ import logo as L
 
 OWNER = "jasperdevs"
 SITE = "https://jasperdevs.github.io/odd-suite/"
-STATES = {"released": "Released", "works": "In the works", "coming": "Coming"}
+STATES = {"released": "Released", "works": "In the works", "coming": "Coming", "web": "In your browser"}
 
 
 def get(url, api=True):
@@ -111,11 +112,12 @@ def update_logo(app):
 
 def look_at(app):
     repo = api(app["repo"])
-    out = dict(name=app["name"], repo=app["repo"], about=app["about"], state="coming", source=repo and repo["html_url"], site=None, version=None, date=None, files=[], speed=[], stars=repo["stargazers_count"] if repo else 0)
+    out = dict(name=app["name"], repo=app["repo"], about=app["about"], state="coming", source=repo and repo["html_url"], site=None, open=None, version=None, date=None, files=[], speed=[], stars=repo["stargazers_count"] if repo else 0)
     if not repo: return out
     release = api(app["repo"] + "/releases/latest")          # GitHub leaves out drafts and test versions here
     files = files_of(release) if release else []
     if files: out.update(state="released", version=release["tag_name"].lstrip("v"), date=release["published_at"][:10], files=files)
+    elif app.get("open") and answers(app["open"]): out.update(state="web", open=app["open"])
     elif api(app["repo"] + "/contents/src"): out["state"] = "works"
     page = get(f"https://raw.githubusercontent.com/{OWNER}/{app['repo']}/HEAD/docs-internal/SPEED.md", api=False)
     if page: out["speed"] = speeds(app, page.decode("utf-8"))
@@ -139,13 +141,14 @@ def table(apps):
         if a["state"] == "released":
             have = [names[s] for s in names if any(f["system"] == s for f in a["files"])]
             state = f"[Download {a['version']}]({a['source']}/releases/latest)<br>{', '.join(have)}"
+        if a["state"] == "web": state = f"[Open]({a['open']})<br>{state}"
         fast = "".join(f"<br>{s['what']}: {', '.join(r['name'] + ' ' + shown(r['ms']) for r in s['runs'])}. [Measured]({s['source']})" for s in a["speed"][:1])
         rows.append(f"| <img src=\"logos/{a['repo']}.svg\" width=\"48\" alt=\"\"> | **{a['name']}** | {a['about']}{fast} | {state} | {' · '.join(links)} |")
     return "\n".join(rows)
 
 
 def main():
-    with ThreadPoolExecutor(9) as at_once: apps = list(at_once.map(look_at, json.load(open(os.path.join(ROOT, "data", "apps.json"), encoding="utf-8"))))
+    with ThreadPoolExecutor(10) as at_once: apps = list(at_once.map(look_at, json.load(open(os.path.join(ROOT, "data", "apps.json"), encoding="utf-8"))))
     with open(os.path.join(ROOT, "data", "family.json"), "w", encoding="utf-8", newline="\n") as f: json.dump(apps, f, indent=2, ensure_ascii=False); f.write("\n")
     file = os.path.join(ROOT, "README.md"); text = open(file, encoding="utf-8").read()
     new, found = re.subn(r"(<!-- apps -->\n).*?(<!-- /apps -->)", lambda m: m[1] + table(apps) + "\n" + m[2], text, flags=re.S)

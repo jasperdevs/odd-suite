@@ -2,7 +2,7 @@
 
     pip install fonttools uharfbuzz numpy pillow
     python font/wordmark.py OddZip oddzip-logo.svg oddzip-name.svg [--color "#ffffff"]
-    python font/wordmark.py --all        all ten, from ../logos into wordmarks/
+    python font/wordmark.py --all        all of them, from ../logos into wordmarks/
 
 The logo is an SVG that design/logo/logo.py can read: white on the blue tile. Without --color the name takes the color
 of the text around it, if the SVG stands in the page itself. The logo is a group of its own with the class "burst", so
@@ -26,7 +26,7 @@ MIDDLE = 337                  # its middle above the baseline
 GAP = 37                      # least space between a ray and the letter after it
 TOP, BOTTOM, SIDE = -760, 226, 12   # every name has the same height, so that the letters are as large in all of them
 NAMES = {"OddSnap": "odd-snap", "OddConverter": "odd-converter", "OddPDFs": "odd-pdfs", "OddClipboard": "odd-clipboard", "OddZip": "odd-zip", "OddUninstaller": "odd-uninstaller",
-         "OddVoice": "odd-voice", "OddExplorer": "odd-explorer", "OddDownloader": "odd-downloader", "OddSuite": "odd-suite"}
+         "OddVoice": "odd-voice", "OddExplorer": "odd-explorer", "OddDownloader": "odd-downloader", "OddKeys": "odd-keys", "OddSuite": "odd-suite"}
 
 
 def letters(words):

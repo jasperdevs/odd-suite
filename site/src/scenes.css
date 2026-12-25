@@ -53,6 +53,9 @@
   .scene .progress { transform-origin: 0 50%; animation-name: s-progress; }
   .scene .arrive { animation-name: s-arrive; }
 
+  .scene .falls { animation-name: s-falls; animation-timing-function: linear; }
+  .scene .pressed { animation-name: s-pressed; animation-timing-function: linear; }
+
   .paused *, .unseen :is(.scene *, i, rect, path, svg) { animation-play-state: paused !important; }
 }
 
@@ -95,3 +98,7 @@
 @keyframes s-fetch { 0%, 14% { opacity: 0; transform: translateY(-50px); } 20% { opacity: 1; transform: none; } 28%, 36%, 44% { transform: translateY(10px); } 24%, 32%, 40%, 48% { transform: none; opacity: 1; } 54%, 100% { opacity: 0; transform: translateY(20px) scale(0.6); } }
 @keyframes s-progress { 0%, 18% { transform: scaleX(0); } 28% { transform: scaleX(0.3); } 38% { transform: scaleX(0.55); } 50%, 94% { transform: none; opacity: 1; } 98%, 100% { opacity: 0; transform: none; } }
 @keyframes s-arrive { 0%, 50% { opacity: 0; transform: scale(0.7); } 60%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+
+@keyframes s-falls { 0% { opacity: 0; transform: translateY(-170px); } 3% { opacity: 1; } 24%, 64% { opacity: 1; transform: none; } 70%, 100% { opacity: 0; transform: none; } }
+@keyframes s-pressed { 0%, 23% { opacity: 0; } 25%, 64% { opacity: 1; } 70%, 100% { opacity: 0; } }
+.scene :is(.falls, .pressed) { animation-delay: calc(var(--i) * 0.9s); }

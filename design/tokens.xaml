@@ -34,6 +34,9 @@
     <Color x:Key="OddDownloaderColor">#C81E78</Color>
     <Color x:Key="OddDownloaderSolid">#C81E78</Color>
     <Color x:Key="OddDownloaderSoft">#FD83B5</Color>
+    <Color x:Key="OddKeysColor">#14171A</Color>
+    <Color x:Key="OddKeysSolid">#14171A</Color>
+    <Color x:Key="OddKeysSoft">#DFE3E8</Color>
     <Color x:Key="OddSuiteColor">#15161A</Color>
     <Color x:Key="OddSuiteSolid">#15161A</Color>
     <Color x:Key="OddSuiteSoft">#DFE2EA</Color>
