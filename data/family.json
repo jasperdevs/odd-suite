@@ -94,7 +94,7 @@
     "about": "Open and make ZIP files and other archives.",
     "state": "works",
     "source": "https://github.com/jasperdevs/odd-zip",
-    "site": null,
+    "site": "https://jasperdevs.github.io/odd-zip/",
     "version": null,
     "date": null,
     "files": [],
@@ -150,7 +150,31 @@
     "version": null,
     "date": null,
     "files": [],
-    "speed": [],
+    "speed": [
+      {
+        "what": "Opening the app on Windows",
+        "runs": [
+          {
+            "name": "OddDownloader 0.1.0",
+            "ms": 491.0
+          },
+          {
+            "name": "Parabolic 2026.5.0",
+            "ms": 487.0
+          },
+          {
+            "name": "Open Video Downloader 3.2.1",
+            "ms": 1025.0
+          },
+          {
+            "name": "ytDownloader 4.3.0",
+            "ms": 253.0
+          }
+        ],
+        "how": "Measured on December 24, 2026, on a computer of GitHub Actions with an AMD EPYC 9V45, 4 threads, and Windows Server 2025. The middle of 7 runs, from starting the app until its window is drawn.",
+        "source": "https://github.com/jasperdevs/odd-downloader/blob/HEAD/docs-internal/SPEED.md"
+      }
+    ],
     "stars": 0
   }
 ]
