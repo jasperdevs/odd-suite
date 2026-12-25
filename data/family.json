@@ -7,44 +7,44 @@
     "source": "https://github.com/jasperdevs/odd-snap",
     "site": "https://getoddsnap.com/",
     "open": null,
-    "version": "0.11.0",
-    "date": "2026-12-24",
+    "version": "0.11.1",
+    "date": "2026-12-25",
     "files": [
       {
         "system": "linux",
         "chip": "arm64",
-        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.0/App-OddSnap-Linux-arm64.AppImage",
+        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.1/App-OddSnap-Linux-arm64.AppImage",
         "mb": 67.9
       },
       {
         "system": "linux",
         "chip": "x64",
-        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.0/App-OddSnap-Linux-x64.AppImage",
-        "mb": 72.4
+        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.1/App-OddSnap-Linux-x64.AppImage",
+        "mb": 72.5
       },
       {
         "system": "mac",
         "chip": "arm64",
-        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.0/App-OddSnap-Mac-arm64.dmg",
-        "mb": 74.5
+        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.1/App-OddSnap-Mac-arm64.dmg",
+        "mb": 74.4
       },
       {
         "system": "mac",
         "chip": "x64",
-        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.0/App-OddSnap-Mac-x64.dmg",
+        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.1/App-OddSnap-Mac-x64.dmg",
         "mb": 75.2
       },
       {
         "system": "windows",
         "chip": "arm64",
-        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.0/App-OddSnap-Setup-arm64.exe",
-        "mb": 18.6
+        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.1/App-OddSnap-Setup-arm64.exe",
+        "mb": 18.7
       },
       {
         "system": "windows",
         "chip": "x64",
-        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.0/App-OddSnap-Setup-x64.exe",
-        "mb": 18.9
+        "url": "https://github.com/jasperdevs/odd-snap/releases/download/v0.11.1/App-OddSnap-Setup-x64.exe",
+        "mb": 19.0
       }
     ],
     "speed": [],
