@@ -3,7 +3,6 @@
   { "name": "OddConverter", "repo": "odd-converter", "logo": "assets/oddconverter-square.svg", "about": "Turn pictures, videos, sounds, PDFs, and tables into another format.", "wait": true },
   { "name": "OddPDFs", "repo": "odd-pdfs", "logo": "assets/oddpdfs-square.svg", "about": "Read, sign, organize, and black out PDFs.", "wait": true },
   { "name": "OddClipboard", "repo": "odd-clipboard", "logo": "assets/logo/logo.svg", "about": "Find everything you copied again.", "wait": true },
-  { "name": "OddZip", "repo": "odd-zip", "logo": "assets/oddzip-logo.svg", "about": "Open and make ZIP files and other archives.", "wait": true },
   { "name": "OddUninstaller", "repo": "odd-uninstaller", "logo": "assets/odduninstaller.svg", "about": "Remove apps, and what they leave behind." },
   { "name": "OddVoice", "repo": "odd-voice", "logo": "assets/logo/oddvoice.svg", "about": "Hold a shortcut, talk, and your words are typed.", "wait": true },
   { "name": "OddExplorer", "repo": "odd-explorer", "logo": "assets/logo/logo.svg", "about": "Browse your files, and find any of them while you type.", "wait": true },

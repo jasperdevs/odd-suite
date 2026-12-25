@@ -30,7 +30,7 @@ export const systems: System[] = ["windows", "mac", "linux"];
 export const systemNames: Record<System, string> = { windows: "Windows", mac: "Mac", linux: "Linux" };
 export const chipNames = (system: System, chip: string) => (system === "mac" ? (chip === "arm64" ? "Apple silicon" : "Intel") : chip === "arm64" ? "Arm64" : "x64");
 
-/** The color of every app. In the page itself data-app="OddZip" is enough, see design/color.md. */
+/** The color of every app. In the page itself data-app="OddPDFs" is enough, see design/color.md. */
 export const colors: Record<string, { color: string; pale: string }> = tokens.apps;
 export const names = [...family.map((app) => app.name), "OddSuite"];
 const nameOf = Object.fromEntries([...family.map((app) => [app.repo, app.name]), ["odd-suite", "OddSuite"]]);

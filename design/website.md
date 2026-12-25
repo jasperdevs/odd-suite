@@ -4,7 +4,7 @@ Every app has a site that is clearly OddSnap's sibling: same frame, same parts, 
 
 ![The first screen of getoddsnap.com](img/site-hero.webp)
 
-React, Vite, TypeScript, one stylesheet written by hand, Onest from `@fontsource-variable/onest`, and [Oddface](../font/README.md) for all headings and big numbers. No CSS framework, no animation library, no icon package, no analytics, no cookies, no scripts from others. Colors and sizes come from [`tokens.css`](tokens.css), and `<html data-app="OddZip">` says whose colors. OddSnap is blue in these pictures. Yours has the color of your app everywhere you see blue, see [color.md](color.md#say-which-app-it-is).
+React, Vite, TypeScript, one stylesheet written by hand, Onest from `@fontsource-variable/onest`, and [Oddface](../font/README.md) for all headings and big numbers. No CSS framework, no animation library, no icon package, no analytics, no cookies, no scripts from others. Colors and sizes come from [`tokens.css`](tokens.css), and `<html data-app="OddPDFs">` says whose colors. OddSnap is blue in these pictures. Yours has the color of your app everywhere you see blue, see [color.md](color.md#say-which-app-it-is).
 
 ## Family or your own
 
@@ -24,7 +24,7 @@ React, Vite, TypeScript, one stylesheet written by hand, Onest from `@fontsource
 | "What's so odd about OddMail?" | the answer |
 | The last call: "Take your first screenshot" | "[Do] your first [thing]" |
 
-**Don't copy** the white frame with four dots that you see in the picture above, the dragged selection, the pointer that selects headings, or the falling through a selection. They mean "screenshot". Look at what your app does with the hand. OddZip squeezes, OddUninstaller sweeps, OddClipboard stacks. Take that one movement and use it in all those places. Without the frame the color goes to the edges, and `--brand-dark` is only for the box around the demo.
+**Don't copy** the white frame with four dots that you see in the picture above, the dragged selection, the pointer that selects headings, or the falling through a selection. They mean "screenshot". Look at what your app does with the hand. OddUninstaller sweeps, OddClipboard stacks. Take that one movement and use it in all those places. Without the frame the color goes to the edges, and `--brand-dark` is only for the box around the demo.
 
 ## Discord
 
@@ -186,7 +186,7 @@ Skip link first. Visible focus: 3 px, 3 px away. Text on its ground has a contra
 
 ```
 python design/check_site.py path/to/dist              what you built
-python design/check_site.py https://jasperdevs.github.io/odd-zip/
+python design/check_site.py https://jasperdevs.github.io/odd-pdfs/
 ```
 
 It opens the pages in a browser that nobody sees, 1280, 390, and 320 wide, and says which heading or number isn't Oddface or is wider than its column, what is wrong in the menu, whether `all-three.webp` has the right size, which picture lies on the color of another app, and in which one a Mac window has a colored sidebar or toolbar. It doesn't look into videos or at a window that is built in HTML, so look at those yourself. It takes less than a minute, needs only `pip install playwright` and Edge, Chrome, or Chromium, and ends with 1 when something is off. Copy it into your repository and run it after each build.

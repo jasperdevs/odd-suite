@@ -85,19 +85,6 @@ const scenes: Record<string, ReactNode> = {
       </g>
     </>
   ),
-  "odd-zip": (
-    <>
-      <g transform="translate(112 84)"><g className="squeeze a"><Sheet w={72} h={90}><Lines x={-22} y={-16} widths={[44, 36, 42, 26]} gap={13} /></Sheet></g></g>
-      <g transform="translate(240 70)"><g className="squeeze b"><Sheet w={72} h={90}><g transform="translate(-24 -14)"><Photo w={48} h={38} /></g></Sheet></g></g>
-      <g transform="translate(368 84)"><g className="squeeze c"><Sheet w={72} h={90}><Lines x={-22} y={-16} widths={[44, 40, 24, 38]} gap={13} /></Sheet></g></g>
-      <g transform="translate(240 210)"><g className="zipped">
-        <rect x="-70" y="-58" width="140" height="116" rx="14" fill={W} />
-        {[-50, -38, -26, -14].map((y, i) => <rect key={y} x={i % 2 ? 0 : -14} y={y} width="14" height="8" rx="2" fill={MAIN} />)}
-        <rect x="-13" y="-2" width="26" height="30" rx="7" fill={MAIN} /><rect x="-5" y="8" width="10" height="12" rx="3" fill={W} />
-        <Text x={0} y={48} size={14} fill={MAIN} weight={650} anchor="middle">trip.zip</Text>
-      </g></g>
-    </>
-  ),
   "odd-uninstaller": (
     <>
       {([[84, 78], [396, 70], [112, 222], [382, 226], [240, 262]] as const).map(([x, y], i) => (
@@ -160,7 +147,6 @@ const told: Record<string, string> = {
   "odd-converter": "A HEIC picture goes in and a JPG comes out",
   "odd-pdfs": "A phone number in a contract gets blacked out, then the contract is signed",
   "odd-clipboard": "A picture that was copied earlier is chosen and pasted into a letter",
-  "odd-zip": "Three files are squeezed into one ZIP file",
   "odd-uninstaller": "An app disappears together with the files around it",
   "odd-voice": "Spoken words are typed",
   "odd-explorer": "A few letters are typed and only the right file is left",

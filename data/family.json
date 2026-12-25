@@ -48,7 +48,7 @@
       }
     ],
     "speed": [],
-    "stars": 169
+    "stars": 170
   },
   {
     "name": "OddConverter",
@@ -130,40 +130,6 @@
     "date": null,
     "files": [],
     "speed": [],
-    "stars": 0
-  },
-  {
-    "name": "OddZip",
-    "repo": "odd-zip",
-    "about": "Open and make ZIP files and other archives.",
-    "state": "works",
-    "source": "https://github.com/jasperdevs/odd-zip",
-    "site": "https://jasperdevs.github.io/odd-zip/",
-    "open": null,
-    "version": null,
-    "date": null,
-    "files": [],
-    "speed": [
-      {
-        "what": "Unpacking a ZIP with 3,520 files of all kinds, 380 MB",
-        "runs": [
-          {
-            "name": "OddZip 0.1.0",
-            "ms": 1400.0
-          },
-          {
-            "name": "7-Zip 26.06",
-            "ms": 4100.0
-          },
-          {
-            "name": "Windows Explorer",
-            "ms": 13000.0
-          }
-        ],
-        "how": "Measured on December 25, 2026, on GitHub's machine with Windows: AMD EPYC 9V74 80-Core Processor, 4 threads. The middle of 3 runs.",
-        "source": "https://github.com/jasperdevs/odd-zip/blob/HEAD/docs-internal/SPEED.md"
-      }
-    ],
     "stars": 0
   },
   {

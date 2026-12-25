@@ -7,6 +7,7 @@ data/apps.json says which apps there are. Everything else comes from GitHub:
   works      the repository has source code
   coming     anything else
   An app with "wait" in apps.json is never released, even if there are files: the owner says when it is good enough.
+  An app under "resting" in design/tokens.json is left out, whatever GitHub says.
   web        the app has "open" in apps.json, the address where it runs in the browser, and that answers
 Measured speeds come from docs-internal/SPEED.md of the app, see "Speed" in design/website.md.
 A website is linked only if it answers. If GitHub doesn't answer, nothing is changed.
@@ -150,7 +151,9 @@ def table(apps):
 
 
 def main():
-    with ThreadPoolExecutor(10) as at_once: apps = list(at_once.map(look_at, json.load(open(os.path.join(ROOT, "data", "apps.json"), encoding="utf-8"))))
+    read = lambda *p: json.load(open(os.path.join(ROOT, *p), encoding="utf-8"))
+    resting = read("design", "tokens.json")["resting"]          # see design/resting: nothing public shows these
+    with ThreadPoolExecutor(10) as at_once: apps = list(at_once.map(look_at, [a for a in read("data", "apps.json") if a["name"] not in resting]))
     with open(os.path.join(ROOT, "data", "family.json"), "w", encoding="utf-8", newline="\n") as f: json.dump(apps, f, indent=2, ensure_ascii=False); f.write("\n")
     file = os.path.join(ROOT, "README.md"); text = open(file, encoding="utf-8").read()
     new, found = re.subn(r"(<!-- apps -->\n).*?(<!-- /apps -->)", lambda m: m[1] + table(apps) + "\n" + m[2], text, flags=re.S)

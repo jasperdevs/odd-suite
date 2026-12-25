@@ -1,7 +1,7 @@
 """Writes an app's name in Oddface with its logo as the O.
 
     pip install fonttools uharfbuzz numpy pillow
-    python font/wordmark.py OddZip oddzip-logo.svg oddzip-name.svg [--color "#ffffff"]
+    python font/wordmark.py OddPDFs oddpdfs-logo.svg oddpdfs-name.svg [--color "#ffffff"]
     python font/wordmark.py --all        all of them, from ../logos into wordmarks/
 
 The logo is an SVG that design/logo/logo.py can read: white on the blue tile. Without --color the name takes the color
@@ -25,7 +25,7 @@ WIDEST = 980                  # a wide logo is not wider than this
 MIDDLE = 337                  # its middle above the baseline
 GAP = 37                      # least space between a ray and the letter after it
 TOP, BOTTOM, SIDE = -760, 226, 12   # every name has the same height, so that the letters are as large in all of them
-NAMES = {"OddSnap": "odd-snap", "OddConverter": "odd-converter", "OddPDFs": "odd-pdfs", "OddClipboard": "odd-clipboard", "OddZip": "odd-zip", "OddUninstaller": "odd-uninstaller",
+NAMES = {"OddSnap": "odd-snap", "OddConverter": "odd-converter", "OddPDFs": "odd-pdfs", "OddClipboard": "odd-clipboard", "OddUninstaller": "odd-uninstaller",
          "OddVoice": "odd-voice", "OddExplorer": "odd-explorer", "OddDownloader": "odd-downloader", "OddKeys": "odd-keys", "OddSuite": "odd-suite"}
 
 

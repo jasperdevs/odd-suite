@@ -188,7 +188,7 @@ class Check:
         known = {n.lower(): n for n in GROUNDS}
         hints = [app[0] or "", urlsplit(self.base).path.strip("/").replace("-", ""), home.strip("/").replace("-", ""), re.split(r" [-–|] ", app[2])[0], re.split(r" [-–|] ", app[2])[-1]] + ["OddSnap"] * ("getoddsnap" in (app[1] or self.base))
         self.app = next((known[h.lower()] for h in hints if h.lower() in known), None)
-        if not self.app: sys.exit("Which app is this? Add <html data-app=\"OddZip\">, see design/color.md.")
+        if not self.app: sys.exit("Which app is this? Add <html data-app=\"OddPDFs\">, see design/color.md.")
         if self.app != "OddSnap" and app[0] != self.app: self.fault(f'<html data-app="{self.app}"> is missing, so the page has no color of its own')
         right = ["Downloads"] * (self.app not in IN_BROWSER) + ["Donate", "Discord", "GitHub"]
         for width, menu in menus.items():

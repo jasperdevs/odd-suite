@@ -19,9 +19,6 @@
     <Color x:Key="OddClipboardColor">#0A7D45</Color>
     <Color x:Key="OddClipboardSolid">#0A7D45</Color>
     <Color x:Key="OddClipboardSoft">#7FC395</Color>
-    <Color x:Key="OddZipColor">#B87900</Color>
-    <Color x:Key="OddZipSolid">#996403</Color>
-    <Color x:Key="OddZipSoft">#DAA969</Color>
     <Color x:Key="OddUninstallerColor">#4B5563</Color>
     <Color x:Key="OddUninstallerSolid">#4B5563</Color>
     <Color x:Key="OddUninstallerSoft">#A9B2BE</Color>

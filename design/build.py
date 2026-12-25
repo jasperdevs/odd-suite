@@ -3,6 +3,7 @@ import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = json.load(open(os.path.join(HERE, "tokens.json"), encoding="utf-8"))
+SHOWN = {n: c for n, c in T["apps"].items() if n not in T["resting"]}     # an app that rests keeps its color, but no site or window gets it
 NOTE = "Made from tokens.json by build.py. Do not change it here."
 dash = lambda name: re.sub(r"([A-Z]|\d+)", lambda m: ("-" if m.group(1).isalpha() else "") + m.group(1).lower(), name)
 first = lambda name: name[0].upper() + name[1:]
@@ -18,8 +19,8 @@ def app_css(c):
 
 def css():
     s, line = T["site"], lambda d, gap: [f"{gap}{k if k.startswith('--') else '--' + k}: {v};" for k, v in d.items()]
-    apps = {n: app_css(c) for n, c in T["apps"].items()}
-    out = [f"/* {NOTE}", "", '   Say which app the site is for: <html data-app="OddZip">. Without it you get OddSnap. It works on a part of a page too. */', ":root {", "  color-scheme: light dark;"]
+    apps = {n: app_css(c) for n, c in SHOWN.items()}
+    out = [f"/* {NOTE}", "", '   Say which app the site is for: <html data-app="OddPDFs">. Without it you get OddSnap. It works on a part of a page too. */', ":root {", "  color-scheme: light dark;"]
     out += [f"  --brand-{dash(k)}: {v};" for k, v in T["brand"].items()] + [f"  --{dash(k)}: {v};" for k, v in s["light"].items()]
     for group in ("font", "weight", "size", "space", "radius", "motion"):
         for k, v in s[group].items():
@@ -63,7 +64,7 @@ def xaml():
     out += [f'    <Color x:Key="OddBrand{first(k)}Color">{color(v)}</Color>' for k, v in T["brand"].items()]
     out += [f'    <SolidColorBrush x:Key="OddBrand{first(k)}Brush" Color="{color(v)}" />' for k, v in T["brand"].items()]
     # The colors of the apps are for a tile that is drawn in a window, as in the first start. They are not the accent.
-    out += [f'    <Color x:Key="{n}{first(k)}">{color(c[k])}</Color>' for n, c in T["apps"].items() for k in ("color", "solid", "soft")]
+    out += [f'    <Color x:Key="{n}{first(k)}">{color(c[k])}</Color>' for n, c in SHOWN.items() for k in ("color", "solid", "soft")]
     for group, name in (("text", "TextSize"), ("icon", "IconSize"), ("size", "Size")):
         out += [f'    <sys:Double x:Key="Odd{name}{first(k)}">{v}</sys:Double>' for k, v in a[group].items()]
     for system in ("windows", "mac", "linux"):

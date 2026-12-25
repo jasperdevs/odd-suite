@@ -86,7 +86,7 @@ How to get there: take out the word for the machinery (prune, overlay, verify), 
 
 **Other apps.** Fair, with a date and a source. "Not listed" when you found nothing, not "No". Say who should stay with the other app.
 
-**Coming, not here yet.** Say so, and offer nothing to download. "OddZip is in the works."
+**Coming, not here yet.** Say so, and offer nothing to download. "OddPDFs is in the works."
 
 **Discord.** The link is called "Discord", a button "Join the Discord". One sentence says what it is for: "Ask in the Discord. It is one server for all apps." Never "our community" or "join the conversation". It goes to `https://discord.gg/SbqR2C2wBC`.
 

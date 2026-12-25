@@ -37,7 +37,7 @@ What stands in the text is what it does: `FILE...` needs one or more, `[ID]` can
 | Ctrl+C | `run.Stop` |
 | Words for your engine's exceptions | `Explain` of the `CommandLine` |
 | Old names, or files without a command | `Also` of the `Command`, `Usual` of the `CommandLine` |
-| "Copy as command" in the window | `Quoting.Line("oddzip", words)` |
+| "Copy as command" in the window | `Quoting.Line("oddpdfs", words)` |
 | The command in every new terminal | `OnPath.Add` and `OnPath.Remove` |
 
 ## Quick to start

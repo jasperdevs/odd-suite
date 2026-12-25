@@ -2,6 +2,7 @@
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = json.load(open(os.path.join(HERE, "tokens.json"), encoding="utf-8"))
+APPS = {n: c for n, c in T["apps"].items() if n not in T["resting"]}
 FONT = "font-family='Onest,system-ui,Segoe UI,sans-serif'"
 
 
@@ -30,13 +31,13 @@ def save(name, w, h, body, ground="#fff"):
 def brand():
     keys = dict(color="the logo's tile", solid="large parts, buttons", over="pointed at", light="shapes on solid", pale="small marks", soft="links in the dark", faint="pale fills", band="every other section")
     body = "".join(text(196 + i * 156, 34, k, 16, weight=600) + text(196 + i * 156, 54, use, 12.5, "#59616b", 400) for i, (k, use) in enumerate(keys.items()))
-    for j, (name, c) in enumerate(T["apps"].items()):
+    for j, (name, c) in enumerate(APPS.items()):
         y = 72 + j * 62
         body += text(30, y + 34, name, 17, weight=600)
         for i, k in enumerate(keys):
             dark = sum(int(c[k][n:n + 2], 16) * w for n, w in ((1, 0.3), (3, 0.59), (5, 0.11))) < 150
             body += f"<rect x='{190 + i * 156}' y='{y}' width='152' height='56' rx='8' fill='{c[k]}'/>" + text(202 + i * 156, y + 34, c[k], 14, "#fff" if dark else "#14171a", 500)
-    save("color-brand.svg", 1470, 90 + 62 * len(T["apps"]), body)
+    save("color-brand.svg", 1470, 90 + 62 * len(APPS), body)
 
 
 def site():

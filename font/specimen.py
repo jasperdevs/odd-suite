@@ -4,7 +4,8 @@ from io import BytesIO
 from PIL import Image
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
-APPS = json.load(open(os.path.join(HERE, "..", "design", "tokens.json"), encoding="utf-8"))["apps"]
+T = json.load(open(os.path.join(HERE, "..", "design", "tokens.json"), encoding="utf-8"))
+APPS = {n: c for n, c in T["apps"].items() if n not in T["resting"]}
 font = base64.b64encode(open(os.path.join(HERE, "Oddface-Regular.woff2"), "rb").read()).decode()
 CSS = f"""<style>@font-face{{font-family:O;src:url(data:font/woff2;base64,{font})}}
 *{{box-sizing:border-box}}body{{margin:0;background:#fff;color:#fff;font:64px/1.2 O}}

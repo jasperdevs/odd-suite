@@ -186,7 +186,6 @@ Ask only if all three are true. Everything else goes to Settings with a good def
 |---|---|---|
 | OddConverter | Show in the right-click menu | |
 | OddPDFs | Open PDFs with OddPDFs | |
-| OddZip | When an archive is opened, show in the right-click menu, open archives with OddZip | |
 | OddUninstaller | Quiet uninstallers | |
 | OddDownloader | Save to, the helpers it needs | |
 | OddClipboard | Start when you sign in | Shortcut, then paste something |

@@ -2,7 +2,7 @@
 
 Every app has its own color. The tile, the white burst, the font, and the layout are the same for all, so you know the family by its shapes and the app by its color.
 
-![The eleven logos in their colors](img/logo-family.svg)
+![The ten logos in their colors](img/logo-family.svg)
 
 The numbers are in [`tokens.json`](tokens.json) under `apps`. [`tokens.css`](tokens.css) and [`tokens.xaml`](tokens.xaml) are made from it: use those, and never type a color into your code.
 
@@ -11,7 +11,7 @@ The numbers are in [`tokens.json`](tokens.json) under `apps`. [`tokens.css`](tok
 | Shade | For |
 |---|---|
 | `color` | the tile of the logo. Always exactly this one |
-| `solid` | everything large on the website, the main button in the light, links on paper. The same as `color`, but a little darker for OddConverter and OddZip, because white text can't be read on theirs |
+| `solid` | everything large on the website, the main button in the light, links on paper. The same as `color`, but a little darker for OddConverter, because white text can't be read on its orange |
 | `over` | `solid`, pointed at |
 | `dark` | around the demo of the first screen |
 | `light` | large shapes on `solid`, such as the two huge logos |
@@ -20,7 +20,7 @@ The numbers are in [`tokens.json`](tokens.json) under `apps`. [`tokens.css`](tok
 | `faint` | pale fills, `soft` pointed at |
 | `band`, `raised`, `raisedOnBand` | grounds in the light, with a breath of the color |
 
-- **One app, one color.** On the site of OddZip nothing is blue. The color of another app shows up only in that app's own logo or card.
+- **One app, one color.** On the site of OddPDFs nothing is blue. The color of another app shows up only in that app's own logo or card.
 - **OddKeys is the one exception.** It is black and white like the keys of a piano, so it is nearly as black as OddSuite. Between the two only the hole makes the difference. No other app may be black.
 - White, black, and the greys are the same for all. No gradients. Shadow only under a picture on the color.
 - `#ff5a4f` is for one small detail, such as a recording dot in a picture. Not for buttons, and never two on a page. OddPDFs and OddConverter take white for it.
@@ -29,16 +29,16 @@ The numbers are in [`tokens.json`](tokens.json) under `apps`. [`tokens.css`](tok
 ## Say which app it is
 
 ```html
-<html data-app="OddZip">
+<html data-app="OddPDFs">
 ```
 
-That is all. Every name in `tokens.css` now has the shade of OddZip, light and dark. Without it you get OddSnap. It works on a part of a page too: OddSuite's site puts it on the card of each app.
+That is all. Every name in `tokens.css` now has the shade of OddPDFs, light and dark. Without it you get OddSnap. It works on a part of a page too: OddSuite's site puts it on the card of each app.
 
 If you copy OddSnap's style sheet, its names `--blue`, `--blue-over`, `--on-blue`, `--brand`, and `--faint` work as they are, in your color. In new rules write `--main`, `--main-over`, `--on-main`, `--name`, and `--behind`. Then look for blue that is typed in: `#0b2fb8`, `#08228a`, `#1b44d2`, `#5b7cf2`, `#8ea6ff`, `#c3d0ff`, also in pictures, `theme-color`, and the manifest.
 
 ## A new app
 
-Choose a color that no other app has and that is easy to tell from its neighbors, also beside them at 16 px. White on it needs a contrast of 3, better 4.5. Add it to `tokens.json` with its shades and run `python design/build.py`. It says which text can't be read.
+Choose a color that no other app has, also none that [rests](resting/README.md), and that is easy to tell from its neighbors, also beside them at 16 px. White on it needs a contrast of 3, better 4.5. Add it to `tokens.json` with its shades and run `python design/build.py`. It says which text can't be read.
 
 ## The website
 
@@ -78,4 +78,4 @@ The windows don't have the color of the app. They have the colors of the system,
 - **Contrast themes** of Windows replace every color, and there everything gets its outline of 1 back. Never paint over them.
 - The app's color appears only where the logo's tile does: the program's icon and the first start.
 
-Right: OddZip as a grey window with the person's green accent. Wrong: a gold title bar, a gold main button on a PC with a red accent, a card with a border and a shadow.
+Right: OddPDFs as a grey window with the person's green accent. Wrong: a red title bar, a red main button on a PC with a blue accent, a card with a border and a shadow.
