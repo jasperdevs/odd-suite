@@ -57,12 +57,35 @@ On a Mac every Odd app has glass in the same places. On Windows and Linux none h
 
 Right: a glass sidebar with a solid list beside it. Wrong: a sidebar in the color of the app, a see-through list, a glass card on glass, Mica on Windows because it is there, a blurred picture as a background, an app with glass only in Settings.
 
+## The sidebar
+
+![The sidebar of a main window with its sizes, and two wrong ones](img/windows-sidebar.svg)
+
+There is one sidebar, in Settings and in every main window that has pages. From top to bottom:
+
+| | Windows | Mac | Linux |
+|---|---|---|---|
+| Width | 220 | 232 | 220 |
+| 1. Logo without the tile, 40 x 36, name in 14 semibold, under it the version in 12: "v0.1.0" | first | second | first |
+| 2. Search | second, 32 high | first, 28 high, under the three buttons | second |
+| 3. The app's own pages, the main one first | 36 high | 32 | 38 |
+| 4. A line, then "Settings" and "About" | the same | the same | the same |
+
+- **The search is always there and never moves.** In a main window it finds what the window is about, "Find an app" or "Find a download", and in Settings it finds settings. A page has no second search.
+- **Settings is one page here,** with its groups under each other. "General", "Files", and "Sites" are groups on it, not pages in the sidebar. An app without a sidebar opens [Settings](#settings) as a window of its own, and there every group is a page.
+- **The version** has a "v" in front, everywhere.
+- **The page** beside it starts with its title in 28. What filters or sorts comes under that at the right, a quiet line such as "168 apps, 106.6 GB" at the left.
+- **Narrow**, under 760: the sidebar goes away and slides over the page from a menu button.
+- The places and folders of OddExplorer are its content, not pages. Its Settings have this sidebar like all others.
+
+Right: logo, search, pages, a line, Settings, About. Wrong: no search, Settings spread over three pages, a version without "v", an own order.
+
 ## Settings
 
 ![Settings with their sizes on the three systems](img/windows-settings.svg)
 
 - **Window:** 800 x 634, never smaller than 500 x 440. It opens in the middle of the screen.
-- **Sidebar:** logo without the tile, 40 x 36, name, version, search, then the pages. On Windows the title bar says "Settings" in 12. Mac has the search first. The chosen page has a grey ground and, on Windows only, a pill of 3 x 16 in the accent.
+- **[Sidebar](#the-sidebar):** the same as in a main window. Here the pages are the groups of the settings. On Windows the title bar says "Settings" in 12. Mac has the search first. The chosen page has a grey ground and, on Windows only, a pill of 3 x 16 in the accent.
 - **Order of pages:** General first, then one page per part of the app, then a line, then what is kept (History), a line, and About last.
 - **General** always starts with these sections: Startup, Appearance, your own, Sound, Back up and reset.
 - **About** has Updates, Help, Links, Support, Uninstall. The first two rows of Links are "GitHub", with "The source code. Report a bug here.", and "Discord", with "Ask a question or talk to others." It opens `https://discord.gg/SbqR2C2wBC` in the browser. At the end the logo, the version, and one line: "Free and open source screenshot tool".
@@ -70,7 +93,6 @@ Right: a glass sidebar with a solid list beside it. Wrong: a sidebar in the colo
 - **Switches** are the system's own control. Windows puts the word On or Off at the left of it, Mac and Linux don't. Text and marks on the accent are white in the light and black in the dark on Windows, white on the others.
 - **A change works at once.** There is no Save or Apply. A row that opens something is one big button with an arrow at its end.
 - **Search** finds settings by title and sentence from the second letter, shows up to 8 with "Page > Section" under them, jumps to the row, and marks it for 1.2 s. Nothing found: "No matching settings".
-- **Narrow**, under 760: the sidebar goes away and slides over the page from a menu button.
 
 Right: "**Countdown.** Time to get ready before recording starts." with a list at the right. Wrong: a tab bar on top, a tree, a gear inside Settings, a row with a paragraph, an OK button.
 
@@ -89,14 +111,21 @@ Right: "**Countdown.** Time to get ready before recording starts." with a list a
 
 ## Empty
 
-Two lines in the middle, a bit above the center, at most 300 wide. No picture, no icon, no button, unless something went wrong and can be tried again.
+![An empty list, an empty window that takes files, and a wrong one](img/windows-empty.svg)
 
-> **No captures yet**
-> Screenshots will appear here after capture.
+One empty page for all: in the middle, a bit above the center, on the plain ground of the page.
 
-If a search finds nothing, name that: "No screenshots match your search". An error: "**Couldn't load captures.** Your files are fine. Try again." with [Retry].
+| | In a window | In a small part: a pop-up, a panel, a page of Settings |
+|---|---|---|
+| Title | 20, semibold | 14, semibold, quiet |
+| Sentence | 14, quiet, 4 below, at most 360 wide | 12, quiet, 4 below, at most 300 wide |
+| Button | 16 below, the main one, only if it does the first thing | none |
 
-If your app starts with nothing, like OddZip or OddPDFs, the empty window is the place to drop a file. It has one sentence and one button: "Drop a file here, or choose one." The whole window takes the drop.
+- **A list** says what will be there, and how it gets there: "**No downloads yet.** Copy the address of a video and paste it above."
+- **A window that starts with a file** says what to do: "**Drop files here.** Pictures, videos, sounds, PDFs, and tables." with the button "Choose files". The whole window takes the drop, and gets one shade lighter while a file is over it. No box and no dashed line around the words.
+- **A search** without a result names that: "**No downloads match your search**", without a button.
+- **An error** says what is safe and what to do: "**Couldn't load downloads.** Your files are fine." with the button "Try again".
+- No picture, no icon, no joke, no tip about something else. An offer such as the right-click menu belongs to the first start and to Settings.
 
 ## Toasts
 
@@ -123,11 +152,52 @@ If your app starts with nothing, like OddZip or OddPDFs, the empty window is the
 
 ## First start
 
-- One window of 520 x 672 with three or four steps, and four dots that show where you are.
-- "Skip setup" is always there. "Back", "Next", and on the last step "Get started".
-- **1. Welcome to OddMail**, with the logo and the one choice that matters most. **2. How it works**, a small moving picture and up to four steps. **3.** Choices, already set to what most people want. **4. You're all set!**, and where to find the app again.
-- An app that is only a window, with no shortcut and no tray icon, needs no first start. It opens empty and says what to do.
-- Closing it is fine. Nothing is asked twice, and nothing here asks for an account, an email, or a donation.
+![The first start on Windows and on a Mac, and the second page of an app with a shortcut](img/windows-start.svg)
+
+Every app has it, and it is the same window in all of them. It takes ten seconds: who has read nothing and presses "Start" has an app that works.
+
+| | |
+|---|---|
+| Window | **one**, 520 x 560, always that size, in the middle of the screen. No name in the title bar, only the button to close |
+| Edges | 32 at the sides, 28 above the logo, 24 below the buttons. On a Mac and on Linux the logo starts under the title bar |
+| Logo | on its tile, in the app's color, 56 x 56, at the left. 12 below it the title |
+| Title | "Welcome to OddMail", 28 |
+| Sentence | 4 below, 14, quiet, two lines at most: what you do and what you get |
+| Questions | 20 below, one to three rows, as in [Settings](#settings) but without icons: title, one sentence, one control |
+| Buttons | lower right, 96 x 32, 8 between them. The main one is always the last, on every system, because these go forward. In a [question](#questions) it is as the system has it |
+| Dots | lower left, 8 x 8, only if there are two pages |
+
+- **One page.** Its button is "Start".
+- **A second page only for an app that you call with a shortcut.** It is "Try it": the shortcut in a row where it can be changed, and a place where the person presses it for real and sees what comes. The first page then has "Next", the second "Back" and "Start". One small line says where the app is afterwards: "OddMail waits next to the clock." No page that only explains, and no "You're all set!".
+- **No "Skip setup".** Everything is set to what most people want, so "Start" is skipping. Closing the window does the same, but changes nothing in the system. Neither asks again.
+- **Never two windows.** The main window opens when this one is closed, not behind it. Text that doesn't fit scrolls, and the buttons stay where they are.
+- **A file comes first.** Who opens the app by double-clicking a file, from the right-click menu, or from the terminal gets the job done. The first start waits for the next time the app is opened by itself.
+- **After an update** nobody sees it who used the app before.
+
+### Which questions
+
+Ask only if all three are true. Everything else goes to Settings with a good default.
+
+1. The app can't find it out by itself.
+2. If the guess is wrong, most people are annoyed on the first day.
+3. It can be answered without having used the app.
+
+| App | First page | Second page |
+|---|---|---|
+| OddConverter | Show in the right-click menu | |
+| OddPDFs | Open PDFs with OddPDFs | |
+| OddZip | When an archive is opened, show in the right-click menu, open archives with OddZip | |
+| OddUninstaller | Quiet uninstallers | |
+| OddDownloader | Save to, the helpers it needs | |
+| OddClipboard | Start when you sign in | Shortcut, then paste something |
+| OddVoice | What you speak, the speech model, start when you sign in | Shortcut, then say something |
+| OddExplorer | Which files it finds, start when you sign in | Shortcut, then find a file |
+
+A permission that a Mac or Linux needs is one more row on the page where it is used, with "Allow". Not here: updates, sounds, dark pages, your name, a history, the terminal, an account, an email, a donation.
+
+**Something to download first,** such as a speech model, is a row as well: what it is for, its size, and the button "Download". Nothing is loaded before that is pressed. Then the row shows how far it is, with "Cancel". "Start" works in the meantime, the download goes on, and the main window shows the same row until it is done. If it was not taken, the app asks when it is needed.
+
+Right: logo on its color, one sentence, one question, "Start". Wrong: the logo without its tile, a window as high as its text, two windows, four pages, a question about updates, "Later" beside "Get them".
 
 ## Tray and menu bar
 

@@ -98,7 +98,7 @@ A new app may start with 1, 2, 5, 9, and 10. Fewer parts that are good beat ten 
 - **Something to try**, if it can be done in a browser for real: drop a file, press the keys, drag something. It must do what the app does, not show a video of it.
 - Parts come in one after the other, 70 ms apart, with the spring.
 
-**Without a release:** the first button says "Coming soon" and does nothing else: `<button disabled>`, not a link. The second is still GitHub. No third button, no "Follow us", no date. The Downloads page is there and says the same, with the systems it will run on.
+**Without a release:** the first button says "Coming soon" and does nothing else: `<button disabled>`, not a link. The second is still GitHub. No third button, no "Follow us", no date. The Downloads page is there and says "There is nothing to download yet", with the systems it will run on. Not "Download" as a button that leads there, and not "almost ready": nobody knows that. The same goes for the README. When the first release is out, the button changes by itself, because it asks GitHub.
 
 **An app that runs in the browser**, such as OddKeys, has nothing to download. The first button says "Open OddKeys" and leads to the app, and the menu has only Donate, Discord, and GitHub. There is no Downloads page and no picture of the three systems. Its pictures show the page without a browser around it. This website follows the rules here. In the app, once something has to be learned or done, the screen is quiet.
 

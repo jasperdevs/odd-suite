@@ -148,4 +148,138 @@ def toasts():
     save("windows-toasts.svg", 1380, 190, b)
 
 
-for make in (settings, answers, toasts): make()
+OLIVE = "#5f7a0a"     # OddMail doesn't exist, so its color is not in tokens.json
+ROW = dict(windows=68, mac=52, linux=60)
+
+
+def tile(x, y, size): return f"<rect x='{x}' y='{y}' width='{size}' height='{size}' rx='{size * 0.2266:.1f}' fill='{OLIVE}'/>" + burst(x, y, size, "#fff")
+
+
+def frame(s, w, h, small=False):
+    """A window with its title bar. A small one can only be closed."""
+    a, c = T["app"][s], T["app"][s][MODE]
+    g, ink = box(0, 0, w, h, c["page"], a["radius"]["surface"]), c["text"]
+    if s == "windows": g += "".join(word(w - 23 - 46 * n, 21, q, 13, ink, 400, "middle") for n, q in enumerate("×" if small else "×□−"))
+    elif s == "mac": g += "".join(f"<circle cx='{22 + n * 20}' cy='{26 if not small else 16}' r='6' fill='{q if n == 0 or not small else '#4a4a4c'}'/>" for n, q in enumerate(("#ff5f57", "#febc2e", "#28c840")))
+    return g
+
+
+def button(s, x, y, words, main=False, w=96):
+    a, c = T["app"][s], T["app"][s][MODE]
+    ink = c["text"] if not main else "#000000" if s == "windows" else "#ffffff"
+    return box(x, y, w, 32, c["accentIfNone"] if main else c["control"], a["radius"]["control"]) + word(x + w / 2, y + 21, words, 14 * a["textScale"], ink, 400 if s == "windows" else 600, "middle")
+
+
+def rows(s, x, y, w, all):
+    a, c = T["app"][s], T["app"][s][MODE]
+    k, h, gap, g = a["textScale"], ROW[s], 4 if s == "windows" else 0, ""
+    if not gap: g += box(x, y, w, h * len(all), c["card"], a["radius"]["card"])
+    for n, (title, words, control) in enumerate(all):
+        top = y + n * (h + gap); mid = top + h / 2
+        if gap: g += box(x, top, w, h, c["card"], a["radius"]["card"])
+        elif n: g += box(x + 12, top, w - 24, 1, c["line"])
+        g += word(x + 16, mid - 3, title, 14 * k, c["text"]) + word(x + 16, mid + 15, words, 12 * k, c["textSecondary"])
+        if control == "on": g += switch(s, x + w - 16, mid, c["accentIfNone"], solid[0](c["text"])) + (word(x + w - 62, mid + 5, "On", 14, c["text"], 400, "end") if s == "windows" else "")
+        elif control: g += button(s, x + w - 16 - 96, mid - 16, control)
+    return g
+
+
+def dots(x, y, n, at): return "".join(f"<circle cx='{x + 4 + 16 * i}' cy='{y}' r='4' fill='#fff' fill-opacity='{1 if i == at else 0.35}'/>" for i in range(n))
+
+
+FILES = ("Open letters with OddMail", "When you double-click one.", "Choose")
+SIGN_IN = ("Start when you sign in", "So that no letter is missed.", "on")
+
+
+def welcome(s, asked, pages=1):
+    a, c = T["app"][s], T["app"][s][MODE]
+    k, top = a["textScale"], dict(windows=28, mac=44, linux=52)[s]
+    g = frame(s, 520, 560, True) + tile(32, top, 56) + word(32, top + 98, "Welcome to OddMail", 28 * k, c["text"], 600)
+    g += word(32, top + 128, "Write a letter, press Send, and see when it was read.", 14 * k, c["textSecondary"]) + rows(s, 32, top + 154, 456, asked)
+    return g + (dots(32, 520, pages, 0) if pages > 1 else "") + button(s, 392, 504, "Next" if pages > 1 else "Start", True)
+
+
+def trying(s):
+    a, c = T["app"][s], T["app"][s][MODE]
+    g = frame(s, 520, 560, True) + word(32, 58, "Try it", 28, c["text"], 600) + word(32, 88, "Press the shortcut, write a line, and press Enter.", 14, c["textSecondary"])
+    g += rows(s, 32, 114, 456, (("Shortcut", "Click the box to press other keys.", "Alt + M"),)) + box(32, 202, 456, 132, c["card"], 4) + word(48, 230, "To: yourself", 12, c["textSecondary"]) + word(48, 256, "See you at eight.", 14, c["text"]) + box(152, 243, 1.5, 18, c["text"])
+    g += word(32, 362, "OddMail waits next to the clock.", 12, c["textSecondary"])
+    return g + dots(32, 520, 2, 1) + button(s, 288, 504, "Back") + button(s, 392, 504, "Start", True)
+
+
+def bad_start():
+    c = T["app"]["windows"][MODE]
+    main = frame("windows", 420, 300) + word(24, 60, "Letters", 28, c["text"], 600)
+    g = f"<g transform='translate(130 0)' opacity='.75'>{main}</g><g transform='translate(0 70)'>" + frame("windows", 430, 420, True) + burst(24, 20, 60, "#fff") + word(28, 116, "Welcome to OddMail", 26, c["text"], 600)
+    g += rows("windows", 28, 134, 374, (("Look for updates", "Once a day.", "on"), ("Your name", "On your letters.", "Nobody"), ("Dark pages", "Easier on the eyes.", "Off")))
+    return g + dots(28, 390, 4, 0) + button("windows", 102, 374, "Skip setup") + button("windows", 206, 374, "Later") + button("windows", 310, 374, "Next", True, 92) + "</g>"
+
+
+def start():
+    at = lambda x, y, g: f"<g transform='translate({x} {y})'>{g}</g>"
+    b = label(60, 38, "One page. The same places in every app", True) + at(60, 60, welcome("windows", (FILES, SIGN_IN)) + across(0, 520, 574, "520", False) + down(0, 560, 532, "560") + down(28, 84, -12, "56", True))
+    b += label(700, 38, "The same on a Mac", True) + at(700, 60, welcome("mac", (FILES, SIGN_IN)))
+    b += label(60, 708, "With a shortcut there is a second page, where you use it", True) + at(60, 730, trying("windows") + across(392, 488, 552, "96", False))
+    b += label(700, 708, "Two windows, no tile, four pages, questions nobody has", False) + at(700, 730, bad_start())
+    save("windows-start.svg", 1290, 1330, b)
+
+
+def side(s, h, items, chosen=0, search="Find a letter", version="v1.0.0"):
+    """The sidebar from top to bottom. None is a line."""
+    a, c = T["app"][s], T["app"][s][MODE]
+    k, w, ink, quiet, r, marks = a["textScale"], a["sidebar"], c["text"], c["textSecondary"], a["radius"], {}
+    g = box(0, 0, w, h, c["sidebar"], r["surface"]) + box(w - 20, 0, 20, h, c["sidebar"]) if s != "windows" else ""
+    y = 62 if s == "mac" else 14 if s == "windows" else 10
+    field = lambda y: box(12, y, w - 24, 28 if s == "mac" else 32, c["control"], 14 if s == "mac" else r["control"]) + word(38, y + (19 if s == "mac" else 21), search, 14 * k, quiet) + f"<circle cx='25' cy='{y + (13 if s == 'mac' else 15)}' r='4.5' fill='none' stroke='{solid[0](quiet)}' stroke-width='1.4'/>"
+    if s == "mac" and search: g += field(56); y = 94
+    g += burst(12, y, 48, solid[0](ink)) + word(68, y + 22, "OddMail", 14 * k, ink, 600) + word(68, y + 39, version, 12 * k, quiet); y += 58
+    if s != "mac" and search: g += field(y); y += 44
+    marks["first"] = y
+    for n, words in enumerate(items):
+        if words is None: g += box(12, y + 7, w - 24, 1, c["line"]); y += 15; continue
+        height, on, mac = a["menuRow"], n == chosen, s == "mac"
+        if on: g += box(10, y, w - 20, height, c["accentIfNone"] if mac else c["selected"], r["popupItem"]) + (box(10, y + height / 2 - 8, 3, 16, c["accentIfNone"], 1.5) if s == "windows" else "")
+        g += word(44, y + height / 2 + 5, words, 14 * k, "#ffffff" if mac and on else ink) + f"<rect x='21' y='{y + height / 2 - 6}' width='12' height='12' rx='3' fill='none' stroke='{'#fff' if mac and on else solid[0](quiet)}' stroke-width='1.4'/>"
+        y += height + (4 if s == "windows" else 0 if mac else 2)
+    return g
+
+
+GOOD = ("Letters", "Drafts", "Archive", None, "Settings", "About")
+
+
+def main_window(s, w, h, inside, **more):
+    a, c = T["app"][s], T["app"][s][MODE]
+    bar = frame(s, w, h)
+    return box(0, 0, w, h, c["page"], a["radius"]["surface"]) + (bar + side(s, h, **more) if s == "windows" else bar + side(s, h, **more) + frame(s, 0, 0)) + inside
+
+
+def sidebar():
+    at = lambda x, y, g: f"<g transform='translate({x} {y})'>{g}</g>"
+    c, W, H = T["app"]["windows"][MODE], 600, 380
+    def letters(x, k=1, title=76):
+        g = word(x, title, "Letters", 28 * k, c["text"], 600) + word(x, title + 32, "12 letters", 12, c["textSecondary"]) + button("windows", W - 24 - 110, title + 12, "Newest ⌄", w=110)
+        for n, (who, what) in enumerate((("Jane Doe", "See you at eight"), ("Tom R.", "The samples arrived"), ("Maria Keller", "Invoice 2041"))):
+            g += box(x, title + 56 + n * 60, W - 24 - x, 56, c["card"], 4) + word(x + 16, title + 80 + n * 60, who, 14, c["text"]) + word(x + 16, title + 98 + n * 60, what, 12, c["textSecondary"])
+        return g
+    b = label(60, 38, "Windows, and Linux in the same order", True) + at(60, 60, main_window("windows", W, H, letters(244), items=GOOD) + across(0, 220, H + 14, "220", False) + down(72, 104, -12, "32", True) + down(116, 152, W + 12, "36"))
+    b += label(780, 38, "On a Mac the search comes first", True) + at(780, 60, main_window("mac", W, H, letters(256, 0.55, 40), items=GOOD) + across(0, 232, H + 14, "232", False))
+    b += label(60, 528, "No search, and Settings is spread over the sidebar", False) + at(60, 550, main_window("windows", W, 340, letters(244), items=("Letters", None, "General", "Files", "Sending", None, "About"), search=None))
+    b += label(780, 528, "The search is on the page, the version has no v", False) + at(780, 550, main_window("windows", W, 340, letters(244) + box(320, 88, 120, 32, c["control"], 4) + word(334, 109, "Find", 14, c["textSecondary"]), items=("Letters", "Drafts", "Settings", "Archive", "About"), search=None, version="1.0.0"))
+    save("windows-sidebar.svg", 1450, 930, b)
+
+
+def empty():
+    at = lambda x, g: f"<g transform='translate({x} 60)'>{g}</g>"
+    c, W, H = T["app"]["windows"][MODE], 440, 330
+    def page(title, words, do=None, y=130):
+        g = frame("windows", W, H) + word(W / 2, y, title, 20, c["text"], 600, "middle") + word(W / 2, y + 28, words, 14, c["textSecondary"], 400, "middle")
+        return g + (button("windows", W / 2 - 60, y + 46, do, True, 120) if do else "")
+    b = label(30, 38, "A list: what comes, and how", True) + at(30, page("No letters yet", "Press Write, and what you send is here."))
+    b += label(500, 38, "A window that starts with a file", True) + at(500, page("Drop letters here", "Or a whole folder of them.", "Choose files"))
+    bad = box(24, 50, W - 48, 180, c["card"], 8, "stroke='#fff' stroke-opacity='.4' stroke-dasharray='7 6'") + box(24, 246, W - 48, 60, c["card"], 4) + word(40, 281, "Write from the right-click menu too", 14, c["text"]) + button("windows", W - 136, 260, "Turn on")
+    bad += f"<path d='M{W / 2 - 20} 78h40v26h-40zl20 16 20-16' fill='none' stroke='#fff' stroke-width='2.5'/>"
+    b += label(970, 38, "A box, a picture, a joke, and an offer", False) + at(970, frame("windows", W, H) + bad + word(W / 2, 142, "It's lonely in here!", 20, c["text"], 600, "middle") + word(W / 2, 170, "Get started by adding your first letter.", 14, c["textSecondary"], 400, "middle"))
+    save("windows-empty.svg", 1440, 420, b)
+
+
+for make in (settings, answers, toasts, start, sidebar, empty): make()

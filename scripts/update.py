@@ -6,6 +6,7 @@ data/apps.json says which apps there are. Everything else comes from GitHub:
   released   there is a release that is not a draft or a test version, with files to download
   works      the repository has source code
   coming     anything else
+  An app with "wait" in apps.json is never released, even if there are files: the owner says when it is good enough.
   web        the app has "open" in apps.json, the address where it runs in the browser, and that answers
 Measured speeds come from docs-internal/SPEED.md of the app, see "Speed" in design/website.md.
 A website is linked only if it answers. If GitHub doesn't answer, nothing is changed.
@@ -115,7 +116,8 @@ def look_at(app):
     out = dict(name=app["name"], repo=app["repo"], about=app["about"], state="coming", source=repo and repo["html_url"], site=None, open=None, version=None, date=None, files=[], speed=[], stars=repo["stargazers_count"] if repo else 0)
     if not repo: return out
     release = api(app["repo"] + "/releases/latest")          # GitHub leaves out drafts and test versions here
-    files = files_of(release) if release else []
+    files = files_of(release) if release and not app.get("wait") else []
+    if release and app.get("wait"): print(f"  {app['name']}: has a release, but apps.json says that it waits")
     if files: out.update(state="released", version=release["tag_name"].lstrip("v"), date=release["published_at"][:10], files=files)
     elif app.get("open") and answers(app["open"]): out.update(state="web", open=app["open"])
     elif api(app["repo"] + "/contents/src"): out["state"] = "works"

@@ -4,6 +4,7 @@ Opens the pages in a browser that nobody sees, 1280, 390 and 320 wide, and says
 - which heading or big number isn't Oddface 400 without letter spacing, and which language should not have it
 - which heading is wider than its column
 - what is in the menu besides Downloads, Donate, Discord, GitHub, or is missing there (an app that runs in the browser has no Downloads)
+- whether the first button says "Download" although the Downloads page has no file
 - whether all-three.webp is there, in 1600 x 827 (or 2400 x 1240 for sharp screens), on the app's color
 - which part of a page and which picture has the color of another app
 - in which picture a Mac window has a colored sidebar or toolbar (it looks beside the three buttons of the window)
@@ -176,6 +177,10 @@ class Check:
             menus = {}
             for width in WIDTHS[:2]:
                 page.set_viewport_size(dict(width=width, height=900)); page.wait_for_timeout(120); menus[width] = page.evaluate(MENU)
+            offers = page.evaluate("[...document.querySelectorAll('main a, main button, .hero a')].slice(0, 8).some(e => /^(download|get it)( |$)/i.test(e.innerText.trim()) && !e.disabled)")
+            if offers:
+                self.open(page, "downloads/"); page.wait_for_timeout(300)
+                if not page.evaluate("[...document.querySelectorAll('a[href]')].some(a => /\\/releases\\/(latest\\/)?download\\/|\\.(exe|msi|dmg|appimage|zip|deb)$/i.test(a.href))"): self.fault('the first button says "Download", but there is no file. Without a release it is "Coming soon" and disabled')
             home = urlsplit(app[1]).path if app[1] else urlsplit(self.base).path
             links = [urlsplit(unquote(u)).path for u in re.findall(r"<loc>([^<]+)</loc>", text)] or [urlsplit(u).path for u in page.eval_on_selector_all("a[href]", "all => all.filter(a => a.origin === location.origin).map(a => a.href)")]
             b.close()

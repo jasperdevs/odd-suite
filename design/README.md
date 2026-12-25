@@ -82,7 +82,9 @@ Hold your work against this list. Every line is yes or no.
 - [ ] Only the text sizes 12, 14, 20, 28, and spaces in steps of 4
 - [ ] The accent comes from the system, and one button per window has it
 - [ ] The answer buttons say what they do, in the order of the system
-- [ ] Every list has its two empty lines
+- [ ] The [first start](windows.md#first-start) is one window of 520 x 560 with the logo on its color, and asks at most three things
+- [ ] The [sidebar](windows.md#the-sidebar) has logo, search, pages, a line, Settings, About, in this order
+- [ ] Every list and every window that starts empty has its title and its one sentence
 - [ ] Every window can be used without a mouse, and Escape closes it
 - [ ] Every button with only an icon has a name
 - [ ] With animations off nothing moves
@@ -95,13 +97,13 @@ Hold your work against this list. Every line is yes or no.
 - [ ] The demo shows one whole job, and its last picture makes sense alone
 - [ ] Nothing in it means "screenshot", unless it is OddSnap
 - [ ] With reduced motion everything stands still and can still be understood
-- [ ] No download button for something that isn't released
+- [ ] No download button for something that isn't released, also not one that only leads to the Downloads page
 - [ ] No request to anyone but GitHub, no cookies
 - [ ] Every page has its own title and description, and its text without scripts
 - [ ] All addresses work under the base path
 
 **Words**
 - [ ] No word from the [list](words.md#words-that-dont-appear)
-- [ ] No long dash, no semicolon, no exclamation mark but the one
+- [ ] No long dash, no semicolon, no exclamation mark
 - [ ] No sentence over 20 words
 - [ ] Every number has a source, every claim was tried

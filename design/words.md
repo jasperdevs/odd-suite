@@ -35,7 +35,7 @@ A sentence with more than 20 words is two sentences.
 | Capitals | Only the first word and names: "Show older versions". Also in buttons, menus, and titles. |
 | Period | After every full sentence, also a single one under a title. Never after a title, button, label, or toast title. |
 | Long dash | Never, and no semicolon. Make two sentences. |
-| Exclamation mark | One in the whole app, at the end of the first start: "You're all set!" OddSnap has a second one after installing |
+| Exclamation mark | None. OddSnap has two old ones, in its first start and after installing |
 | Three dots | Three periods, for work that is going on ("Making it smaller...") and menu items that ask for more ("Open image...") |
 | And | A comma before it: "taking, editing, and sharing" |
 | Contractions | Yes: don't, it's, isn't |
@@ -78,7 +78,7 @@ How to get there: take out the word for the machinery (prune, overlay, verify), 
 
 **Working.** "Writing captions..." If it takes long: "This can take a minute. You can keep working."
 
-**First start.** "Welcome to OddSnap", "How it works", "You're all set!". Three or four steps, each a command and one sentence. Every step can be skipped.
+**First start.** "Welcome to OddMail", one sentence, at most three questions, "Start". With a shortcut there is a second page, "Try it". See [First start](windows.md#first-start).
 
 **Privacy.** The whole policy in one line first: "Your captures stay on your computer unless you send them somewhere. No account, no ads, no tracking." Then who sees what, by name. If something can't be promised, say "tries to".
 

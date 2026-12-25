@@ -121,7 +121,7 @@ The command comes with every download, and works in the next terminal that is op
 |---|---|
 | Windows | The program is in a folder of its own beside the app, `command\oddzip.exe`. Windows takes `oddzip.exe` and `OddZip.exe` for the same file, so they can't be neighbors. Setup and updates put this folder on the person's own path, and removing the app takes it off |
 | Linux | A `.deb` puts it into `/usr/bin`. An AppImage makes a link in `~/.local/bin` on its first start |
-| Mac | A link in `~/.local/bin`. A Mac doesn't look there by itself, so the first start offers to add it to `~/.zprofile`, and says so |
+| Mac | A link in `~/.local/bin`. A Mac doesn't look there by itself, so Settings offers to add it to `~/.zprofile`, and says so |
 
 Settings has a switch for it: **Use in the terminal.** "Type oddzip in any new terminal." A portable copy leaves the path alone until this is on.
 
