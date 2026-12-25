@@ -135,7 +135,8 @@ def make_letters():
         name = name or name_of(char)
         path.simplify(fix_winding=True, keep_starting_points=False)
         x0 = bounds(path)[0]
-        paths[name] = shifted(path, SIDE * K - x0)
+        # The tail of j hangs under the letter before it, so that its stem stands as close as any other.
+        paths[name] = shifted(path, (SIDE - (44 if name in ("j", "dotlessj") else 0)) * K - x0)
         if char: chars[ord(char)] = name
 
     G["asterisk"] = burst()
@@ -309,7 +310,7 @@ def profile(path):
 
 
 def kerning(paths, advance, wanted):
-    """Closes the holes that open letters such as T, L and v make, and never lets two letters touch."""
+    """Closes the holes that open letters such as T, L and v make, and moves two letters apart that would touch."""
     ends = {n: profile(paths[n]) for n in wanted}
     depth, pairs = 46 * K, {}
     for a in wanted:
@@ -320,14 +321,17 @@ def kerning(paths, advance, wanted):
             both = np.isfinite(gap)
             either = np.isfinite(right) | np.isfinite(left)
             if not both.any(): continue
+            # Neighbours in height count too, so that corners do not touch.
+            near = min(np.min(right[i] + left[max(0, i - 2):i + 3]) for i in range(len(ROWS)) if np.isfinite(right[i]))
+            if near < 8 * K:                # two tails, as in gj
+                pairs[a, b] = int(round((17 * K - near) / 2) * 2)
+                continue
             # The room between them, not counting anything deeper than depth.
             room = np.where(np.isfinite(gap), np.minimum(gap, depth), depth)
             zone = either & (ROWS >= 0) & (ROWS <= (CAP if a[0].isupper() or b[0].isupper() else X))
             if zone.sum() < 6: continue
             loose = room[zone].mean() - 27 * K
             if loose <= 0: continue
-            # Neighbours in height count too, so that corners do not touch.
-            near = min(np.min(right[i] + left[max(0, i - 2):i + 3]) for i in range(len(ROWS)) if np.isfinite(right[i]))
             move = min(loose * 1.5, near - 17 * K, 60 * K)
             if move > 3 * K: pairs[a, b] = -int(round(move / 2) * 2)
     return pairs
@@ -345,6 +349,14 @@ def feature(paths, advance):
             for r in group(b):
                 if r in EXTRA or (a in "TVWYFP" and r != b and v < -40): continue
                 flat[l, r] = v
+    # A mark under a letter can meet the tail of j, as in ąj.
+    tail = profile(paths["j"])[0]
+    for n in BASE:
+        if n.endswith("comb") or n not in advance: continue
+        right = advance[n] - profile(paths[n])[1]
+        near = min((np.min(right[i] + tail[max(0, i - 2):i + 3]) for i in range(len(ROWS)) if np.isfinite(right[i])), default=np.inf)
+        for r in group("j"):
+            if near + flat.get((n, r), 0) < 8 * K: flat[n, r] = int(round((17 * K - near) / 2) * 2)
     # A wide accent over i or l would run into a T that has moved over it, so those have no pairs.
     out = ["languagesystem DFLT dflt;", "languagesystem latn dflt;", "feature kern {", *(f"  pos {l} {r} {v};" for (l, r), v in sorted(flat.items())), "} kern;"]
     return "\n".join(out), flat
@@ -352,7 +364,7 @@ def feature(paths, advance):
 
 FIXED = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}
 KERNED = {"period", "comma", "hyphen", "endash", "emdash", "quoteright", "quoteleft", "quotedblright", "quotedblleft", "quotesingle", "quotedbl", "slash", "parenleft", "parenright",
-          "ampersand", "germandbls", "question", "exclam", "colon", "semicolon", "oslash", "Oslash", "lslash", "Lslash", "Dcroat", "dcroat", "thorn", "Thorn", "ae", "AE", "oe", "OE", "ohorn", "uhorn", "at"}
+          "ampersand", "bracketleft", "braceleft", "underscore", "quotesinglbase", "quotedblbase", "germandbls", "question", "exclam", "colon", "semicolon", "oslash", "Oslash", "lslash", "Lslash", "Dcroat", "dcroat", "thorn", "Thorn", "ae", "AE", "oe", "OE", "ohorn", "uhorn", "at"}
 
 
 # ------------------------------------------------------------------ files
