@@ -69,7 +69,7 @@ The first row is the app. Times are in `ms`, `s`, or `min`. Under the table: whe
 
 **Buttons.** One main button per screen. It is filled: `--main` on paper, white on the color. The second has an outline of 1: `--line` on paper, white at 55 % on the color. The icon moves a little when you point at it: a download drops 3 px.
 
-**Header.** The wordmark with the logo as its O at the left. At the right Downloads, Donate, the Discord icon, the GitHub icon, in this order and nothing else. No Compare, no Blog, no language: they are in the footer and on the home page. It is the same before the first release. GitHub may have the number of its stars beside it. The wordmark is 34 high, and on phones only the logo stays from it. Over the first screen the header is see-through and white.
+**Header.** The wordmark with the logo as its O at the left. At the right Downloads, Donate, the Discord icon, the GitHub icon, in this order and nothing else, on phones too. No Compare, no Blog, no language: they are in the footer and on the home page. It is the same before the first release. GitHub may have the number of its stars beside it. The wordmark is 34 high, and on phones only the logo stays from it. Over the first screen the header is see-through and white.
 
 **Footer.** One line, wordmark, license, then GitHub, Discord, Blog, Changelog, Privacy, language, and "Part of [OddSuite]" once that is up.
 

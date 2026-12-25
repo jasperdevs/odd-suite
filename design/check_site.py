@@ -142,7 +142,9 @@ class Check:
             b = browser(p); page = self.context(b).new_page(); self.open(page, "")
             app = page.evaluate("[document.documentElement.dataset.app, document.querySelector('link[rel=canonical]')?.href, document.title]")
             text = page.evaluate("fetch('sitemap.xml').then(r => r.ok ? r.text() : '', () => '')")
-            menu = page.evaluate(MENU)
+            menus = {}
+            for width in WIDTHS[:2]:
+                page.set_viewport_size(dict(width=width, height=900)); page.wait_for_timeout(120); menus[width] = page.evaluate(MENU)
             home = urlsplit(app[1]).path if app[1] else urlsplit(self.base).path
             links = [urlsplit(unquote(u)).path for u in re.findall(r"<loc>([^<]+)</loc>", text)] or [urlsplit(u).path for u in page.eval_on_selector_all("a[href]", "all => all.filter(a => a.origin === location.origin).map(a => a.href)")]
             b.close()
@@ -151,7 +153,8 @@ class Check:
         self.app = next((known[h.lower()] for h in hints if h.lower() in known), None)
         if not self.app: sys.exit("Which app is this? Add <html data-app=\"OddZip\">, see design/color.md.")
         if self.app != "OddSnap" and app[0] != self.app: self.fault(f'<html data-app="{self.app}"> is missing, so the page has no color of its own')
-        if menu != ["Downloads", "Donate", "Discord", "GitHub"]: self.fault(f"the menu is {', '.join(menu) or 'empty'}. It has to be Downloads, Donate, Discord, GitHub")
+        for width, menu in menus.items():
+            if menu != ["Downloads", "Donate", "Discord", "GitHub"]: self.fault(f"the menu at {width} is {', '.join(menu) or 'empty'}. It has to be Downloads, Donate, Discord, GitHub")
         names = list(dict.fromkeys([""] + [l[len(home):] for l in links if l.startswith(home) and not re.search(r"\.\w+$", l)]))
         other = [n for n in names if re.match(r"^[a-z]{2}(-[a-z]+)?/", n)]
         # Every page in English, and the first one in every other language.
