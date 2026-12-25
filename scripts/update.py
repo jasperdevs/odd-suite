@@ -6,6 +6,7 @@ data/apps.json says which apps there are. Everything else comes from GitHub:
   released   there is a release that is not a draft or a test version, with files to download
   works      the repository has source code
   coming     anything else
+Measured speeds come from docs-internal/SPEED.md of the app, see "Speed" in design/website.md.
 A website is linked only if it answers. If GitHub doesn't answer, nothing is changed.
 """
 import json, os, re, sys, urllib.error, urllib.request
@@ -60,6 +61,26 @@ def answers(url):
     except Exception: return False
 
 
+def milliseconds(text):
+    """"8 ms", "1.2 s", or "3 min"."""
+    m = re.fullmatch(r"([\d.,]*\d)\s*(ms|s|min)", text.strip())
+    return m and float(m[1].replace(",", "")) * {"ms": 1, "s": 1000, "min": 60000}[m[2]]
+
+
+def speeds(app, page):
+    """The measurements an app shows: tables between <!-- speed --> and <!-- /speed -->, each with a line of how."""
+    link, out = f"https://github.com/{OWNER}/{app['repo']}/blob/HEAD/docs-internal/SPEED.md", []
+    for part in re.findall(r"<!-- speed -->(.*?)<!-- /speed -->", page, re.S):
+        rows = [[c.strip(" *`") for c in line.strip().strip("|").split("|")] for line in part.splitlines() if line.strip().startswith("|")]
+        how = " ".join(line.strip() for line in part.splitlines() if line.strip() and not line.strip().startswith("|"))
+        runs = [dict(name=r[0], ms=milliseconds(r[1])) for r in rows[2:] if len(r) > 1]
+        # Without what, how, and a time for each there is nothing to believe, so it is left out.
+        if len(rows) < 3 or not how or not runs or any(not r["ms"] for r in runs) or not runs[0]["name"].startswith(app["name"]):
+            print(f"  {app['name']}: a table in SPEED.md is not as design/website.md says"); continue
+        out.append(dict(what=rows[0][0], runs=runs, how=re.sub(r"\[([^]]*)\]\([^)]*\)", r"\1", how), source=link))
+    return out
+
+
 def update_logo(app):
     """Takes the newest logo that passes the check, on a clean tile."""
     if "logo" not in app: return             # OddSnap's is the one the others are measured by, see design/logo
@@ -90,16 +111,22 @@ def update_logo(app):
 
 def look_at(app):
     repo = api(app["repo"])
-    out = dict(name=app["name"], repo=app["repo"], about=app["about"], state="coming", source=repo and repo["html_url"], site=None, version=None, date=None, files=[], stars=repo["stargazers_count"] if repo else 0)
+    out = dict(name=app["name"], repo=app["repo"], about=app["about"], state="coming", source=repo and repo["html_url"], site=None, version=None, date=None, files=[], speed=[], stars=repo["stargazers_count"] if repo else 0)
     if not repo: return out
     release = api(app["repo"] + "/releases/latest")          # GitHub leaves out drafts and test versions here
     files = files_of(release) if release else []
     if files: out.update(state="released", version=release["tag_name"].lstrip("v"), date=release["published_at"][:10], files=files)
     elif api(app["repo"] + "/contents/src"): out["state"] = "works"
+    page = get(f"https://raw.githubusercontent.com/{OWNER}/{app['repo']}/HEAD/docs-internal/SPEED.md", api=False)
+    if page: out["speed"] = speeds(app, page.decode("utf-8"))
     site = app.get("site") or repo.get("homepage")
     if site and answers(site): out["site"] = site
     update_logo(app)
     return out
+
+
+def shown(ms):
+    return f"{ms:.3g} ms" if ms < 1000 else f"{ms / 1000:.3g} s" if ms < 60000 else f"{ms / 60000:.3g} min"
 
 
 def table(apps):
@@ -112,7 +139,8 @@ def table(apps):
         if a["state"] == "released":
             have = [names[s] for s in names if any(f["system"] == s for f in a["files"])]
             state = f"[Download {a['version']}]({a['source']}/releases/latest)<br>{', '.join(have)}"
-        rows.append(f"| <img src=\"logos/{a['repo']}.svg\" width=\"48\" alt=\"\"> | **{a['name']}** | {a['about']} | {state} | {' · '.join(links)} |")
+        fast = "".join(f"<br>{s['what']}: {', '.join(r['name'] + ' ' + shown(r['ms']) for r in s['runs'])}. [Measured]({s['source']})" for s in a["speed"][:1])
+        rows.append(f"| <img src=\"logos/{a['repo']}.svg\" width=\"48\" alt=\"\"> | **{a['name']}** | {a['about']}{fast} | {state} | {' · '.join(links)} |")
     return "\n".join(rows)
 
 

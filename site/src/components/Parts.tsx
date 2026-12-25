@@ -36,6 +36,13 @@ export function useSeen<T extends Element>(once = false) {
   return [ref, seen] as const;
 }
 
+/** Whether the visitor wants nothing to move. */
+export function useStill() {
+  const [still, setStill] = useState(false);
+  useEffect(() => { setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
+  return still;
+}
+
 /** The title of a section. A window lights up behind it, once, when it comes into view. */
 export function Title({ children }: { children: ReactNode }) {
   const [ref, seen] = useSeen<HTMLHeadingElement>(true);

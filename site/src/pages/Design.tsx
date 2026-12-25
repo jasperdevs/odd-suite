@@ -5,8 +5,17 @@ import wrong from "../../../design/img/logo-wrong.svg?url";
 import settings from "../../../design/img/windows-settings.svg?url";
 import answers from "../../../design/img/windows-answers.svg?url";
 import three from "../../../design/img/app-three.webp?url";
-import { colors, guide, names, repo } from "../data";
+import { colors, guide, names, repo, type Speed } from "../data";
+import Race from "../components/Race";
 import { PageHeader, Shape, Title } from "../components/Parts";
+
+/** From core/README.md, "What it brings". */
+const walk: Speed = {
+  what: "Listing 245,908 files and folders",
+  runs: [{ name: "Our part in Rust, 8 threads", ms: 526 }, { name: ".NET 9, 1 thread", ms: 3905 }],
+  how: "Measured on December 24, 2026, in C:\\Program Files, with sizes and times. The middle of 5 runs, on an Intel Core Ultra 7 265K with an SSD and Windows 11.",
+  source: `${repo}/blob/main/core/README.md#what-it-brings`,
+};
 
 function Swatch({ name }: { name: string }) {
   const { color } = colors[name];
@@ -64,6 +73,12 @@ export default function Design() {
         <p className="lead">A website has the app's color and plays around. An app is quiet and takes the colors, the corners, and the order of buttons from the system.</p>
         <img className="wide" src={three} width="1600" height="827" alt="OddSnap's Settings on Windows, macOS, and Linux" loading="lazy" />
         <div className="paper"><img src={settings} alt="The sizes of Settings on the three systems, such as a sidebar of 220 and rows of 68, 37, and 50" loading="lazy" /><img src={answers} alt="Two right questions, with Delete first on Windows and last on Mac and Linux, and a wrong one with Yes and No" loading="lazy" /></div>
+      </section>
+
+      <section className="section">
+        <Title>Fast is a number</Title>
+        <p className="lead">Fast, free, open source, and modern: every app has to be all four. A website shows the first one as a race that plays the measured times. This one is the part that lists folders. Every app can use it.</p>
+        <Race speed={walk} />
       </section>
 
       <section className="section">

@@ -1,9 +1,10 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { chipNames, colors, coming, discord, family, listed, released, names, repo, states, systemNames, systems, useHere, type OddApp } from "../data";
+import { chipNames, colors, coming, discord, family, fast, listed, released, names, repo, states, systemNames, systems, useHere, type OddApp } from "../data";
 import Field from "../components/Field";
 import { ArrowIcon, DownloadIcon, GitHubIcon, systemIcons } from "../components/Icons";
 import { AppLinks, Lights, Name, Shape, Tile, Title, useSeen } from "../components/Parts";
+import Race from "../components/Race";
 import { Scene } from "../components/Scenes";
 import Stage from "../components/Stage";
 
@@ -34,20 +35,20 @@ function Card({ app }: { app: OddApp }) {
 }
 
 const facts: { title: string; text: string; picture: ReactNode }[] = [
+  { title: "Fast", text: "Half a second to start, and an answer to every click within 0.1. That is the goal, and what we measure is shown here.", picture: <Run /> },
   { title: "Free", text: "No ads and no paid version. Donations help, but nothing waits behind them.", picture: <Beat /> },
   { title: "Open source", text: "The code of every app is public, and so is the code of this website.", picture: <Code /> },
-  { title: "No account", text: "You install an app and use it. Nobody asks who you are.", picture: <Nobody /> },
-  { title: "Stays on your computer", text: "Your files stay with you, unless you send them somewhere.", picture: <Monitor /> },
-  { title: "Looks at home", text: "Each app takes the fonts, buttons, and colors of your system.", picture: <Homes /> },
+  { title: "Modern", text: "Each app takes the fonts, buttons, and colors of your system, light or dark.", picture: <Homes /> },
+  { title: "Stays on your computer", text: "No account. Your files stay with you, unless you send them somewhere.", picture: <Monitor /> },
   { title: "One job each", text: "Take the apps you need and leave the rest. None of them needs another.", picture: <One /> },
 ];
 
 const Square = ({ children }: { children: ReactNode }) => <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M0 0h100v100H0z" />{children}</svg>;
 const Pane = ({ x, y, w = 14, h = 14, className, fill = "#fff", i = 0 }: { x: number; y: number; w?: number; h?: number; className?: string; fill?: string; i?: number }) => <rect x={x} y={y} width={w} height={h} rx="3.500" fill={fill} className={className} style={{ animationDelay: `${i * 0.12}s` }} />;
 /* The pictures of the facts are made of windows as well. */
+function Run() { return <Square>{[1, 3, 0].map((late, y) => Array.from({ length: 5 }, (_, x) => <Pane key={`${x} ${y}`} x={17 + x * 14} y={26 + y * 18} w={10} h={12} className="write" i={x * (1 + late) + 1} />))}</Square>; }
 function Beat() { return <Square><g className="beat">{["01100110", "11111111", "11111111", "01111110", "00111100", "00011000"].flatMap((r, y) => [...r].map((c, x) => c === "1" && <Pane key={`${x} ${y}`} x={16 + x * 8.700} y={24 + y * 8.700} w={7} h={7} />))}</g></Square>; }
 function Code() { return <Square>{[[18, 38, 0], [30, 22, 12], [24, 46, 12], [36, 28, 24], [18, 34, 0]].map(([w, w2, x], i) => <g key={i}><Pane x={18 + x} y={20 + i * 13} w={w * 0.6} h={7} fill="var(--brand-pale)" className="write" i={i * 2} /><Pane x={18 + x + w * 0.6 + 5} y={20 + i * 13} w={w2 * 0.7} h={7} className="write" i={i * 2 + 1} /></g>)}</Square>; }
-function Nobody() { return <Square><g fill="var(--brand-pale)"><circle cx="50" cy="38" r="15" /><path d="M22 80a28 24 0 0 1 56 0Z" /></g><path className="strike" pathLength={1} d="M20 20 80 80" stroke="#fff" strokeWidth="9" strokeLinecap="round" /></Square>; }
 function Monitor() { return <Square><rect x="16" y="20" width="68" height="48" rx="7" fill="none" stroke="#fff" strokeWidth="5" /><path d="M50 68v12M34 81h32" stroke="#fff" strokeWidth="5" strokeLinecap="round" />{[0, 1, 2].map((i) => <Pane key={i} x={27 + i * 17} y={37} className="hop" i={i * 2} />)}</Square>; }
 function Homes() { return <Square>{([[20, 3], [38, 9], [56, 14]] as const).map(([y, r], i) => <rect key={i} x={22} y={y} width="56" height="13" rx={r / 2} fill={["#fff", "var(--brand-pale)", "var(--brand-soft)"][i]} className="hop" style={{ animationDelay: `${i * 0.24}s` }} />)}</Square>; }
 function One() { return <Square>{Array.from({ length: 9 }, (_, i) => <Pane key={i} x={20 + (i % 3) * 22} y={20 + Math.floor(i / 3) * 22} w={16} h={16} fill={colors[family[i % family.length].name].color} className="blink-on" i={i * 3} />)}</Square>; }
@@ -75,7 +76,7 @@ export default function Home() {
         <div className="hero-text">
           <Name of="OddSuite" />
           <h1>Small free apps, one odd family</h1>
-          <p>{family.length} apps that each do one job, from screenshots to ZIP files. Open source, no account, and they work on your own computer.</p>
+          <p>{family.length} apps that each do one job, from screenshots to ZIP files. They have to be fast, free, open source, and modern.</p>
           <div className="get">
             <a className="button primary" href="#apps">See the apps</a>
             <a className="button" href={repo}><GitHubIcon />GitHub</a>
@@ -97,6 +98,7 @@ export default function Home() {
           <dl className="facts">
             {facts.map((fact) => <div key={fact.title}><div className="fact-picture">{fact.picture}</div><dt>{fact.title}</dt><dd>{fact.text}</dd></div>)}
           </dl>
+          {fast.length > 0 && <div className="races">{fast.map((app) => <Race key={app.repo} speed={app.speed[0]} app={app.name} />)}</div>}
         </section>
       </div>
 

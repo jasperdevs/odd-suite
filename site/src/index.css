@@ -141,9 +141,26 @@ main:has(.last) + .footer { margin-top: 0; }
 .fact-picture { color: var(--black); grid-row: 1 / -1; width: clamp(104px, 10vw, 144px); aspect-ratio: 1; }
 .fact-picture svg { display: block; width: 100%; height: 100%; }
 .fact-picture [class] { transform-box: fill-box; transform-origin: center; }
-.strike { stroke-dasharray: 1 1; }
 .facts dt { grid-area: 2 / 2; padding-inline-end: 20px; font-weight: 600; font-size: clamp(1.1875rem, 1.6vw, 1.375rem); line-height: 1.25; }
 .facts dd { grid-area: 3 / 2; margin-top: 6px; padding-inline-end: 20px; color: var(--quiet); line-height: 1.45; }
+
+/* A race of measured times. The first lane is the app. */
+.races { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 24px; margin-top: 24px; }
+.race { margin: 0; padding: clamp(20px, 3vw, 40px); border-radius: var(--radius-card); background: var(--brand-solid); color: #fff; }
+html[data-app="OddSuite"] .race:not([data-app]) { background: var(--black); }
+.race figcaption { font-size: var(--size-lead); font-weight: var(--weight-title); }
+.race dl { display: grid; gap: 18px; margin: 24px 0; }
+.race dt { margin-bottom: 8px; }
+.race dd { display: grid; grid-template-columns: 1fr 5.5rem; align-items: center; gap: 16px; margin: 0; }
+.race b { font-size: 1.375rem; font-variant-numeric: tabular-nums; text-align: right; }
+.lane { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; }
+.lane i { height: 26px; border-radius: 5px; background: rgb(255 255 255 / 0.14); }
+.lane .lit { background: var(--brand-pale); }
+.ours .lit { background: #fff; }
+.race p { max-width: 43rem; font-size: var(--size-quiet); }
+.race a { color: inherit; }
+.race .button { margin-top: 20px; }
+.race .button:disabled { opacity: 0.5; cursor: default; }
 
 .strip { overflow: hidden; color: #fff; }
 .strip i { background: var(--brand-color); }
@@ -302,7 +319,6 @@ main:has(.last) + .footer { margin-top: 0; }
   .strip > div { animation: along 46s linear infinite; }
   .beat { animation: beat 1.6s ease-in-out infinite; }
   .write { transform-origin: 0 50% !important; animation: write 5s var(--slow) infinite both; }
-  .strike { animation: strike 5s var(--slow) infinite both; }
   .hop { animation: hop 3s var(--slow) infinite; }
   .blink-on { animation: blink-on 3s infinite; }
   .brand:hover .burst, .brand:hover .shape { animation: turn 0.5s var(--spring); }
@@ -316,7 +332,6 @@ main:has(.last) + .footer { margin-top: 0; }
 @keyframes along { to { transform: translateX(-50%); } }
 @keyframes beat { 0%, 45%, 100% { transform: none; } 15% { transform: scale(1.09); } 28% { transform: scale(0.98); } }
 @keyframes write { 0%, 8% { transform: scaleX(0); } 18%, 90% { transform: none; opacity: 1; } 97%, 100% { opacity: 0; } }
-@keyframes strike { 0%, 14% { stroke-dashoffset: 1; opacity: 0; } 15% { opacity: 1; } 30%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes hop { 0%, 30%, 100% { transform: none; } 12% { transform: translateY(-7px); } }
 @keyframes blink-on { 0%, 30% { opacity: 1; } 8%, 22% { opacity: 0.35; } }
 @keyframes turn { to { transform: rotate(180deg); } }

@@ -90,6 +90,19 @@ How to get there: take out the word for the machinery (prune, overlay, verify), 
 
 **Discord.** The link is called "Discord", a button "Join the Discord". One sentence says what it is for: "Ask in the Discord. It is one server for all apps." Never "our community" or "join the conversation". It goes to `https://discord.gg/SbqR2C2wBC`.
 
+## The four words
+
+Every app has to be fast, free, open source, and modern. All four stand in this order on the first screen of its website and in the first lines of its README: "OddMail is fast, free, open source, and modern." After that, show them:
+
+| Word | How to say it | Not |
+|---|---|---|
+| Fast | A thing and its time: "Finds a name among 1,000,000 files in 8 ms." The computer and the date are beside it. Without a measured number the word is not there at all | the fastest, up to 10x, in no time |
+| Free | "No ads and no paid version." | free forever, free plan |
+| Open source | "The source code is public, under GPL-3.0." With a link | community-driven |
+| Modern | What you can see: "Takes the fonts, buttons, and colors of your system, light or dark." | modern design, next generation |
+
+"Modern" stands only in this row of four. Everywhere else say what it means.
+
 ## Words to use
 
 you, your, picture, file, folder, shortcut, choose, press, drag, open, any, own, again, stays, no longer, by itself, for good, on your computer, free and open source, no account, make it yours, looks at home
@@ -106,9 +119,9 @@ Each system has its own words. Use the right one:
 
 ## Words that don't appear
 
-None of these is in OddSnap, its website, its README, or its blog. It was counted.
+None of these was in OddSnap, its website, its README, or its blog. It was counted.
 
-seamless, effortless, blazing, lightning, instantly, easily, simply, intuitive, beautiful, stunning, elegant, delightful, magic, modern, sleek, robust, secure, professional, comprehensive, user-friendly, AI-powered, smart (for an app), intelligent, cutting-edge, revolutionary, next-gen, world-class, ultimate, best-in-class, amazing, supercharge, streamline, empower, elevate, unlock, unleash, transform, boost, leverage, utilize, experience, solution, platform, ecosystem, workflow, productivity, hassle, discover, introducing, enjoy, forever, unfortunately, sorry, oops, successfully
+seamless, effortless, blazing, lightning, instantly, easily, simply, intuitive, beautiful, stunning, elegant, delightful, magic, modern (but for [the four words](#the-four-words)), sleek, robust, secure, professional, comprehensive, user-friendly, AI-powered, smart (for an app), intelligent, cutting-edge, revolutionary, next-gen, world-class, ultimate, best-in-class, amazing, supercharge, streamline, empower, elevate, unlock, unleash, transform, boost, leverage, utilize, experience, solution, platform, ecosystem, workflow, productivity, hassle, discover, introducing, enjoy, forever, unfortunately, sorry, oops, successfully
 
 Also not: please (in an error it sounds like blame), failed, error, invalid, hotkey, region, directory.
 

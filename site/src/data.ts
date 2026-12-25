@@ -11,12 +11,16 @@ export const guide = `${repo}/blob/main/design`;
 export type System = "windows" | "mac" | "linux";
 export type State = "released" | "works" | "coming";
 export interface Program { system: System; chip: "x64" | "arm64"; url: string; mb: number }
-export interface OddApp { name: string; repo: string; about: string; state: State; source: string | null; site: string | null; version: string | null; date: string | null; files: Program[]; stars: number }
+/** One measurement: the app first, then what it was measured against. Read from docs-internal/SPEED.md of the app. */
+export interface Speed { what: string; runs: { name: string; ms: number }[]; how: string; source: string }
+export interface OddApp { name: string; repo: string; about: string; speed: Speed[]; state: State; source: string | null; site: string | null; version: string | null; date: string | null; files: Program[]; stars: number }
 
 /** Made by scripts/update.py from what GitHub says. The README uses the same file. */
 export const family = list as OddApp[];
 export const released = family.filter((app) => app.state === "released");
 export const coming = family.filter((app) => app.state !== "released");
+/** The apps that have measured how fast they are. */
+export const fast = family.filter((app) => app.speed.length > 0);
 export const states: Record<State, string> = { released: "Released", works: "In the works", coming: "Coming" };
 
 export const systems: System[] = ["windows", "mac", "linux"];

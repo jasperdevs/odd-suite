@@ -2,7 +2,9 @@
 
 # OddSuite
 
-Small free apps, one odd family. Each does one job, on Windows, Mac, and Linux. They are open source, need no account, and work on your own computer.
+Small free apps, one odd family. Each does one job, on Windows, Mac, and Linux, and has to be **fast, free, open source, and modern**. They need no account and work on your own computer.
+
+Fast is a number here: an app shows its speed below as soon as it is measured.
 
 **[Website](https://jasperdevs.github.io/odd-suite/)** · **[Design language](design/README.md)** · **[Font](font/README.md)** · **[Discord](https://discord.gg/SbqR2C2wBC)**
 
