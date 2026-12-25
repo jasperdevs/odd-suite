@@ -78,7 +78,7 @@ export default function Home() {
         <div className="hero-text">
           <Name of="OddSuite" />
           <h1>Small free apps, one odd family</h1>
-          <p>{family.length} apps that each do one job, from screenshots to ZIP files. They have to be fast, free, open source, and modern.</p>
+          <p>{family.length} apps that each do one job, from screenshots to PDFs. They have to be fast, free, open source, and modern.</p>
           <div className="get">
             <a className="button primary" href="#apps">See the apps</a>
             <a className="button" href={repo}><GitHubIcon />GitHub</a>
