@@ -24,6 +24,10 @@ React, Vite, TypeScript, one stylesheet written by hand, and Onest from `@fontso
 
 **Don't copy** the white frame with four dots that you see in the picture above, the dragged selection, the pointer that selects headings, or the falling through a selection. They mean "screenshot". Look at what your app does with the hand. OddZip squeezes, OddUninstaller sweeps, OddClipboard stacks. Take that one movement and use it in all those places. Without the frame the color goes to the edges, and `--brand-dark` is only for the box around the demo.
 
+## Discord
+
+The family has one server for all apps: `https://discord.gg/SbqR2C2wBC`. Link it beside every GitHub link, on the first screen excepted, and in the question "Where do I get help?". Only a plain link: no widget, no member count, no script or picture from Discord. Bugs still go to the Issues of the app on GitHub.
+
 ## Measures
 
 | | |
@@ -40,9 +44,9 @@ React, Vite, TypeScript, one stylesheet written by hand, and Onest from `@fontso
 
 **Buttons.** One main button per screen. It is filled: `--main` on paper, white on the color. The second has an outline of 1: `--line` on paper, white at 55 % on the color. The icon moves a little when you point at it: a download drops 3 px.
 
-**Header.** The wordmark with the logo as its O, then Downloads, Donate, GitHub with the stars. The wordmark is 34 high, and on phones only the logo stays from it. Without a release there is no Downloads. Over the first screen it is see-through and white.
+**Header.** The wordmark with the logo as its O, then Downloads, Donate, Discord as an icon, GitHub with the stars. On phones Discord is only in the footer. The wordmark is 34 high, and on phones only the logo stays from it. Without a release there is no Downloads. Over the first screen it is see-through and white.
 
-**Footer.** One line, wordmark, license, then GitHub, Blog, Changelog, Privacy, language, and "Part of [OddSuite]" once that is up.
+**Footer.** One line, wordmark, license, then GitHub, Discord, Blog, Changelog, Privacy, language, and "Part of [OddSuite]" once that is up.
 
 ## The home page, in order
 

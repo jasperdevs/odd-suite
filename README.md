@@ -4,11 +4,22 @@
 
 Small free apps, one odd family. Each does one job, on Windows, Mac, and Linux. They are open source, need no account, and work on your own computer.
 
-**[Website](https://jasperdevs.github.io/odd-suite/)** · **[Design language](design/README.md)** · **[Font](font/README.md)**
+**[Website](https://jasperdevs.github.io/odd-suite/)** · **[Design language](design/README.md)** · **[Font](font/README.md)** · **[Discord](https://discord.gg/SbqR2C2wBC)**
 
 ## The apps
 
 <!-- apps -->
+| | App | | State | |
+|---|---|---|---|---|
+| <img src="logos/odd-snap.svg" width="48" alt=""> | **OddSnap** | Take screenshots and recordings, and edit them. | [Download 0.11.0](https://github.com/jasperdevs/odd-snap/releases/latest)<br>Windows, Mac, Linux | [Website](https://getoddsnap.com/) · [Source](https://github.com/jasperdevs/odd-snap) |
+| <img src="logos/odd-converter.svg" width="48" alt=""> | **OddConverter** | Turn pictures, videos, sounds, PDFs, and tables into another format. | In the works | [Website](https://jasperdevs.github.io/odd-converter/) · [Source](https://github.com/jasperdevs/odd-converter) |
+| <img src="logos/odd-pdfs.svg" width="48" alt=""> | **OddPDFs** | Read, sign, organize, and black out PDFs. | In the works | [Source](https://github.com/jasperdevs/odd-pdfs) |
+| <img src="logos/odd-clipboard.svg" width="48" alt=""> | **OddClipboard** | Find everything you copied again. | In the works | [Website](https://jasperdevs.github.io/odd-clipboard/) · [Source](https://github.com/jasperdevs/odd-clipboard) |
+| <img src="logos/odd-zip.svg" width="48" alt=""> | **OddZip** | Open and make ZIP files and other archives. | In the works | [Source](https://github.com/jasperdevs/odd-zip) |
+| <img src="logos/odd-uninstaller.svg" width="48" alt=""> | **OddUninstaller** | Remove apps, and what they leave behind. | In the works | [Website](https://jasperdevs.github.io/odd-uninstaller/) · [Source](https://github.com/jasperdevs/odd-uninstaller) |
+| <img src="logos/odd-voice.svg" width="48" alt=""> | **OddVoice** | Hold a shortcut, talk, and your words are typed. | In the works | [Website](https://jasperdevs.github.io/odd-voice/) · [Source](https://github.com/jasperdevs/odd-voice) |
+| <img src="logos/odd-explorer.svg" width="48" alt=""> | **OddExplorer** | Browse your files, and find any of them while you type. | In the works | [Website](https://jasperdevs.github.io/odd-explorer/) · [Source](https://github.com/jasperdevs/odd-explorer) |
+| <img src="logos/odd-downloader.svg" width="48" alt=""> | **OddDownloader** | Paste a link and get the video or the sound. | In the works | [Website](https://jasperdevs.github.io/odd-downloader/) · [Source](https://github.com/jasperdevs/odd-downloader) |
 <!-- /apps -->
 
 This table is made from what GitHub says, several times a day. An app without a release has no download, and a website is linked only once it answers.
@@ -25,6 +36,10 @@ OddSuite is not an app. It is what the apps share:
 | [`site/`](site) | The website |
 | [`data/`](data) | Which apps there are, and how far they are |
 | [`scripts/`](scripts) | Asks GitHub for the states |
+
+## Help
+
+Ask in the [Discord](https://discord.gg/SbqR2C2wBC). It is one server for all apps. A bug goes to the Issues of the app it is in, so that it doesn't get lost.
 
 ## Work on it
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
-import { pages, repo } from "../data";
-import { GitHubIcon } from "./Icons";
+import { discord, pages, repo } from "../data";
+import { DiscordIcon, GitHubIcon } from "./Icons";
 import { Name, Shape } from "./Parts";
 
 const Brand = () => (
@@ -39,7 +39,8 @@ export default function Layout() {
             <NavLink to="/downloads/">Downloads</NavLink>
             <NavLink to="/design/">Design</NavLink>
             <NavLink to="/font/">Font</NavLink>
-            <a href={repo} aria-label="OddSuite on GitHub"><GitHubIcon /></a>
+            <a href={discord} className="wide-only" aria-label="Discord" title="Discord"><DiscordIcon /></a>
+            <a href={repo} aria-label="OddSuite on GitHub" title="GitHub"><GitHubIcon /></a>
           </nav>
         </div>
       </header>
@@ -52,6 +53,7 @@ export default function Layout() {
           </div>
           <div>
             <a href={repo}>GitHub</a>
+            <a href={discord}>Discord</a>
             <Link to="/donate/">Donate</Link>
             <Link to="/privacy/">Privacy</Link>
           </div>

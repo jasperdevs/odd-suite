@@ -34,7 +34,7 @@ Colors and corners per system are in [`tokens.json`](tokens.json) under `app`. T
 - **Sidebar:** logo without the tile, 40 x 36, name, version, search, then the pages. On Windows the title bar says "Settings" in 12. Mac has the search first. The chosen page has a grey ground and, on Windows only, a pill of 3 x 16 in the accent.
 - **Order of pages:** General first, then one page per part of the app, then a line, then what is kept (History), a line, and About last.
 - **General** always starts with these sections: Startup, Appearance, your own, Sound, Back up and reset.
-- **About** has Updates, Help, Links, Support, Uninstall. At the end the logo, the version, and one line: "Free and open source screenshot tool".
+- **About** has Updates, Help, Links, Support, Uninstall. The first two rows of Links are "GitHub", with "The source code. Report a bug here.", and "Discord", with "Ask a question or talk to others." It opens `https://discord.gg/SbqR2C2wBC` in the browser. At the end the logo, the version, and one line: "Free and open source screenshot tool".
 - **A row** is a title, one sentence, and one control at the right. Two controls are two rows. Windows gives each row its own card with an icon of 20, and leaves 4 between them. Mac and Linux join the rows of a section into one box and show no icons.
 - **Switches** are the system's own control. Windows puts the word On or Off at the left of it, Mac and Linux don't. Text and marks on the accent are white in the light and black in the dark on Windows, white on the others.
 - **A change works at once.** There is no Save or Apply. A row that opens something is one big button with an arrow at its end.

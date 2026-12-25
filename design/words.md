@@ -88,6 +88,8 @@ How to get there: take out the word for the machinery (prune, overlay, verify), 
 
 **Coming, not here yet.** Say so, and offer nothing to download. "OddZip is in the works."
 
+**Discord.** The link is called "Discord", a button "Join the Discord". One sentence says what it is for: "Ask in the Discord. It is one server for all apps." Never "our community" or "join the conversation". It goes to `https://discord.gg/SbqR2C2wBC`.
+
 ## Words to use
 
 you, your, picture, file, folder, shortcut, choose, press, drag, open, any, own, again, stays, no longer, by itself, for good, on your computer, free and open source, no account, make it yours, looks at home

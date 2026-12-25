@@ -74,7 +74,7 @@ main:has(.last) + .footer { margin-top: 0; }
 .footer .wrap > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
 .footer a:not(.brand) { color: inherit; text-decoration: none; padding-block: 8px; }
 .footer a:not(.brand):hover { color: var(--ink); text-decoration: underline; }
-@media (max-width: 480px) { .nav .brand .name { display: none; } .nav .brand .shape { display: block; } .nav nav a { padding-inline: 10px; } }
+@media (max-width: 480px) { .nav .wide-only { display: none; } .nav .brand .name { display: none; } .nav .brand .shape { display: block; } .nav nav a { padding-inline: 10px; } }
 
 /* The first screen: four windows, and in each the light goes on */
 .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--brand-solid); color: #fff; padding: calc(65px + clamp(36px, 4vw, 56px)) clamp(16px, 5vw, 64px) clamp(40px, 4vw, 64px); }

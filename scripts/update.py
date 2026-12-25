@@ -120,7 +120,8 @@ def main():
     with ThreadPoolExecutor(9) as at_once: apps = list(at_once.map(look_at, json.load(open(os.path.join(ROOT, "data", "apps.json"), encoding="utf-8"))))
     with open(os.path.join(ROOT, "data", "family.json"), "w", encoding="utf-8", newline="\n") as f: json.dump(apps, f, indent=2, ensure_ascii=False); f.write("\n")
     file = os.path.join(ROOT, "README.md"); text = open(file, encoding="utf-8").read()
-    new = re.sub(r"(<!-- apps -->\n).*?(\n<!-- /apps -->)", lambda m: m[1] + table(apps) + m[2], text, flags=re.S)
+    new, found = re.subn(r"(<!-- apps -->\n).*?(<!-- /apps -->)", lambda m: m[1] + table(apps) + "\n" + m[2], text, flags=re.S)
+    if not found: sys.exit("README.md has lost its <!-- apps --> marks, so the table has no place")
     if new != text: open(file, "w", encoding="utf-8", newline="\n").write(new)
     for a in apps: print(f"{a['name']}: {a['state']}{' ' + a['version'] if a['version'] else ''}, {len(a['files'])} files, site {a['site']}")
 

@@ -28,6 +28,7 @@ This is how every app, website, and logo of the family looks and speaks. It was 
 | a logo or icons | [logo.md](logo.md) | [`logo/logo.py`](logo/logo.py), [`logo/template.svg`](logo/template.svg) |
 | a window, a dialog, a toast | [windows.md](windows.md), [type.md](type.md) | [`tokens.xaml`](tokens.xaml) or [`tokens.json`](tokens.json) |
 | a website or a page | [website.md](website.md), [color.md](color.md), [type.md](type.md) | [`tokens.css`](tokens.css), [the font](../font/README.md) |
+| a link for help | [website.md](website.md#discord) | `https://discord.gg/SbqR2C2wBC` |
 | any text at all | [words.md](words.md) | |
 | a picture for a post, a banner | [website.md](website.md#pictures), [color.md](color.md) | the font, `logo.py build` |
 | a sound, an animation | [type.md](type.md#motion) | `tokens.json` |

@@ -5,6 +5,7 @@ import where from "../address.json";
 
 export const address = where.address;
 export const repo = "https://github.com/jasperdevs/odd-suite";
+export const discord = "https://discord.gg/SbqR2C2wBC";
 export const guide = `${repo}/blob/main/design`;
 
 export type System = "windows" | "mac" | "linux";
