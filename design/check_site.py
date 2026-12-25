@@ -5,6 +5,7 @@ Opens the pages in a browser that nobody sees, 1280, 390 and 320 wide, and says
 - which heading is wider than its column
 - what is in the menu besides Downloads, Donate, Discord, GitHub, or is missing there (an app that runs in the browser has no Downloads)
 - whether the first button says "Download" although the Downloads page has no file
+- whether a picture or another file of the site is missing
 - whether all-three.webp is there, in 1600 x 827 (or 2400 x 1240 for sharp screens), on the app's color
 - which part of a page and which picture has the color of another app
 - in which picture a Mac window has a colored sidebar or toolbar (it looks beside the three buttons of the window)
@@ -209,6 +210,7 @@ class Check:
             b = browser(p); context = self.context(b)
             for name in names:
                 page, at = context.new_page(), "/" + name
+                page.on("response", lambda r, at=at: self.fault("a file of the site is missing (404)", at, r.url.split("?")[0].rsplit("/", 1)[-1]) if r.status == 404 and r.url.startswith(self.base) else None)
                 try: self.open(page, name)
                 except Exception as problem: self.fault("does not open", at, str(problem).split("\n")[0]); continue
                 lang = page.evaluate("document.documentElement.lang") or "en"
