@@ -1,0 +1,119 @@
+# Windows of the app
+
+One layout, three faces. The app looks at home on each system: same pages, same rows, same words, but the fonts, controls, colors, corners, and the order of buttons are the system's. Nothing in a window is blue because the family is blue.
+
+![OddSnap's Settings on Windows, macOS, and Linux](img/app-three.webp)
+
+Colors and corners per system are in [`tokens.json`](tokens.json) under `app`. Text sizes, spaces, icons, motion, and sounds are in [type.md](type.md). Here all numbers are pixels at 100 %.
+
+**How to build it.** Write each window once. Put every difference between systems into one place (OddSnap has `Look` and `Theme`), never an "if Windows" in a window. Take the system's own control where there is one, and draw only what is missing. On Windows that is WPF with WPF-UI.
+
+## In every window
+
+- **Flat.** One ground, cards a shade lighter. No outline, no gradient, no shadow but the system's, no see-through background on Windows.
+- **Grey and one accent**, which is the person's own. It fills one button per window at most, and marks what is chosen or switched on.
+- **No flash.** Show a window only when its first picture is drawn.
+- **Keyboard:** everything can be reached with Tab, in the order you read. Escape closes. A visible ring shows where you are.
+- **Screen readers:** every button with only an icon has a name. A toast is read out with its real words.
+- Text may be 40 % longer in another language, and Arabic and Hebrew mirror the window.
+- Everything works at 100 to 200 % and in the smallest size of the window.
+
+| | Windows | Mac | Linux |
+|---|---|---|---|
+| Title bar | 32, no icon, buttons 46 x 32 | the system's, 52 with Liquid Glass, else 32 | 46, title bold in the middle |
+| Corner of the window | 8, by the system | 16, before macOS 26 it was 10 | 12 |
+| Sidebar, menus | same solid ground | the system's glass | solid, sidebar a shade different |
+| What it does / Cancel | first / last | last / first | last / first |
+| Main text, small text | 14, 12 | 13, 11 | 14.7, 12.6 |
+
+## Settings
+
+![Settings with their sizes on the three systems](img/windows-settings.svg)
+
+- **Window:** 800 x 634, never smaller than 500 x 440. It opens in the middle of the screen.
+- **Sidebar:** logo without the tile, name, version, search, then the pages. Mac has the search first. The chosen page has a grey ground and, on Windows only, a pill of 3 x 16 in the accent.
+- **Order of pages:** General first, then one page per part of the app, then a line, then what is kept (History), a line, and About last.
+- **General** always starts with these sections: Startup, Appearance, your own, Sound, Back up and reset.
+- **About** has Updates, Help, Links, Support, Uninstall. At the end the logo, the version, and one line: "Free and open source screenshot tool".
+- **A row** is a title, one sentence, and one control at the right. Two controls are two rows. Windows gives each row its own card with an icon of 20, and leaves 4 between them. Mac and Linux join the rows of a section into one box and show no icons.
+- **A change works at once.** There is no Save or Apply. A row that opens something is one big button with an arrow at its end.
+- **Search** finds settings by title and sentence from the second letter, shows up to 8 with "Page > Section" under them, jumps to the row, and marks it for 1.2 s. Nothing found: "No matching settings".
+- **Narrow**, under 760: the sidebar goes away and slides over the page from a menu button.
+
+Right: "**Countdown.** Time to get ready before recording starts." with a list at the right. Wrong: a tab bar on top, a tree, a gear inside Settings, a row with a paragraph, an OK button.
+
+## Lists
+
+![History, Recent captures, a page with a picture of the thing you change, a small window with a preview](img/app-parts.webp)
+
+- **Pictures** are cards, 148 to 220 wide so that a row is full. Picture on top, name in 14, then when: "Just now", "12m ago". A pointed-at card gets one shade lighter, and a button with three dots comes in at the top right in 150 ms.
+- **Rows** are 52 high or more, with a small picture of 64 x 44 or an icon at the left, name, time, and up to two buttons at the right.
+- **Groups** are "Today", "Yesterday", then dates.
+- A click opens. Delete deletes, Ctrl+C copies, dragging gives the file. "Select" turns on choosing many.
+- Filters are in one row above the list, search under them. At the bottom one quiet line: "5 captures · 20.3 KB".
+- Long lists load what can be seen. Nothing jumps when more comes in.
+
+**Deleting** goes to the Recycle Bin or Trash if it can. Then it needs no question, or only one. Never three.
+
+## Empty
+
+Two lines in the middle, a bit above the center, at most 300 wide. No picture, no icon, no button, unless something went wrong and can be tried again.
+
+> **No captures yet**
+> Screenshots will appear here after capture.
+
+If a search finds nothing, name that: "No screenshots match your search". An error: "**Couldn't load captures.** Your files are fine. Try again." with [Retry].
+
+If your app starts with nothing, like OddZip or OddPDFs, the empty window is the place to drop a file. It has one sentence and one button: "Drop a file here, or choose one." The whole window takes the drop.
+
+## Toasts
+
+![Right and wrong toasts](img/windows-toasts.svg)
+
+- 196 to 360 wide, 8 from the edges, bottom right on the screen with the pointer. Padding 16 at the left, else 12.
+- They fade in for 140 ms without moving and slide out for 150 ms.
+- They stay 4 seconds, 10 if there is a button, and as long as the pointer is on them.
+- **One at a time.** A new one takes the place of the old one.
+- A good result has no color and no check mark. An error has the error icon of the system, a warning its warning icon.
+- If the result is a picture or a file, the toast *is* the picture, up to 332 x 220, and it can be dragged into another app. Its buttons of 32 x 32 come in when you point at it.
+- It never takes the keyboard away from what you are doing.
+
+## Questions
+
+![Right and wrong questions](img/windows-answers.svg)
+
+- 448 wide, as high as the text. No title bar. In the middle of the window that asks.
+- Title 20, text 14, padding 24, buttons at least 96 x 32 with 8 between them.
+- **The buttons say what they do:** "Delete" and "Cancel". Never "Yes", "No", or "OK".
+- A dangerous one is red, in the red of the system.
+- Escape cancels. Enter does what the main button says, but if that is dangerous, Cancel has the focus.
+- Ask only if something is lost for good. Better: do it, and offer "Undo" in the toast.
+
+## First start
+
+- One window of 520 x 672 with three or four steps, and four dots that show where you are.
+- "Skip setup" is always there. "Back", "Next", and on the last step "Get started".
+- **1. Welcome to OddMail**, with the logo and the one choice that matters most. **2. How it works**, a small moving picture and up to four steps. **3.** Choices, already set to what most people want. **4. You're all set!**, and where to find the app again.
+- An app that is only a window, with no shortcut and no tray icon, needs no first start. It opens empty and says what to do.
+- Closing it is fine. Nothing is asked twice, and nothing here asks for an account, an email, or a donation.
+
+## Tray and menu bar
+
+- The burst without the tile. White on a dark taskbar, black on a light one, a template picture on a Mac. No blue there. `logo.py build` makes them all.
+- A click does the main thing. The person can change that in Settings. The menu has what the app does first, a line, its windows, a line, "Quit" last.
+- Only an app that does something in the background has an icon there.
+- A small red dot at the lower right shows that something is running, such as a recording.
+
+## What's new
+
+After an update, once, at the lower right, 16 from the edges, 448 wide: logo, "What's new in OddMail", the short list, and "Close". It never takes the focus. New people don't see it.
+
+## Your main window
+
+Settings are the pattern for quiet windows. The window where the work happens belongs to your app and may look different, but:
+
+- the content is the biggest thing, and tools stay at the edge
+- a tool is an icon of 20 in a button of 32, with its name and shortcut in a tip
+- one main button, at the place where your eye ends
+- progress shows what is being done and how far, and can be canceled: "Making it smaller... 40%"
+- a long job goes on when you look at something else, and says so in a toast when it's done

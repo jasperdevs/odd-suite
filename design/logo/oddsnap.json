@@ -1,0 +1,12 @@
+{
+  "about": "OddSnap's own logo as corners on the 1024 tile. The right half from top to bottom; the left half is its mirror image. A corner is [x, y] or [x, y, radius].",
+  "mirror": "x",
+  "outline": [
+    [551, 169], [616, 326],
+    [868, 150], [923, 207], [751, 436],
+    [905, 473], [905, 551],
+    [751, 588], [923, 817], [868, 874],
+    [616, 698], [551, 855]
+  ],
+  "holes": [[[348, 396], [676, 396], [676, 628], [348, 628]]]
+}

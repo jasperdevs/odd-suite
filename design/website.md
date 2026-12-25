@@ -1,0 +1,124 @@
+# The website
+
+Every app has a site that is clearly OddSnap's sibling: same frame, same parts, same order. What moves in it is the app's own.
+
+![The first screen of getoddsnap.com](img/site-hero.webp)
+
+React, Vite, TypeScript, one stylesheet written by hand, and Onest from `@fontsource-variable/onest`. No CSS framework, no animation library, no icon package, no analytics, no cookies, no scripts from others. Colors and sizes come from [`tokens.css`](tokens.css).
+
+## Family or your own
+
+| Same on every site | Find your own |
+|---|---|
+| Header, footer, pages, widths, breakpoints | |
+| Colors, Onest, sizes, corners, buttons | |
+| The order of the home page | what each part says |
+| First screen: blue, two huge logos cut off, name, headline, sentence, two buttons, systems, demo, three steps | how it comes in |
+| A demo of one whole job in about 10 seconds | the job |
+| Something to try right there | what |
+| The logo reacts now and then | how. OddSnap's goes off like a flash |
+| Section headings are noticed once when they come into view | how. OddSnap's get selected |
+| A blue pattern of logos beside the title of each page, which shows what the page is about | the patterns |
+| "What's so odd about OddMail?" | the answer |
+| The last call: "Take your first screenshot" | "[Do] your first [thing]" |
+
+**Don't copy** the white frame with four dots, the dragged selection, the pointer that selects headings, or the falling through a selection. They mean "screenshot". Look at what your app does with the hand. OddZip squeezes, OddUninstaller sweeps, OddClipboard stacks. Take that one movement and use it in all those places.
+
+## Measures
+
+| | |
+|---|---|
+| Widest | 1440, with 20 at the sides |
+| Column of text | 43rem |
+| Between sections | `clamp(72px, 7.8vw, 112px)` |
+| Breakpoints | 900 is the big one: beside each other above it, below each other under it. 640 and 480 for phones |
+| Header | 64 high, sticky, one line under it |
+| Buttons | 48 high, radius 10, padding 8 x 20, weight 550, pressed `scale(.98)` |
+| Cards | radius 16, `--band` on paper, no border, no shadow |
+
+![Two parts in light and dark](img/site-parts.webp)
+
+**Buttons.** One main button per screen. It is filled: blue on paper, white on blue. The second has an outline. The icon moves a little when you point at it: a download drops 3 px.
+
+**Header.** The wordmark with the logo as its O, then Downloads, Donate, GitHub with the stars. On phones only the logo stays from the wordmark. Over the blue first screen it is see-through and white.
+
+**Footer.** One line, wordmark, license, then GitHub, Blog, Changelog, Privacy, language, and "Part of [OddSuite]" once that is up.
+
+## The home page, in order
+
+1. **First screen.** See below.
+2. **Highlights.** Two to five features that matter most, each a card with a moving picture (3:2), a short title, one sentence.
+3. **Everything it does.** On a band. Names at the left in groups, picture with one sentence at the right. If your app has fewer than ten features, use cards instead.
+4. **Make it yours.** What can be changed, with big blue numbers.
+5. **Good to know.** Six short facts: free, looks at home, stays on your computer, no account, languages, portable. Only those that are true.
+6. **A strip of logos**, blue, as a pause.
+7. **How it compares.** An honest table with a date and sources. Leave it out until you have tested the others.
+8. **What's so odd about it.** The answer to the name, and live numbers with a "?" that says where they are from. Leave out numbers that are 0.
+9. **Questions.** `<details>`, open one at a time or many.
+10. **The last call**, blue, the button again, and something to play with.
+
+A new app may start with 1, 2, 5, 9, and 10. Fewer parts that are good beat ten that are thin.
+
+## The first screen
+
+- Ground `#0b2fb8`, the same in light and dark. Two huge logos in `#1b44d2`, turned by 14°, top right and bottom left, a third of each outside.
+- In the middle: the name in [Oddface](../font/README.md) with the logo as its O, about 330 wide. Under it the headline, 2 to 9 words, that says what it is. One sentence. Two buttons. The three systems with their logos.
+- **The demo** under that, 920 wide, 3:2, radius 16, shadow `0 30px 80px rgb(3 10 60 / .5)`. It shows one job from start to end: what you press, what happens, what you get. 8 to 12 seconds, no sound, loops, and the last picture can be read alone.
+- Then the same job as three steps in a row, with drawn keys or things.
+- **Something to try**, if it can be done in a browser for real: drop a file, press the keys, drag something. It must do what the app does, not show a video of it.
+- Parts come in one after the other, 70 ms apart, with the spring.
+
+Without a release: no download button. The main button is GitHub, and a line says "OddMail is in the works."
+
+## The download button
+
+It knows the visitor's system.
+
+| Visitor | Main button on home |
+|---|---|
+| Windows | the installer itself, Arm64 if the browser says so |
+| Mac | the downloads page, because a browser doesn't tell which chip |
+| Linux | the downloads page |
+| Phone | the downloads page |
+
+On the downloads page the visitor's system comes first, with "(recommended)" at the right file. Version, date, and size come from GitHub's newest release. A saved list is there in case GitHub doesn't answer.
+
+## Other pages
+
+![A page with its pattern](img/site-page.webp)
+
+Each starts with a title and one sentence at the left and the blue pattern at the right.
+
+- **Downloads:** newest release per system, what it needs, older versions, the commands for winget and Homebrew if the app is there.
+- **Privacy:** one sentence that says it all, then who sees what.
+- **Donate:** Ko-fi, PayPal, a star on GitHub.
+- **Blog:** guides and comparisons, 43rem wide, each with Questions and Sources at its end.
+- **404:** "This page doesn't exist." and "Back to home".
+
+## Pictures
+
+- The real app, made from the real app. No drawn fake window, except for something that can't be photographed.
+- On `#0b2fb8` with one very large logo behind it, a shade lighter. Soft shadow. A big black pointer.
+- One thing happens per picture. 1200 x 800, animated WebP under 330 KB, 3 to 9 seconds, plus a still for everyone who wants no motion.
+- Everyday content that you made: "Quarterly report", "Invoice 2041", Jane Doe, a red panda. Never real people, real files, or anything from your computer.
+- The picture for links is 1280 x 640: darker blue, the name, one sentence, a piece of the app.
+
+## Phones
+
+![Four parts on a phone](img/site-phone.webp)
+
+At 390 wide nothing scrolls sideways, except a table inside its own box. Buttons are at least 44 high. What shows on hover is always visible. The first button is on the first screen.
+
+## Everyone can use it
+
+Skip link first. Visible focus: 3 px, 3 px away. Text on its ground has a contrast of at least 4.5. With `prefers-reduced-motion` everything stands still and shows its end. A pause button on everything that moves longer than 5 seconds. Patterns are `aria-hidden`.
+
+## Found by search
+
+- Every page is a real HTML file with its own title, description, canonical address, and its text in it, also without scripts.
+- Title: "OddMail - a free mail app for Windows, Mac, and Linux", then "Downloads - OddMail".
+- `sitemap.xml`, `robots.txt`, `llms.txt`, `404.html`, a manifest, the icons from `logo.py build`, `theme-color` `#0b2fb8`.
+- JSON-LD: SoftwareApplication with price 0. No ratings.
+- Keep the base path in one place, so that an own domain is one line to change.
+
+Right: a blue first screen with your own movement, one job shown, true numbers. Wrong: a gradient, three equal cards with an emoji each, "Trusted by thousands", a picture of a laptop, a cookie banner, a dark mode switch, a newsletter.

@@ -1,0 +1,15 @@
+{
+  "about": "The worked example in ../logo.md: an app for mail that does not exist. The hole is an envelope, the shape around it is the burst.",
+  "mirror": "x",
+  "outline": [
+    [551, 146], [612, 300],
+    [868, 146], [923, 203], [772, 436],
+    [905, 480], [905, 558],
+    [772, 602], [923, 835], [868, 892],
+    [612, 734], [551, 888]
+  ],
+  "holes": [
+    [[340, 372, 20], [684, 372, 20], [512, 494, 24]],
+    [[340, 446, 20], [512, 568, 24], [684, 446, 20], [684, 656], [340, 656]]
+  ]
+}

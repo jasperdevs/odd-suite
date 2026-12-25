@@ -1,0 +1,160 @@
+<!-- Made from tokens.json by build.py. Do not change it here. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <Color x:Key="OddBrandBlueColor">#0B2FB8</Color>
+    <Color x:Key="OddBrandWhiteColor">#FFFFFF</Color>
+    <Color x:Key="OddBrandBlueDarkColor">#08228A</Color>
+    <Color x:Key="OddBrandBlueLightColor">#1B44D2</Color>
+    <Color x:Key="OddBrandBluePaleColor">#5B7CF2</Color>
+    <Color x:Key="OddBrandBlueSoftColor">#8EA6FF</Color>
+    <Color x:Key="OddBrandBlueFaintColor">#C3D0FF</Color>
+    <Color x:Key="OddBrandInkColor">#14171A</Color>
+    <Color x:Key="OddBrandDetailColor">#FF5A4F</Color>
+    <SolidColorBrush x:Key="OddBrandBlueBrush" Color="#0B2FB8" />
+    <SolidColorBrush x:Key="OddBrandWhiteBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="OddBrandBlueDarkBrush" Color="#08228A" />
+    <SolidColorBrush x:Key="OddBrandBlueLightBrush" Color="#1B44D2" />
+    <SolidColorBrush x:Key="OddBrandBluePaleBrush" Color="#5B7CF2" />
+    <SolidColorBrush x:Key="OddBrandBlueSoftBrush" Color="#8EA6FF" />
+    <SolidColorBrush x:Key="OddBrandBlueFaintBrush" Color="#C3D0FF" />
+    <SolidColorBrush x:Key="OddBrandInkBrush" Color="#14171A" />
+    <SolidColorBrush x:Key="OddBrandDetailBrush" Color="#FF5A4F" />
+    <sys:Double x:Key="OddTextSizeSmall">12</sys:Double>
+    <sys:Double x:Key="OddTextSizeText">14</sys:Double>
+    <sys:Double x:Key="OddTextSizeSubtitle">20</sys:Double>
+    <sys:Double x:Key="OddTextSizeTitle">28</sys:Double>
+    <sys:Double x:Key="OddIconSizeTitleBar">10</sys:Double>
+    <sys:Double x:Key="OddIconSizeSmall">12</sys:Double>
+    <sys:Double x:Key="OddIconSizeText">14</sys:Double>
+    <sys:Double x:Key="OddIconSizeDefault">16</sys:Double>
+    <sys:Double x:Key="OddIconSizePicture">20</sys:Double>
+    <sys:Double x:Key="OddSizeControl">32</sys:Double>
+    <sys:Double x:Key="OddSizeAnswerWidth">96</sys:Double>
+    <sys:Double x:Key="OddSizeDropdownWidth">160</sys:Double>
+    <sys:Double x:Key="OddSizeDialogWidth">448</sys:Double>
+    <sys:Double x:Key="OddSizeWindowEdge">24</sys:Double>
+    <sys:Double x:Key="OddSizePanelEdge">16</sys:Double>
+    <sys:Double x:Key="OddSizeButtonGap">8</sys:Double>
+    <sys:Double x:Key="OddSizeTextBesidePicture">12</sys:Double>
+    <sys:Double x:Key="OddSizeToastEdge">8</sys:Double>
+    <sys:Double x:Key="OddSizeStep">4</sys:Double>
+    <CornerRadius x:Key="OddWindowsRadiusSurface">8</CornerRadius>
+    <CornerRadius x:Key="OddWindowsRadiusControl">4</CornerRadius>
+    <CornerRadius x:Key="OddWindowsRadiusCard">4</CornerRadius>
+    <CornerRadius x:Key="OddWindowsRadiusPopup">8</CornerRadius>
+    <CornerRadius x:Key="OddWindowsRadiusPopupItem">4</CornerRadius>
+    <sys:Double x:Key="OddWindowsTitle">32</sys:Double>
+    <sys:Double x:Key="OddWindowsSidebar">220</sys:Double>
+    <sys:Double x:Key="OddWindowsMenuRow">36</sys:Double>
+    <sys:Double x:Key="OddWindowsRowLeast">68</sys:Double>
+    <sys:Double x:Key="OddWindowsRowGap">4</sys:Double>
+    <sys:Double x:Key="OddWindowsTextScale">1</sys:Double>
+    <SolidColorBrush x:Key="OddWindowsLightPageBrush" Color="#F3F3F3" />
+    <SolidColorBrush x:Key="OddWindowsLightSurfaceBrush" Color="#F3F3F3" />
+    <SolidColorBrush x:Key="OddWindowsLightPopupBrush" Color="#E4E4E4" />
+    <SolidColorBrush x:Key="OddWindowsLightCardBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="OddWindowsLightControlBrush" Color="#0D000000" />
+    <SolidColorBrush x:Key="OddWindowsLightHoverBrush" Color="#16000000" />
+    <SolidColorBrush x:Key="OddWindowsLightSelectedBrush" Color="#0F000000" />
+    <SolidColorBrush x:Key="OddWindowsLightTextBrush" Color="#1A1A1A" />
+    <SolidColorBrush x:Key="OddWindowsLightTextSecondaryBrush" Color="#606060" />
+    <SolidColorBrush x:Key="OddWindowsLightTextMutedBrush" Color="#808080" />
+    <SolidColorBrush x:Key="OddWindowsLightLineBrush" Color="#0A000000" />
+    <SolidColorBrush x:Key="OddWindowsLightAccentIfNoneBrush" Color="#005FB8" />
+    <SolidColorBrush x:Key="OddWindowsLightDangerBrush" Color="#C42B1C" />
+    <SolidColorBrush x:Key="OddWindowsDarkPageBrush" Color="#1F1F1F" />
+    <SolidColorBrush x:Key="OddWindowsDarkSurfaceBrush" Color="#2C2C2C" />
+    <SolidColorBrush x:Key="OddWindowsDarkPopupBrush" Color="#383838" />
+    <SolidColorBrush x:Key="OddWindowsDarkCardBrush" Color="#2D2D2D" />
+    <SolidColorBrush x:Key="OddWindowsDarkControlBrush" Color="#0FFFFFFF" />
+    <SolidColorBrush x:Key="OddWindowsDarkHoverBrush" Color="#15FFFFFF" />
+    <SolidColorBrush x:Key="OddWindowsDarkSelectedBrush" Color="#15FFFFFF" />
+    <SolidColorBrush x:Key="OddWindowsDarkTextBrush" Color="#F5F5F5" />
+    <SolidColorBrush x:Key="OddWindowsDarkTextSecondaryBrush" Color="#A2A2A2" />
+    <SolidColorBrush x:Key="OddWindowsDarkTextMutedBrush" Color="#6E6E6E" />
+    <SolidColorBrush x:Key="OddWindowsDarkLineBrush" Color="#10FFFFFF" />
+    <SolidColorBrush x:Key="OddWindowsDarkAccentIfNoneBrush" Color="#4CC2FF" />
+    <SolidColorBrush x:Key="OddWindowsDarkDangerBrush" Color="#FF99A4" />
+    <CornerRadius x:Key="OddMacRadiusSurface">16</CornerRadius>
+    <CornerRadius x:Key="OddMacRadiusControl">10</CornerRadius>
+    <CornerRadius x:Key="OddMacRadiusCard">12</CornerRadius>
+    <CornerRadius x:Key="OddMacRadiusPopup">13</CornerRadius>
+    <CornerRadius x:Key="OddMacRadiusPopupItem">8</CornerRadius>
+    <CornerRadius x:Key="OddMacRadiusSurfaceBefore26">10</CornerRadius>
+    <CornerRadius x:Key="OddMacRadiusControlBefore26">6</CornerRadius>
+    <sys:Double x:Key="OddMacTitle">52</sys:Double>
+    <sys:Double x:Key="OddMacSidebar">232</sys:Double>
+    <sys:Double x:Key="OddMacMenuRow">32</sys:Double>
+    <sys:Double x:Key="OddMacRowLeast">37</sys:Double>
+    <sys:Double x:Key="OddMacRowGap">0</sys:Double>
+    <sys:Double x:Key="OddMacTextScale">0.9286</sys:Double>
+    <SolidColorBrush x:Key="OddMacLightPageBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="OddMacLightPageBefore26Brush" Color="#F5F5F5" />
+    <SolidColorBrush x:Key="OddMacLightSurfaceBrush" Color="#F6F6F6" />
+    <SolidColorBrush x:Key="OddMacLightPopupBrush" Color="#F4F4F4" />
+    <SolidColorBrush x:Key="OddMacLightSidebarBrush" Color="#ECEDEE" />
+    <SolidColorBrush x:Key="OddMacLightCardBrush" Color="#08000000" />
+    <SolidColorBrush x:Key="OddMacLightControlBrush" Color="#14000000" />
+    <SolidColorBrush x:Key="OddMacLightHoverBrush" Color="#0D000000" />
+    <SolidColorBrush x:Key="OddMacLightSelectedBrush" Color="#18000000" />
+    <SolidColorBrush x:Key="OddMacLightTextBrush" Color="#D9000000" />
+    <SolidColorBrush x:Key="OddMacLightTextSecondaryBrush" Color="#80000000" />
+    <SolidColorBrush x:Key="OddMacLightTextMutedBrush" Color="#42000000" />
+    <SolidColorBrush x:Key="OddMacLightLineBrush" Color="#0D000000" />
+    <SolidColorBrush x:Key="OddMacLightAccentIfNoneBrush" Color="#007AFF" />
+    <SolidColorBrush x:Key="OddMacLightDangerBrush" Color="#E5342A" />
+    <SolidColorBrush x:Key="OddMacDarkPageBrush" Color="#202021" />
+    <SolidColorBrush x:Key="OddMacDarkPageBefore26Brush" Color="#262626" />
+    <SolidColorBrush x:Key="OddMacDarkSurfaceBrush" Color="#2A2A2C" />
+    <SolidColorBrush x:Key="OddMacDarkPopupBrush" Color="#2F2F31" />
+    <SolidColorBrush x:Key="OddMacDarkSidebarBrush" Color="#26272A" />
+    <SolidColorBrush x:Key="OddMacDarkCardBrush" Color="#08FFFFFF" />
+    <SolidColorBrush x:Key="OddMacDarkControlBrush" Color="#13FFFFFF" />
+    <SolidColorBrush x:Key="OddMacDarkHoverBrush" Color="#12FFFFFF" />
+    <SolidColorBrush x:Key="OddMacDarkSelectedBrush" Color="#22FFFFFF" />
+    <SolidColorBrush x:Key="OddMacDarkTextBrush" Color="#D9FFFFFF" />
+    <SolidColorBrush x:Key="OddMacDarkTextSecondaryBrush" Color="#8CFFFFFF" />
+    <SolidColorBrush x:Key="OddMacDarkTextMutedBrush" Color="#47FFFFFF" />
+    <SolidColorBrush x:Key="OddMacDarkLineBrush" Color="#0CFFFFFF" />
+    <SolidColorBrush x:Key="OddMacDarkAccentIfNoneBrush" Color="#007AFF" />
+    <SolidColorBrush x:Key="OddMacDarkDangerBrush" Color="#E0352B" />
+    <CornerRadius x:Key="OddLinuxRadiusSurface">12</CornerRadius>
+    <CornerRadius x:Key="OddLinuxRadiusControl">9</CornerRadius>
+    <CornerRadius x:Key="OddLinuxRadiusCard">12</CornerRadius>
+    <CornerRadius x:Key="OddLinuxRadiusPopup">15</CornerRadius>
+    <CornerRadius x:Key="OddLinuxRadiusPopupItem">9</CornerRadius>
+    <sys:Double x:Key="OddLinuxTitle">46</sys:Double>
+    <sys:Double x:Key="OddLinuxSidebar">220</sys:Double>
+    <sys:Double x:Key="OddLinuxMenuRow">38</sys:Double>
+    <sys:Double x:Key="OddLinuxRowLeast">50</sys:Double>
+    <sys:Double x:Key="OddLinuxRowGap">0</sys:Double>
+    <sys:Double x:Key="OddLinuxTextScale">1.0476</sys:Double>
+    <SolidColorBrush x:Key="OddLinuxLightPageBrush" Color="#FAFAFB" />
+    <SolidColorBrush x:Key="OddLinuxLightSurfaceBrush" Color="#FAFAFB" />
+    <SolidColorBrush x:Key="OddLinuxLightPopupBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="OddLinuxLightSidebarBrush" Color="#EBEBED" />
+    <SolidColorBrush x:Key="OddLinuxLightCardBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="OddLinuxLightControlBrush" Color="#1A000006" />
+    <SolidColorBrush x:Key="OddLinuxLightHoverBrush" Color="#12000006" />
+    <SolidColorBrush x:Key="OddLinuxLightSelectedBrush" Color="#1A000006" />
+    <SolidColorBrush x:Key="OddLinuxLightTextBrush" Color="#333338" />
+    <SolidColorBrush x:Key="OddLinuxLightTextSecondaryBrush" Color="#99000006" />
+    <SolidColorBrush x:Key="OddLinuxLightTextMutedBrush" Color="#73000006" />
+    <SolidColorBrush x:Key="OddLinuxLightLineBrush" Color="#17000006" />
+    <SolidColorBrush x:Key="OddLinuxLightAccentIfNoneBrush" Color="#3584E4" />
+    <SolidColorBrush x:Key="OddLinuxLightDangerBrush" Color="#E01B24" />
+    <SolidColorBrush x:Key="OddLinuxDarkPageBrush" Color="#222226" />
+    <SolidColorBrush x:Key="OddLinuxDarkSurfaceBrush" Color="#303034" />
+    <SolidColorBrush x:Key="OddLinuxDarkPopupBrush" Color="#36363A" />
+    <SolidColorBrush x:Key="OddLinuxDarkSidebarBrush" Color="#2E2E32" />
+    <SolidColorBrush x:Key="OddLinuxDarkCardBrush" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="OddLinuxDarkControlBrush" Color="#1AFFFFFF" />
+    <SolidColorBrush x:Key="OddLinuxDarkHoverBrush" Color="#12FFFFFF" />
+    <SolidColorBrush x:Key="OddLinuxDarkSelectedBrush" Color="#1AFFFFFF" />
+    <SolidColorBrush x:Key="OddLinuxDarkTextBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="OddLinuxDarkTextSecondaryBrush" Color="#A6FFFFFF" />
+    <SolidColorBrush x:Key="OddLinuxDarkTextMutedBrush" Color="#73FFFFFF" />
+    <SolidColorBrush x:Key="OddLinuxDarkLineBrush" Color="#5C000000" />
+    <SolidColorBrush x:Key="OddLinuxDarkAccentIfNoneBrush" Color="#3584E4" />
+    <SolidColorBrush x:Key="OddLinuxDarkDangerBrush" Color="#C01C28" />
+</ResourceDictionary>
