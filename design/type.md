@@ -4,13 +4,34 @@
 
 | Font | For | Never for |
 |---|---|---|
-| **[Oddface](../font/README.md)** | the name of an app, one very big word or number, a picture | running text, buttons, headings of sections, anything under 24 px |
-| **Onest** | everything else on the website | the app |
-| **The system's own** | everything in the app: Segoe UI Variable, San Francisco, Adwaita Sans | the website, except in languages Onest doesn't have |
+| **[Oddface](../font/README.md)** | on the website every `h1`, `h2`, and `h3`, the titles of the small facts, every big number, and the name | text, buttons, menus, anything under 19 px, and the windows of the app |
+| **Onest** | everything else on the website: text, buttons, menus, tabs, tables, questions, a `small` inside a heading | headings, the app |
+| **The system's own** | everything in the app, titles of pages too: Segoe UI Variable, San Francisco, Adwaita Sans | the website, except in languages Onest doesn't have |
+
+![The same three parts, right and wrong](img/type-headings.webp)
+
+It is the same on every site since December 24, 2026, and OddSnap's [`index.css`](https://github.com/jasperdevs/odd-snap/blob/main/site/src/index.css) is the model. In the app Oddface is only in the drawn name.
 
 Onest comes from the npm package `@fontsource-variable/onest`. Without npm, take the woff2 from [Google Fonts](https://fonts.google.com/specimen/Onest) and put it beside your page. Never load it from there.
 
-The headline of the website is Onest, as on OddSnap's. Oddface stands above it, as the name.
+Oddface has one weight and its own spacing. So a heading always has weight 400 and `letter-spacing: 0`. With 600 the browser makes it fatter by itself, and that looks smeared. What would be smaller than 19 px, such as a heading in release notes, stays in Onest with 600.
+
+```css
+@font-face { font-family: Oddface; src: url("./fonts/Oddface-Regular.woff2") format("woff2"); font-display: swap; }
+
+html:not(:lang(ar), :lang(bg), :lang(el), :lang(he), :lang(hi), :lang(ja), :lang(ko), :lang(ru), :lang(th), :lang(uk), :lang(zh))
+  :is(h1, h2, h3, .facts dt, .amounts dd, .numbers dd):not(.notes h3, .sources h2) {
+  font-family: Oddface, "Onest Variable", system-ui, sans-serif; font-weight: 400; letter-spacing: 0;
+}
+:is(h1, h2, h3) small { font-family: "Onest Variable", system-ui, "Segoe UI", sans-serif; }
+```
+
+- **Preload it**, or the headings jump: `<link rel="preload" as="font" type="font/woff2" crossorigin href="...">`.
+- **Measure late.** What depends on how wide a heading is, such as a frame around it, waits for `document.fonts.load("1em Oddface")`.
+- **Look for long words.** Oddface is wider than Onest. Try "Uninstaller" and the longest German heading at 320 px.
+- **Eleven languages have letters that Oddface doesn't have:** Arabic, Bulgarian, Greek, Hebrew, Hindi, Japanese, Korean, Russian, Thai, Ukrainian, and Chinese. There all headings and numbers have the font of the text. Never two fonts in one heading.
+
+[`check_site.py`](check_site.py) finds what isn't so, see [website.md](website.md#check-it).
 
 Onest has no Arabic, Greek, Hebrew, Hindi, Japanese, Korean, Thai, or Chinese, and OddSnap uses the system's font for Vietnamese too. Those pages use it for all text, with no letter spacing and a line height of 1.25 in headings. A word in two fonts is hard to read.
 
@@ -18,15 +39,15 @@ Onest has no Arabic, Greek, Hebrew, Hindi, Japanese, Korean, Thai, or Chinese, a
 
 | | Size | Line | Spacing | Weight |
 |---|---|---|---|---|
-| First headline | 36 to 62 px, `clamp(2.25rem, 5.2vw, 3.875rem)` | 1.08 | -0.035em | 600 |
-| Headline of a page | 36 to 56 px | 1.04 | -0.035em | 600 |
-| Section | 28 to 40 px | 1.14 | -0.022em | 600 |
-| Small heading | 22 px | 1.3 | -0.01em | 600 |
+| First headline, Oddface | 36 to 62 px, `clamp(2.25rem, 5.2vw, 3.875rem)` | 1.08 | 0 | 400 |
+| Headline of a page, Oddface | 36 to 56 px | 1.04 | 0 | 400 |
+| Section, Oddface | 28 to 40 px | 1.14 | 0 | 400 |
+| Small heading, title of a fact, Oddface | 19 to 22 px | 1.3 | 0 | 400 |
 | Text | 17 px | 1.6 | 0 | 400 |
 | Under a headline | 19 px, at most 34em wide | 1.6 | 0 | 400 |
 | Quiet | 15 px | 1.6 | 0 | 400 |
 | Button | 17 px | 1.25 | 0 | 550 |
-| Big number | 40 to 64 px, `--main` | 1.1 | -0.03em | 650 |
+| Big number, Oddface | 40 to 64 px, `--main` | 1.1 | 0 | 400 |
 
 ## Sizes in the app
 

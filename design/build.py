@@ -1,4 +1,4 @@
-"""Makes tokens.css, tokens.xaml and the colors in logo/logo.py from tokens.json: python build.py (or --check, which only says whether they are up to date)."""
+"""Makes tokens.css, tokens.xaml and the colors in logo/logo.py and check_site.py from tokens.json: python build.py (or --check, which only says whether they are up to date)."""
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -82,18 +82,20 @@ def main():
         if old != text: stale.append(name)
         if "--check" not in sys.argv:
             with open(path, "w", encoding="utf-8", newline="\n") as f: f.write(text)
-    # logo.py is copied into other repositories alone, so it has the colors in it.
-    path = os.path.join(HERE, "logo", "logo.py")
-    old = open(path, encoding="utf-8").read()
-    table = "COLORS = {\n" + "".join(f'    "{n}": ("{c["color"]}", "{c["light"]}"),\n' for n, c in T["apps"].items()) + "}\n"
-    new = re.sub(r"COLORS = \{\n.*?\n\}\n", table, old, flags=re.S)
-    if new != old:
-        stale.append("logo/logo.py")
-        if "--check" not in sys.argv:
-            with open(path, "w", encoding="utf-8", newline="\n") as f: f.write(new)
+    # These two are copied into other repositories alone, so they have the colors in them.
+    for name, top, row in (("logo/logo.py", "COLORS", lambda n, c: f'    "{n}": ("{c["color"]}", "{c["light"]}"),\n'),
+                           ("check_site.py", "GROUNDS", lambda n, c: f'    "{n}": {json.dumps(list(dict.fromkeys(c[k] for k in ("solid", "color", "dark", "light"))))},\n')):
+        path = os.path.join(HERE, *name.split("/"))
+        old = open(path, encoding="utf-8").read()
+        table = top + " = {\n" + "".join(row(n, c) for n, c in T["apps"].items()) + "}\n"
+        new = re.sub(top + r" = \{\n.*?^\}\n", lambda m: table, old, flags=re.S | re.M)
+        if new != old:
+            stale.append(name)
+            if "--check" not in sys.argv:
+                with open(path, "w", encoding="utf-8", newline="\n") as f: f.write(new)
     if unreadable(): sys.exit("\n".join(unreadable()))
     if "--check" in sys.argv and stale: sys.exit(f"Run design/build.py: {', '.join(stale)} is not what tokens.json says.")
-    print("tokens.css, tokens.xaml and the colors in logo.py are up to date, and all text can be read")
+    print("tokens.css, tokens.xaml and the colors in logo.py and check_site.py are up to date, and all text can be read")
 
 
 main()

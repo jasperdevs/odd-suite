@@ -1,11 +1,13 @@
 /** Writes every page as finished HTML, so that it can be read without scripts, and everything search engines ask for. */
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, ".."), out = path.join(root, "dist");
 const { render, pages, address, family } = await import(pathToFileURL(path.join(root, "dist-server", "server.js")));
 const shell = readFileSync(path.join(out, "index.html"), "utf8");
+const font = readdirSync(path.join(out, "assets")).find((file) => /^Oddface-Regular.*\.woff2$/.test(file));
+if (!font) throw new Error("The font of the headings is not in dist/assets.");
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const at = (page) => address + (page === "/" ? "" : `${page.slice(1)}/`);
 const save = (file, text) => { mkdirSync(path.dirname(path.join(out, file)), { recursive: true }); writeFileSync(path.join(out, file), text); };
@@ -25,6 +27,7 @@ function page(route, { title, about }, index = true) {
   const url = at(route);
   const head = [
     `<title>${escape(title)}</title>`,
+    `<link rel="preload" as="font" type="font/woff2" crossorigin href="${new URL(address).pathname}assets/${font}" />`,
     `<meta name="description" content="${escape(about)}" />`,
     index ? `<link rel="canonical" href="${url}" />` : `<meta name="robots" content="noindex" />`,
     ...Object.entries({ type: "website", site_name: "OddSuite", title, description: about, url, image: `${address}assets/social.png`, "image:width": "1280", "image:height": "640", "image:alt": "OddSuite, small free apps for Windows, Mac, and Linux" }).map(([k, v]) => `<meta property="og:${k}" content="${escape(v)}" />`),

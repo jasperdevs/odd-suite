@@ -1,6 +1,6 @@
 # Oddface
 
-The letters of the OddSnap name, made into a whole typeface: heavy, square, a little uneven, with cut corners. It is for the names of the family, very big words, and numbers.
+The letters of the OddSnap name, made into a whole typeface: heavy, square, a little uneven, with cut corners. Every heading and every big number on the websites of the family is set in it, and so are the names.
 
 ![Oddface](img/letters.webp)
 
@@ -21,13 +21,13 @@ The letters of the OddSnap name, made into a whole typeface: heavy, square, a li
   src: url("Oddface-Regular.woff2") format("woff2");
   font-display: swap;
 }
-.name { font: 400 4rem/1 Oddface, "Onest Variable", system-ui, sans-serif; }
+h1, h2, h3, .number { font-family: Oddface, "Onest Variable", system-ui, sans-serif; font-weight: 400; letter-spacing: 0; }
 ```
 
 - There is one weight. Always write `font-weight: 400`, or the browser makes it fatter.
-- 24 px or more. Below that take Onest.
-- No letter spacing. The space between letters is made for big words.
-- A name, a word, a number. A sentence of six words at most, never a paragraph.
+- 19 px or more. Below that take Onest.
+- `letter-spacing: 0`. The space between letters is made for big words.
+- Headings, big numbers, names. Never a paragraph, a button, or a menu, and never in the windows of an app. More in [`design/type.md`](../design/type.md).
 - White on the app's color, the app's color on white, or the color of the text. No outline, shadow, or gradient.
 
 ## The name of an app
@@ -46,7 +46,7 @@ All names have the same height, so one CSS height makes their letters equally la
 
 467 characters: A to Z, numbers, punctuation, symbols, a few arrows, and every accent for Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Hungarian, Icelandic, Indonesian, Italian, Latvian, Lithuanian, Norwegian, Polish, Portuguese, Romanian, Serbian in Latin letters, Slovak, Slovenian, Spanish, Swedish, Turkish, and Vietnamese. Numbers are all equally wide. Pairs such as To, AV, and Ly are moved together.
 
-There is no Cyrillic and no Greek. A headline in those languages is set in Onest, all of it.
+There is no Cyrillic and no Greek. All headings in those languages have the font of the text, never two fonts in one line.
 
 ## Make it again
 

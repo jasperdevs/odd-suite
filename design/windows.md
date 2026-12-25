@@ -10,7 +10,7 @@ Colors and corners per system are in [`tokens.json`](tokens.json) under `app`. T
 
 ## In every window
 
-- **Flat.** One ground, cards a shade lighter. No outline, no gradient, no shadow but the system's, no see-through background on Windows.
+- **Flat.** One ground, cards a shade lighter. No outline, no gradient, no shadow but the system's. See-through only on a Mac, and only where [Glass](#glass) says so.
 - **Grey and one accent**, which is the person's own. It fills one button per window at most, and marks what is chosen or switched on.
 - **No flash.** Show a window only when its first picture is drawn.
 - **Keyboard:** everything can be reached with Tab, in the order you read. Escape closes. A visible ring shows where you are.
@@ -22,9 +22,39 @@ Colors and corners per system are in [`tokens.json`](tokens.json) under `app`. T
 |---|---|---|---|
 | Title bar | 32, no icon, buttons 46 x 32 | the system's, 52 with Liquid Glass, else 32 | 46, title bold in the middle |
 | Corner of the window | 8, by the system | 16, before macOS 26 it was 10 | 12 |
-| Sidebar, menus | same solid ground | the system's glass | solid, sidebar a shade different |
+| Sidebar, menus | same solid ground | [the system's glass](#glass) | solid, sidebar a shade different |
+| Font, titles too | Segoe UI Variable | San Francisco | Adwaita Sans |
 | What it does / Cancel | first / last | last / first | last / first |
 | Main text, small text | 14, 12 | 13, 11 | 14.7, 12.6 |
+
+## Glass
+
+On a Mac every Odd app has glass in the same places. On Windows and Linux none has any.
+
+![Right and wrong glass](img/windows-glass.webp)
+
+| | Mac | Windows and Linux |
+|---|---|---|
+| Sidebar, in the main window and in Settings | glass | solid |
+| Toolbar on top, if the app has no sidebar | glass | solid |
+| Menus, pop-ups, floating panels, toasts | glass | solid |
+| Lists, pages, cards, text, everything you read | **solid** | solid |
+| Mica, acrylic, blur | | **never** |
+
+- **Don't draw your own.** Take `Glass`, `GlassBrush`, and `Desktop.Current.Glass` from `OddSnap.Toolkit`. The system puts its own material behind the window, and yours only leaves a hole for it. A picture of a blur is not glass.
+- **The model is `PutSidebarOnGlass`** in OddSnap's [`SettingsWindow.Desktop.cs`](https://github.com/jasperdevs/odd-snap/blob/main/src/OddSnap.Desktop/UI/SettingsWindow.Desktop.cs):
+
+| Sidebar | Around it | Corner | Above the first thing |
+|---|---|---|---|
+| macOS 26 | 8 | 18 | 46 |
+| macOS 27 and later | 0 | 0 | 52 |
+| before macOS 26, the system's blurred material | 0 | 0 | 40 |
+
+- At its sides the content of the sidebar has 10. When the window is narrow, the sidebar lies under the title bar, and above the first thing there are 10.
+- **"Reduce transparency" makes it solid.** Then it has the color of the sidebar in `tokens.json`. Text on glass can be read in both, over a white and over a black wallpaper.
+- Nothing on the glass has the color of the app. What shines through is what lies behind the window.
+
+Right: a glass sidebar with a solid list beside it. Wrong: a see-through list, a glass card on glass, Mica on Windows because it is there, a blurred picture as a background, an app with glass only in Settings.
 
 ## Settings
 

@@ -8,19 +8,20 @@ This is how every app, website, and logo of the family looks and speaks. It was 
 
 ![The ten logos in their colors](img/logo-family.svg)
 
-## In eleven lines
+## In twelve lines
 
 1. Every app has one color of its own, and besides it only white, black, and greys. No gradients.
 2. Every logo is a white burst on a tile in that color. The hole in the middle shows what the app is about.
-3. Names are set in Oddface with the logo as the O. Website text is Onest. The app uses the font of the system.
+3. On the website every heading and big number is in Oddface, and the text is in Onest. The app uses the font of the system. Names have the logo as the O.
 4. The website has the app's color and is playful. The app is quiet and looks like a part of the system.
 5. In the app the accent is the person's own, never the app's color.
-6. Flat: no outlines, no shadows but those of the system, and under a picture on the color.
+6. Flat: no outlines, no shadows but those of the system, and under a picture on the color. Glass only on a Mac, and there in the same places in every app.
 7. On the website things spring. In the app they are short and still.
 8. Short sentences, everyday words, what you do and what happens. A joke only about ourselves.
 9. Only true things: no made-up numbers, reviews, or downloads.
 10. What works in the window also works from the command line.
 11. Each app has one movement of its own, and uses it everywhere on its site.
+12. Every picture shows the app on a Mac, dark, with its glass, on its own color.
 
 ## What to read
 
@@ -29,6 +30,7 @@ This is how every app, website, and logo of the family looks and speaks. It was 
 | a logo or icons | [logo.md](logo.md) | [`logo/logo.py`](logo/logo.py), [`logo/template.svg`](logo/template.svg) |
 | a window, a dialog, a toast | [windows.md](windows.md), [type.md](type.md) | [`tokens.xaml`](tokens.xaml) or [`tokens.json`](tokens.json) |
 | a website or a page | [website.md](website.md), [color.md](color.md), [type.md](type.md) | [`tokens.css`](tokens.css), [the font](../font/README.md) |
+| sure that a website is like the others | [website.md](website.md#check-it) | [`check_site.py`](check_site.py) |
 | a link for help | [website.md](website.md#discord) | `https://discord.gg/SbqR2C2wBC` |
 | a command for the terminal | [command-line.md](command-line.md) | [the code](../cli/README.md) |
 | any text at all | [words.md](words.md) | |

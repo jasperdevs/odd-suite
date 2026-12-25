@@ -13,13 +13,15 @@ main { flex: 1; outline: none; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, dl, dd { margin: 0; }
 ul { padding: 0; list-style: none; }
-h1, h2, h3 { font-weight: var(--weight-heading); text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; }
+/* All headings and big numbers have the letters of the names, see design/type.md. */
+:is(h1, h2, h3, .facts dt, .race b) { font-family: var(--font-heading); font-weight: var(--weight-heading); letter-spacing: 0; }
 p, dd, li { text-wrap: pretty; }
-h1 { font-size: var(--size-h1); line-height: 1.04; letter-spacing: -0.035em; }
-h2 { font-size: var(--size-h2); line-height: 1.14; letter-spacing: -0.022em; }
-h3 { font-size: var(--size-h3); line-height: 1.3; letter-spacing: -0.01em; }
+h1 { font-size: var(--size-h1); line-height: 1.04; }
+h2 { font-size: var(--size-h2); line-height: 1.14; }
+h3 { font-size: var(--size-h3); line-height: 1.3; }
 a { color: var(--main); text-underline-offset: 0.2em; }
-small { font-size: var(--size-small); color: var(--quiet); font-weight: 400; letter-spacing: 0; }
+small { font-family: var(--font-text); font-size: var(--size-small); color: var(--quiet); font-weight: 400; letter-spacing: 0; }
 button, input, textarea { font: inherit; color: inherit; }
 button, summary { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
@@ -74,7 +76,7 @@ main:has(.last) + .footer { margin-top: 0; }
 .footer .wrap > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
 .footer a:not(.brand) { color: inherit; text-decoration: none; padding-block: 8px; }
 .footer a:not(.brand):hover { color: var(--ink); text-decoration: underline; }
-@media (max-width: 480px) { .nav .wide-only { display: none; } .nav .brand .name { display: none; } .nav .brand .shape { display: block; } .nav nav a { padding-inline: 10px; } }
+@media (max-width: 480px) { .nav .brand .name { display: none; } .nav .brand .shape { display: block; } .nav nav a { padding-inline: 10px; } }
 
 /* The first screen: four windows, and in each the light goes on */
 .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--brand-solid); color: #fff; padding: calc(65px + clamp(36px, 4vw, 56px)) clamp(16px, 5vw, 64px) clamp(40px, 4vw, 64px); }
@@ -141,14 +143,14 @@ main:has(.last) + .footer { margin-top: 0; }
 .fact-picture { color: var(--black); grid-row: 1 / -1; width: clamp(104px, 10vw, 144px); aspect-ratio: 1; }
 .fact-picture svg { display: block; width: 100%; height: 100%; }
 .fact-picture [class] { transform-box: fill-box; transform-origin: center; }
-.facts dt { grid-area: 2 / 2; padding-inline-end: 20px; font-weight: 600; font-size: clamp(1.1875rem, 1.6vw, 1.375rem); line-height: 1.25; }
+.facts dt { grid-area: 2 / 2; padding-inline-end: 20px; font-size: clamp(1.1875rem, 1.6vw, 1.375rem); line-height: 1.25; }
 .facts dd { grid-area: 3 / 2; margin-top: 6px; padding-inline-end: 20px; color: var(--quiet); line-height: 1.45; }
 
 /* A race of measured times. The first lane is the app. */
 .races { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 24px; margin-top: 24px; }
 .race { margin: 0; padding: clamp(20px, 3vw, 40px); border-radius: var(--radius-card); background: var(--brand-solid); color: #fff; }
 html[data-app="OddSuite"] .race:not([data-app]) { background: var(--black); }
-.race figcaption { font-size: var(--size-lead); font-weight: var(--weight-title); }
+.race figcaption { font-size: var(--size-lead); font-weight: var(--weight-strong); }
 .race dl { display: grid; gap: 18px; margin: 24px 0; }
 .race dt { margin-bottom: 8px; }
 .race dd { display: grid; grid-template-columns: 1fr 5.5rem; align-items: center; gap: 16px; margin: 0; }
@@ -194,7 +196,7 @@ html[data-app="OddSuite"] .commands:not([data-app]) { background: var(--black); 
 @media (min-width: 900px) { .split { grid-template-columns: 5fr 9fr; gap: 64px; } .split > .title { position: sticky; top: 104px; align-self: start; } }
 .questions details { border-top: 1px solid var(--line); }
 .questions details:last-child { border-bottom: 1px solid var(--line); }
-.questions summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 18px; font-size: 1.1875rem; font-weight: var(--weight-heading); list-style: none; }
+.questions summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 18px; font-size: 1.1875rem; font-weight: var(--weight-strong); list-style: none; }
 .questions summary::-webkit-details-marker { display: none; }
 .questions summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 6px 0; border: solid var(--quiet); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 0.3s var(--slow); }
 .questions [open] summary::after { rotate: 225deg; margin-top: 5px; }
@@ -240,7 +242,7 @@ html[data-app="OddSuite"] .commands:not([data-app]) { background: var(--black); 
 .rows h2 { font-size: var(--size-h3); }
 .rows p { color: var(--quiet); }
 .parts > div { display: grid; gap: 4px 32px; padding-block: 22px; border-top: 1px solid var(--line); }
-.parts dt { font-weight: var(--weight-heading); font-size: 1.1875rem; }
+.parts dt { font-weight: var(--weight-strong); font-size: 1.1875rem; }
 .parts dd { max-width: 44em; color: var(--quiet); }
 .wrap > .parts { margin-top: 24px; }
 @media (min-width: 900px) { .parts > div { grid-template-columns: 5fr 9fr; } .split .parts > div { grid-template-columns: 3fr 7fr; } }

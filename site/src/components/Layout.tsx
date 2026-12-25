@@ -37,9 +37,8 @@ export default function Layout() {
           <Brand />
           <nav aria-label="Pages">
             <NavLink to="/downloads/">Downloads</NavLink>
-            <NavLink to="/design/">Design</NavLink>
-            <NavLink to="/font/">Font</NavLink>
-            <a href={discord} className="wide-only" aria-label="Discord" title="Discord"><DiscordIcon /></a>
+            <NavLink to="/donate/">Donate</NavLink>
+            <a href={discord} aria-label="Discord" title="Discord"><DiscordIcon /></a>
             <a href={repo} aria-label="OddSuite on GitHub" title="GitHub"><GitHubIcon /></a>
           </nav>
         </div>
@@ -54,7 +53,8 @@ export default function Layout() {
           <div>
             <a href={repo}>GitHub</a>
             <a href={discord}>Discord</a>
-            <Link to="/donate/">Donate</Link>
+            <Link to="/design/">Design</Link>
+            <Link to="/font/">Font</Link>
             <Link to="/privacy/">Privacy</Link>
           </div>
         </div>

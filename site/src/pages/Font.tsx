@@ -67,7 +67,7 @@ export default function Font() {
       <section className="section split">
         <Title>Good to know</Title>
         <dl className="parts">
-          <div><dt>What it is for</dt><dd>Names, very big words, and numbers, from 24 px. For text to read we take Onest, which you see here.</dd></div>
+          <div><dt>What it is for</dt><dd>Names, headings, and big numbers, from 19 px, as on this page. For text to read we take Onest, which you see here.</dd></div>
           <div><dt>Languages</dt><dd>467 characters, for most languages with Latin letters, from Czech to Vietnamese. There is no Greek and no Cyrillic.</dd></div>
           <div><dt>License</dt><dd><a href={`${repo}/blob/main/font/OFL.txt`}>SIL Open Font License 1.1</a>. Use it for anything, also in things you sell. It may not be sold alone.</dd></div>
           <div><dt>How it is made</dt><dd>By a <a href={`${repo}/tree/main/font/source`}>script</a> from the corners of every letter. It makes them a little uneven, rounds the corners, and measures the space between them.</dd></div>

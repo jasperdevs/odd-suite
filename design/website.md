@@ -4,14 +4,16 @@ Every app has a site that is clearly OddSnap's sibling: same frame, same parts, 
 
 ![The first screen of getoddsnap.com](img/site-hero.webp)
 
-React, Vite, TypeScript, one stylesheet written by hand, and Onest from `@fontsource-variable/onest`. No CSS framework, no animation library, no icon package, no analytics, no cookies, no scripts from others. Colors and sizes come from [`tokens.css`](tokens.css), and `<html data-app="OddZip">` says whose colors. OddSnap is blue in these pictures. Yours has the color of your app everywhere you see blue, see [color.md](color.md#say-which-app-it-is).
+React, Vite, TypeScript, one stylesheet written by hand, Onest from `@fontsource-variable/onest`, and [Oddface](../font/README.md) for all headings and big numbers. No CSS framework, no animation library, no icon package, no analytics, no cookies, no scripts from others. Colors and sizes come from [`tokens.css`](tokens.css), and `<html data-app="OddZip">` says whose colors. OddSnap is blue in these pictures. Yours has the color of your app everywhere you see blue, see [color.md](color.md#say-which-app-it-is).
 
 ## Family or your own
 
 | Same on every site | Find your own |
 |---|---|
 | Header, footer, pages, widths, breakpoints | |
-| Greys, Onest, sizes, corners, buttons | the color, from the table |
+| Greys, both fonts, sizes, corners, buttons | the color, from the table |
+| Every heading and big number in Oddface, see [type.md](type.md) | |
+| Every picture shows the app on a Mac, dark, with its glass, see [Pictures](#pictures) | what happens in it |
 | The order of the home page | what each part says |
 | First screen: your color, two huge logos cut off, name, headline, sentence, two buttons, systems, demo, three steps | how it comes in |
 | A demo of one whole job in about 10 seconds | the job |
@@ -67,7 +69,7 @@ The first row is the app. Times are in `ms`, `s`, or `min`. Under the table: whe
 
 **Buttons.** One main button per screen. It is filled: `--main` on paper, white on the color. The second has an outline of 1: `--line` on paper, white at 55 % on the color. The icon moves a little when you point at it: a download drops 3 px.
 
-**Header.** The wordmark with the logo as its O, then Downloads, Donate, Discord as an icon, GitHub with the stars. On phones Discord is only in the footer. The wordmark is 34 high, and on phones only the logo stays from it. Without a release there is no Downloads. Over the first screen it is see-through and white.
+**Header.** The wordmark with the logo as its O at the left. At the right Downloads, Donate, the Discord icon, the GitHub icon, in this order and nothing else. No Compare, no Blog, no language: they are in the footer and on the home page. It is the same before the first release. GitHub may have the number of its stars beside it. The wordmark is 34 high, and on phones only the logo stays from it. Over the first screen the header is see-through and white.
 
 **Footer.** One line, wordmark, license, then GitHub, Discord, Blog, Changelog, Privacy, language, and "Part of [OddSuite]" once that is up.
 
@@ -90,13 +92,13 @@ A new app may start with 1, 2, 5, 9, and 10. Fewer parts that are good beat ten 
 ## The first screen
 
 - Ground `--brand-solid`, the same in light and dark. Two huge logos in `--brand-light`, `clamp(180px, 38vw, 820px)` wide, turned by 14°, top right and bottom left, a third of each outside.
-- In the middle: the name in [Oddface](../font/README.md) with the logo as its O, about 330 wide, on phones 240. Under it the headline, 2 to 9 words, that says what it is. One sentence, and then the four words: "Fast, free, open source, and modern." Without measured numbers "fast" is left out. Two buttons. The three systems with their logos, filled, 18 px, from [Simple Icons](https://simpleicons.org) or OddSnap's `Icons.tsx`.
+- In the middle: the name in [Oddface](../font/README.md) with the logo as its O, about 330 wide, on phones 240. Under it the headline, 2 to 9 words, that says what it is. One sentence, and then the four words: "Fast, free, open source, and modern." Without measured numbers "fast" is left out. Two buttons: "Download" and "GitHub". The three systems with their logos, filled, 18 px, from [Simple Icons](https://simpleicons.org) or OddSnap's `Icons.tsx`.
 - **The demo** under that, 920 wide, 3:2, radius 16, shadow `0 30px 80px rgb(0 0 0 / .35)`. It shows one job from start to end: what you press, what happens, what you get. 8 to 12 seconds, no sound, loops, and the last picture can be read alone.
 - Then the same job as three steps in a row, with drawn keys or things.
 - **Something to try**, if it can be done in a browser for real: drop a file, press the keys, drag something. It must do what the app does, not show a video of it.
 - Parts come in one after the other, 70 ms apart, with the spring.
 
-**Without a release:** no download button and no Downloads page. The main button is GitHub and goes to the app's own repository. The second is "Try it here", if there is something to try, else leave it out. A line under them says "OddMail is in the works." The license is GPL-3.0, as for all.
+**Without a release:** the first button says "Coming soon" and does nothing else: `<button disabled>`, not a link. The second is still GitHub. No third button, no "Follow us", no date. The Downloads page is there and says the same, with the systems it will run on.
 
 ## The download button
 
@@ -125,11 +127,38 @@ Each starts with a title and one sentence at the left and the pattern at the rig
 
 ## Pictures
 
-- The real app, made from the real app. No drawn fake window, except for something that can't be photographed. An app that doesn't run yet has a drawn demo of the thing it does, a page, a file, a sound, and not of a window it doesn't have. Change it for the real one as soon as the app runs.
-- On `--brand-solid` with one very large logo behind it, a shade lighter. Soft shadow. A big black pointer.
-- One thing happens per picture. 1200 x 800, animated WebP under 330 KB, 3 to 9 seconds, plus a still for everyone who wants no motion.
+Somebody who sees pictures of two Odd apps beside each other has to see one family. So all of them are taken the same way: on the website, in the README, and in the picture for links.
+
+![A right picture and four wrong ones](img/pictures-right-wrong.webp)
+
+| | |
+|---|---|
+| The app | on a Mac, dark, with its [glass](windows.md#glass) sidebar or toolbar, and your color shining through it |
+| What it works on | light: a document, a photo, a message, a web page. So it stands out |
+| Ground | `--brand-solid`, with one very large logo in `--brand-light`, cut off at the edge. Blue only for OddSnap |
+| Around the window | a soft shadow, nothing else |
+| Pointer | the big black one |
+| Size | 1200 x 800, animated WebP under 330 KB, 3 to 9 seconds, and a still for everyone who wants no motion |
+
+- **The real app.** Taken on a Mac at GitHub Actions, or the real Mac look drawn in memory. No drawn fake window. If your app has no glass on a Mac yet, build that first and take the pictures after it.
+- **Never a Windows window in one picture and a Mac window in the next.** Only a thing that exists on one system is shown there.
+- One thing happens per picture.
 - Everyday content that you made: "Quarterly report", "Invoice 2041", Jane Doe, a red panda. Never real people, real files, or anything from your computer.
 - The picture for links is 1280 x 640: your color, the name, one sentence, a piece of the app.
+
+**`all-three.webp`** is the one picture with all three systems. It is arranged the same for every app:
+
+![OddSnap on Windows, macOS, and Linux](img/app-three.webp)
+
+| Of 1600 x 827 | Left | Top | Width | Height |
+|---|---|---|---|---|
+| Windows, behind | 47 | 47 | 706 | 560 |
+| Linux, behind | 847 | 47 | 706 | 559 |
+| Mac, in front | 387 | 194 | 826 | 585 |
+
+All three are dark and show the same page of the app, as whole windows. No words on the picture. For sharp screens the website may have it in 2400 x 1240, as OddSnap's does, with everything 1.5 times as large.
+
+Wrong: the light look, a window that is cut off, a laptop around it, OddSnap's blue behind another app, a wallpaper as the ground. Only a demo that needs the whole screen, as OddSnap's first one does, has a wallpaper in it.
 
 ## Phones
 
@@ -149,4 +178,15 @@ Skip link first. Visible focus: 3 px, 3 px away. Text on its ground has a contra
 - JSON-LD: SoftwareApplication with price 0. No ratings.
 - Keep the base path in one place, so that an own domain is one line to change.
 
-Right: a first screen in your color with your own movement, one job shown, true numbers. Wrong: a gradient, three equal cards with an emoji each, "Trusted by thousands", a picture of a laptop, a cookie banner, a dark mode switch, a newsletter.
+## Check it
+
+```
+python design/check_site.py path/to/dist              what you built
+python design/check_site.py https://jasperdevs.github.io/odd-zip/
+```
+
+It opens the pages in a browser that nobody sees, 1280, 390, and 320 wide, and says which heading or number isn't Oddface or is wider than its column, what is wrong in the menu, whether `all-three.webp` has the right size, and which picture lies on the color of another app. It takes less than a minute, needs only `pip install playwright` and Edge, Chrome, or Chromium, and ends with 1 when something is off. Copy it into your repository and run it after each build.
+
+Then open your site next to getoddsnap.com, 1280 and 390 wide, and compare part by part. A script doesn't see whether something is beautiful.
+
+Right: a first screen in your color with your own movement, one job shown, true numbers. Wrong: a heading in Onest, a gradient, three equal cards with an emoji each, "Trusted by thousands", a picture of a laptop, a cookie banner, a dark mode switch, a newsletter.
