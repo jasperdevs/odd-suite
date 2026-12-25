@@ -21,7 +21,7 @@ This is how every app, website, and logo of the family looks and speaks. It was 
 9. Only true things: no made-up numbers, reviews, or downloads.
 10. What works in the window also works from the command line.
 11. Each app has one movement of its own, and uses it everywhere on its site.
-12. Every picture shows the app on a Mac, dark, with its glass, on its own color.
+12. Every picture shows the app on a Mac, dark, with a plain grey sidebar, on its own color.
 
 ## What to read
 

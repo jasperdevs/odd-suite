@@ -24,10 +24,10 @@ CSS = f"""@font-face{{font-family:Oddface;src:url(data:font/woff2;base64,{data("
 .big{{font:400 50px/1.08 Oddface}}"""
 
 
-def window(system="mac", dark=True, side="glass", page="solid", place="left:13%;top:14%;width:74%;height:74%", doc=True):
-    """A window with a sidebar and a page. Glass blurs what lies behind the window, as the system does it."""
+def window(system="mac", dark=True, side="grey", page="solid", place="left:13%;top:14%;width:74%;height:74%", doc=True):
+    """A window with a sidebar and a page. Pictures have a grey sidebar. Glass blurs what lies behind the window, as the system does it."""
     c = T["app"][system]["dark" if dark else "light"]
-    glass = {"glass": "background:rgb(38 39 42/.52);backdrop-filter:blur(26px) saturate(1.5)", "mica": "background:rgb(243 243 243/.62);backdrop-filter:blur(26px) saturate(1.5)"}
+    glass = {"grey": "background:#26272b", "glass": "background:rgb(38 39 42/.52);backdrop-filter:blur(26px) saturate(1.5)", "tint": "background:#704802", "mica": "background:rgb(243 243 243/.62);backdrop-filter:blur(26px) saturate(1.5)"}
     solid = lambda k: f"background:{c[k][:7]}"
     top = '<div class="lights">' + "".join(f'<i style="background:{x}"></i>' for x in ("#ff5f57", "#febc2e", "#28c840")) + "</div>" if system == "mac" else '<div style="padding:0 9px 12px">OddZip</div>'
     rows = "".join(f'<div class="row" style="background:{"rgb(255 255 255/.08)" if dark else "#fff"}">{t}</div>' for t in ("Beach.jpg", "Mountains.jpg", "Tickets.pdf", "Read me.txt"))
@@ -51,22 +51,22 @@ def figure(what, words, right=False): return f'<figure class="{"" if right else 
 
 def pictures():
     cut = window(place="left:-12%;top:24%;width:96%;height:96%")
-    return [figure(ground("OddZip", window() + POINTER), "Right: on a Mac, dark, glass sidebar, a light document, its own color, one big logo, the black pointer.", True),
+    return [figure(ground("OddZip", window() + POINTER), "Right: on a Mac, dark, a plain grey sidebar, a light document, its own color, one big logo, the black pointer.", True),
             figure(ground("OddSnap", window() + POINTER), "OddSnap's blue behind OddZip."),
             figure(ground("OddZip", window("windows", False, side="solid") + POINTER), "A light window from Windows."),
-            figure(ground("OddZip", window(side="solid", doc=False) + POINTER), "A Mac without its glass, and everything in it is dark."),
+            figure(ground("OddZip", window(side="glass") + POINTER), "A sidebar in the color of the app."),
             figure(ground("OddZip", cut + '<div class="big" style="position:absolute;left:6%;top:5%;color:#fff;font-size:30px">Unpack anything!</div>'), "Words on the picture, a window that is cut off."),
             figure(ground("OddZip", window() + POINTER, False, WALL), "A wallpaper as the ground.")]
 
 
 def glass():
     wall = lambda inside: ground("OddZip", inside, False, WALL)
-    return [figure(wall(window(doc=False)), "Right on a Mac: the sidebar is glass, the list beside it is solid.", True),
+    return [figure(wall(window(side="glass", doc=False)), "Right on a Mac: the sidebar is glass and shows the wallpaper, the list beside it is solid.", True),
             figure(wall(window("windows", True, side="solid", doc=False)), "Right on Windows, and on Linux: everything is solid.", True),
-            figure(wall(window(page="glass", doc=False)), "The list is on glass too. Over a bright photo nobody can read it."),
-            figure(wall(window(side="solid", doc=False)), "A Mac without glass. Beside OddSnap it looks like another family."),
+            figure(wall(window(side="glass", page="glass", doc=False)), "The list is on glass too. Over a bright photo nobody can read it."),
+            figure(wall(window(side="tint", doc=False)), "A sidebar filled with the color of the app. Never, on no system."),
             figure(wall(window("windows", False, side="mica", page="mica", doc=False)), "Mica or a blur on Windows, because it is there."),
-            figure(wall(window(doc=False).replace('class="row" style="', 'class="row" style="backdrop-filter:blur(8px);border:1px solid rgb(255 255 255/.5);')), "Glass that you drew, as cards on the page.")]
+            figure(wall(window(side="glass", doc=False).replace('class="row" style="', 'class="row" style="backdrop-filter:blur(8px);border:1px solid rgb(255 255 255/.5);')), "Glass that you drew, as cards on the page.")]
 
 
 def headings():

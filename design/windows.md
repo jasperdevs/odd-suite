@@ -52,9 +52,10 @@ On a Mac every Odd app has glass in the same places. On Windows and Linux none h
 
 - At its sides the content of the sidebar has 10. When the window is narrow, the sidebar lies under the title bar, and above the first thing there are 10.
 - **"Reduce transparency" makes it solid.** Then it has the color of the sidebar in `tokens.json`. Text on glass can be read in both, over a white and over a black wallpaper.
-- Nothing on the glass has the color of the app. What shines through is what lies behind the window.
+- Nothing on the glass has the color of the app. What shines through is what lies behind the window. No tint, no fill.
+- **A picture made in memory has nothing behind the hole.** Put plain grey there: `#26272B`, in the light look `#ECECEE`, one even color to the edges of the window. See [Pictures](website.md#pictures).
 
-Right: a glass sidebar with a solid list beside it. Wrong: a see-through list, a glass card on glass, Mica on Windows because it is there, a blurred picture as a background, an app with glass only in Settings.
+Right: a glass sidebar with a solid list beside it. Wrong: a sidebar in the color of the app, a see-through list, a glass card on glass, Mica on Windows because it is there, a blurred picture as a background, an app with glass only in Settings.
 
 ## Settings
 

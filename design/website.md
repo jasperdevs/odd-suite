@@ -133,7 +133,8 @@ Somebody who sees pictures of two Odd apps beside each other has to see one fami
 
 | | |
 |---|---|
-| The app | on a Mac, dark, with its [glass](windows.md#glass) sidebar or toolbar, and your color shining through it |
+| The app | on a Mac, dark. Your color is around the window and in the logo, nowhere in the window |
+| Its sidebar or toolbar | plain dark grey, `#26272B`, in the light look `#ECECEE`. One even color, to the edges of the window. The chosen page has the system's blue |
 | What it works on | light: a document, a photo, a message, a web page. So it stands out |
 | Ground | `--brand-solid`, with one very large logo in `--brand-light`, cut off at the edge. Blue only for OddSnap |
 | Around the window | a soft shadow, nothing else |
@@ -141,6 +142,7 @@ Somebody who sees pictures of two Odd apps beside each other has to see one fami
 | Size | 1200 x 800, animated WebP under 330 KB, 3 to 9 seconds, and a still for everyone who wants no motion |
 
 - **The real app.** Taken on a Mac at GitHub Actions, or the real Mac look drawn in memory. No drawn fake window. If your app has no glass on a Mac yet, build that first and take the pictures after it.
+- **No color in the sidebar, in no picture.** Glass shows what lies behind it, so a window in front of your color gets a sidebar in your color, and that looks like a mistake. On a real Mac put a dark grey window behind the app while you take the picture, and set it on your color afterwards. A picture made in memory gets the grey behind the hole. Also the ones that only tests look at.
 - **Never a Windows window in one picture and a Mac window in the next.** Only a thing that exists on one system is shown there.
 - One thing happens per picture.
 - Everyday content that you made: "Quarterly report", "Invoice 2041", Jane Doe, a red panda. Never real people, real files, or anything from your computer.
@@ -158,7 +160,7 @@ Somebody who sees pictures of two Odd apps beside each other has to see one fami
 
 All three are dark and show the same page of the app, as whole windows. No words on the picture. For sharp screens the website may have it in 2400 x 1240, as OddSnap's does, with everything 1.5 times as large.
 
-Wrong: the light look, a window that is cut off, a laptop around it, OddSnap's blue behind another app, a wallpaper as the ground. Only a demo that needs the whole screen, as OddSnap's first one does, has a wallpaper in it.
+Wrong: a colored sidebar, the light look, a window that is cut off, a laptop around it, OddSnap's blue behind another app, a wallpaper as the ground. Only a demo that needs the whole screen, as OddSnap's first one does, has a wallpaper in it.
 
 ## Phones
 
@@ -185,7 +187,7 @@ python design/check_site.py path/to/dist              what you built
 python design/check_site.py https://jasperdevs.github.io/odd-zip/
 ```
 
-It opens the pages in a browser that nobody sees, 1280, 390, and 320 wide, and says which heading or number isn't Oddface or is wider than its column, what is wrong in the menu, whether `all-three.webp` has the right size, and which picture lies on the color of another app. It takes less than a minute, needs only `pip install playwright` and Edge, Chrome, or Chromium, and ends with 1 when something is off. Copy it into your repository and run it after each build.
+It opens the pages in a browser that nobody sees, 1280, 390, and 320 wide, and says which heading or number isn't Oddface or is wider than its column, what is wrong in the menu, whether `all-three.webp` has the right size, which picture lies on the color of another app, and in which one a Mac window has a colored sidebar or toolbar. It doesn't look into videos. It takes less than a minute, needs only `pip install playwright` and Edge, Chrome, or Chromium, and ends with 1 when something is off. Copy it into your repository and run it after each build.
 
 Then open your site next to getoddsnap.com, 1280 and 390 wide, and compare part by part. A script doesn't see whether something is beautiful.
 
