@@ -1,7 +1,7 @@
 # Asks GitHub how far the apps are, writes that into the README, and publishes the website.
 name: Site
 on:
-  push: { branches: [main] }
+  push: { branches: [main], paths-ignore: ["core/**", "cli/**", ".github/workflows/core.yml", ".github/workflows/cli.yml"] }
   schedule: [{ cron: "17 */4 * * *" }]
   workflow_dispatch:
 permissions: { contents: write, pages: write, id-token: write }
@@ -48,7 +48,9 @@ jobs:
         working-directory: site
       - run: npm run build
         working-directory: site
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with: { path: site/dist }
+      # GitHub needs a moment until it finds what was just uploaded. Without this the next step stops now and then.
+      - run: sleep 15
       - id: pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

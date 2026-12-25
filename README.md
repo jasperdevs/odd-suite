@@ -4,7 +4,7 @@
 
 Small free apps, one odd family. Each does one job, on Windows, Mac, and Linux, and has to be **fast, free, open source, and modern**. They need no account and work on your own computer.
 
-Fast is a number here: an app shows its speed below as soon as it is measured.
+Fast is a number here: an app shows its speed below as soon as it is measured. And what works in the window has to work [from the command line](design/command-line.md) too.
 
 **[Website](https://jasperdevs.github.io/odd-suite/)** · **[Design language](design/README.md)** · **[Font](font/README.md)** · **[Discord](https://discord.gg/SbqR2C2wBC)**
 
@@ -35,6 +35,7 @@ OddSuite is not an app. It is what the apps share:
 | [`design/`](design/README.md) | How the apps, websites, logos, and texts look and sound, with a script that checks a logo |
 | [`font/`](font/README.md) | Oddface, the family's typeface, and the names set in it |
 | [`core/`](core/README.md) | The Rust start for every app: the border to C#, and what several apps need |
+| [`cli/`](cli/README.md) | The command line for every app: options, help, and completions |
 | [`logos/`](logos) | The logo of every app |
 | [`site/`](site) | The website |
 | [`data/`](data) | Which apps there are, and how far they are |

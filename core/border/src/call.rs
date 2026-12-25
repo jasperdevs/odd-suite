@@ -118,6 +118,8 @@ mod tests {
     use super::*;
     use crate::Ask;
 
+    const EACH: i64 = if cfg!(miri) { 25 } else { 10_000 };
+
     #[test]
     fn small_parts_travel_together() {
         let (signal, mut trips, mut sum) = (Signal::default(), 0, 0);
@@ -131,16 +133,18 @@ mod tests {
         let parts = Parts::new(&call);
         std::thread::scope(|scope| {
             for _ in 0..4 {
-                scope.spawn(|| (0..10_000).try_for_each(|_| parts.add(|to| to.number(1))).unwrap());
+                scope.spawn(|| (0..EACH).try_for_each(|_| parts.add(|to| to.number(1))).unwrap());
             }
         });
         parts.end().unwrap();
         drop(call);
-        assert_eq!(sum, 40_000);
-        assert!(trips < 1_000, "{trips} trips");
+        assert_eq!(sum, 4 * EACH);
+        // Miri is so slow that the time runs out on nearly every one.
+        assert!(cfg!(miri) || trips < 1_000, "{trips} trips");
     }
 
     #[test]
+    #[cfg_attr(miri, ignore = "it is about time, and Miri has none")]
     fn a_part_does_not_wait_for_the_next_one() {
         let (signal, got) = (Signal::default(), AtomicU64::new(0));
         let call = Call::new(&signal, |_| got.fetch_add(1, Relaxed) < 9);

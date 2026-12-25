@@ -40,7 +40,7 @@ const facts: { title: string; text: string; picture: ReactNode }[] = [
   { title: "Open source", text: "The code of every app is public, and so is the code of this website.", picture: <Code /> },
   { title: "Modern", text: "Each app takes the fonts, buttons, and colors of your system, light or dark.", picture: <Homes /> },
   { title: "Stays on your computer", text: "No account. Your files stay with you, unless you send them somewhere.", picture: <Monitor /> },
-  { title: "One job each", text: "Take the apps you need and leave the rest. None of them needs another.", picture: <One /> },
+  { title: "In the terminal too", text: "Each app also takes commands, so your scripts can use it as well.", picture: <Prompt /> },
 ];
 
 const Square = ({ children }: { children: ReactNode }) => <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M0 0h100v100H0z" />{children}</svg>;
@@ -51,7 +51,7 @@ function Beat() { return <Square><g className="beat">{["01100110", "11111111", "
 function Code() { return <Square>{[[18, 38, 0], [30, 22, 12], [24, 46, 12], [36, 28, 24], [18, 34, 0]].map(([w, w2, x], i) => <g key={i}><Pane x={18 + x} y={20 + i * 13} w={w * 0.6} h={7} fill="var(--brand-pale)" className="write" i={i * 2} /><Pane x={18 + x + w * 0.6 + 5} y={20 + i * 13} w={w2 * 0.7} h={7} className="write" i={i * 2 + 1} /></g>)}</Square>; }
 function Monitor() { return <Square><rect x="16" y="20" width="68" height="48" rx="7" fill="none" stroke="#fff" strokeWidth="5" /><path d="M50 68v12M34 81h32" stroke="#fff" strokeWidth="5" strokeLinecap="round" />{[0, 1, 2].map((i) => <Pane key={i} x={27 + i * 17} y={37} className="hop" i={i * 2} />)}</Square>; }
 function Homes() { return <Square>{([[20, 3], [38, 9], [56, 14]] as const).map(([y, r], i) => <rect key={i} x={22} y={y} width="56" height="13" rx={r / 2} fill={["#fff", "var(--brand-pale)", "var(--brand-soft)"][i]} className="hop" style={{ animationDelay: `${i * 0.24}s` }} />)}</Square>; }
-function One() { return <Square>{Array.from({ length: 9 }, (_, i) => <Pane key={i} x={20 + (i % 3) * 22} y={20 + Math.floor(i / 3) * 22} w={16} h={16} fill={colors[family[i % family.length].name].color} className="blink-on" i={i * 3} />)}</Square>; }
+function Prompt() { return <Square><path d="m22 30 20 20-20 20" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" /><Pane x={52} y={62} w={28} h={11} className="blink-on" /></Square>; }
 
 const questions: [string, ReactNode][] = [
   ["What's so odd about them?", "Most apps get more every year: more buttons, more accounts, more ads. These stay small and do one job, which is odd."],

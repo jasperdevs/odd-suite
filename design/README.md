@@ -8,7 +8,7 @@ This is how every app, website, and logo of the family looks and speaks. It was 
 
 ![The ten logos in their colors](img/logo-family.svg)
 
-## In ten lines
+## In eleven lines
 
 1. Every app has one color of its own, and besides it only white, black, and greys. No gradients.
 2. Every logo is a white burst on a tile in that color. The hole in the middle shows what the app is about.
@@ -19,7 +19,8 @@ This is how every app, website, and logo of the family looks and speaks. It was 
 7. On the website things spring. In the app they are short and still.
 8. Short sentences, everyday words, what you do and what happens. A joke only about ourselves.
 9. Only true things: no made-up numbers, reviews, or downloads.
-10. Each app has one movement of its own, and uses it everywhere on its site.
+10. What works in the window also works from the command line.
+11. Each app has one movement of its own, and uses it everywhere on its site.
 
 ## What to read
 
@@ -29,6 +30,7 @@ This is how every app, website, and logo of the family looks and speaks. It was 
 | a window, a dialog, a toast | [windows.md](windows.md), [type.md](type.md) | [`tokens.xaml`](tokens.xaml) or [`tokens.json`](tokens.json) |
 | a website or a page | [website.md](website.md), [color.md](color.md), [type.md](type.md) | [`tokens.css`](tokens.css), [the font](../font/README.md) |
 | a link for help | [website.md](website.md#discord) | `https://discord.gg/SbqR2C2wBC` |
+| a command for the terminal | [command-line.md](command-line.md) | [the code](../cli/README.md) |
 | any text at all | [words.md](words.md) | |
 | a picture for a post, a banner | [website.md](website.md#pictures), [color.md](color.md) | the font, `logo.py build` |
 | a sound, an animation | [type.md](type.md#motion) | `tokens.json` |

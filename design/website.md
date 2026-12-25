@@ -78,6 +78,7 @@ The first row is the app. Times are in `ms`, `s`, or `min`. Under the table: whe
 3. **Everything it does.** On a band. Names at the left in groups, picture with one sentence at the right. If your app has fewer than ten features, use cards instead.
 4. **Make it yours.** What can be changed, with big numbers in `--main`.
 5. **Good to know.** Six short facts, each a card with a square picture at the left, three beside each other, on phones below each other. First fast, free, open source, and modern, then two of these: stays on your computer, no account, languages, portable. Only those that are true. Under them the race, see [Speed](#speed).
+   Then **in the terminal too**, with commands to copy, see [command-line.md](command-line.md#on-the-website).
 6. **A strip of logos** on `--brand-solid`, as a pause.
 7. **How it compares.** An honest table with a date and sources. Leave it out until you have tested the others.
 8. **What's so odd about it.** The answer to the name, and live numbers with a "?" that says where they are from. Leave out numbers that are 0.

@@ -6,6 +6,7 @@ import settings from "../../../design/img/windows-settings.svg?url";
 import answers from "../../../design/img/windows-answers.svg?url";
 import three from "../../../design/img/app-three.webp?url";
 import { colors, guide, names, repo, type Speed } from "../data";
+import Commands from "../components/Commands";
 import Race from "../components/Race";
 import { PageHeader, Shape, Title } from "../components/Parts";
 
@@ -16,6 +17,12 @@ const walk: Speed = {
   how: "Measured on December 24, 2026, in C:\\Program Files, with sizes and times. The middle of 5 runs, on an Intel Core Ultra 7 265K with an SSD and Windows 11.",
   source: `${repo}/blob/main/core/README.md#what-it-brings`,
 };
+
+const oddsnap = [
+  { what: "Choose an area of the screen", line: "OddSnap.exe capture" },
+  { what: "Copy text from the screen", line: "OddSnap.exe text" },
+  { what: "Edit a picture", line: "OddSnap.exe open photo.png" },
+];
 
 function Swatch({ name }: { name: string }) {
   const { color } = colors[name];
@@ -38,6 +45,7 @@ const more = [
   ["windows.md", "Windows", "Settings, lists, toasts, and questions on Windows, macOS, and Linux."],
   ["website.md", "Website", "The parts, their order, the first screen, and the pictures."],
   ["words.md", "Words", "Ten rules, many examples, and the words that never appear."],
+  ["command-line.md", "The command line", "Names, options, errors, JSON, and exit codes that are the same in every app."],
 ];
 
 export default function Design() {
@@ -79,6 +87,12 @@ export default function Design() {
         <Title>Fast is a number</Title>
         <p className="lead">Fast, free, open source, and modern: every app has to be all four. A website shows the first one as a race that plays the measured times. This one is the part that lists folders. Every app can use it.</p>
         <Race speed={walk} />
+      </section>
+
+      <section className="section">
+        <Title>In the terminal too</Title>
+        <p className="lead">What works in the window has to work from a script as well, with the same names for the same things in every app. These are from OddSnap.</p>
+        <Commands lines={oddsnap} all="https://github.com/jasperdevs/odd-snap#command-line" />
       </section>
 
       <section className="section">

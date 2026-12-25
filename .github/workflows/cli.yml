@@ -1,0 +1,32 @@
+name: Command line
+
+# Tests the shared code of the command lines on the three systems, with their own shells.
+on:
+  push:
+    branches: [main]
+    paths: ['cli/**', '.github/workflows/cli.yml']
+  pull_request:
+    paths: ['cli/**', '.github/workflows/cli.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Get the shells that are missing
+        if: runner.os != 'Windows'
+        run: if [ "$RUNNER_OS" = Linux ]; then sudo apt-get install -y -q zsh fish; else brew install -q fish; fi
+      - run: dotnet test cli/Odd.Commands.Tests -c Release --logger "console;verbosity=normal"
