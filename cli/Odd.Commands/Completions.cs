@@ -81,7 +81,7 @@ internal static class Completions
                 """,
             "fish" => $"""
                 function __{name}_first; test (count (commandline -opc)) -eq 1; end
-                {Lines(commands, c => $"complete -c {name} -n __{name}_first -a {c.Name} -d {Fish(c.About)}")}
+                {Lines(commands, c => $"complete -c {name} -n __{name}_first{(program.Usual is null ? " -f" : "")} -a {c.Name} -d {Fish(c.About)}")}
                 {Lines(commands.SelectMany(c => c.All.Select(o => (Command: c, Option: o))), x =>
                     $"complete -c {name} -n '__fish_seen_subcommand_from {x.Command.Name}' -l {x.Option.Name[2..]}"
                     + (x.Option.Short is { } s ? $" -s {s[1..]}" : "") + (x.Option.Choices.Length > 0 ? $" -x -a '{string.Join(' ', x.Option.Choices)}'" : x.Option.HasValue ? " -r" : "")
