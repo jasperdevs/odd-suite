@@ -6,7 +6,7 @@ import { family, repo } from "../data";
 import { Name, PageHeader, Title } from "../components/Parts";
 import { DownloadIcon } from "../components/Icons";
 
-const samples = ["Small free apps", "Take your first screenshot", "26,846 downloads", "Größe, garçon, Łódź", "What's so odd?"];
+const samples = ["Small free apps", "Take your first screenshot", "0123456789", "Größe, garçon, Łódź", "What's so odd?"];
 const rows = ["ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz", "0123456789", ".,:;!?¡¿…'\"‘’“”«»-–()[]{}/\\&@#%*§¶", "+−×÷=<>≤≥~€$£¥¢©®™°←↑→↓✓∞", "ÀÁÂÃÄÅÆÇČĐÉÊËĚĞÍÎİŁÑŇÓÔÖØŐŒŘŚŠŞȘŤȚÚÜŮŰÝŹŻŽÞ", "àáâãäåæçčđéêëěğíîıłñňóôöøőœřśšßşșťțúüůűýźżžþ"];
 
 export default function Font() {
@@ -49,7 +49,7 @@ export default function Font() {
 
       <section className="section">
         <Title>Thick stems, cut corners</Title>
-        <p className="lead">d, S, n, a, and p come from OddSnap's name. The others are drawn after them, so they belong together. No line is quite straight.</p>
+        <p className="lead">d, S, n, a, and p come from OddSnap's name. The others are drawn after them, so they belong together. No line is quite level.</p>
         <div className="letters">
           <div className="one-letter" aria-live="polite"><span>{letter}</span><small>U+{letter.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}</small></div>
           <div className="all-letters">

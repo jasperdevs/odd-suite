@@ -191,7 +191,7 @@ main:has(.last) + .footer { margin-top: 0; }
 .release-systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; margin-top: 24px; }
 .release-systems > div { padding: 20px 24px 12px; border-radius: var(--radius-card); background: var(--band); }
 .release-systems h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 1.25rem; }
-.release-systems li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 10px; }
+.release-systems li { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 10px; }
 .release-systems li small { display: block; }
 .more-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 16px; }
 .waiting { margin-top: 16px; }

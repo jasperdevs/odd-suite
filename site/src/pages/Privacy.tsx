@@ -3,7 +3,7 @@ import { PageHeader } from "../components/Parts";
 const parts = [
   ["This website", "It has no analytics, no cookies, and stores nothing in your browser. The font, the pictures, and the code all come from the same place as the page."],
   ["GitHub", "GitHub Pages delivers this website, so GitHub sees your IP address, like every website you open. A download comes from GitHub as well."],
-  ["The apps", "None of them has an account, ads, or tracking. Apps do different things, so what each one sends and when stands with the app."],
+  ["The apps", "None of them has an account, ads, or tracking. Apps do different things, so each one says for itself what it sends and when."],
   ["Donations", "Ko-fi and PayPal have their own rules. Nothing of theirs loads before you open their page."],
 ] as const;
 
