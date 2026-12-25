@@ -99,14 +99,6 @@ const scenes: Record<string, ReactNode> = {
       </g>
     </>
   ),
-  "odd-voice": (
-    <>
-      {[22, 46, 70, 38, 88, 60, 96, 52, 78, 40, 64, 30, 18].map((h, i) => <rect key={i} className="loud" style={{ "--i": i } as CSSProperties} x={99 + i * 22} y={92 - h / 2} width="12" height={h} rx="6" fill={i % 3 === 1 ? SOFT : W} />)}
-      <rect x="60" y="170" width="360" height="92" rx="12" fill={W} />
-      <g className="typed"><Text x={84} y={208} size={20}>The meeting is on Friday.</Text><Text x={84} y={238} size={20}>Bring the plans.</Text></g>
-      <rect className="cursor" x="240" y="220" width="2.500" height="24" fill={MAIN} />
-    </>
-  ),
   "odd-explorer": (
     <>
       <rect x="70" y="24" width="340" height="252" rx="12" fill={W} />
@@ -148,7 +140,6 @@ const told: Record<string, string> = {
   "odd-pdfs": "A phone number in a contract gets blacked out, then the contract is signed",
   "odd-clipboard": "A picture that was copied earlier is chosen and pasted into a letter",
   "odd-uninstaller": "An app disappears together with the files around it",
-  "odd-voice": "Spoken words are typed",
   "odd-explorer": "A few letters are typed and only the right file is left",
   "odd-downloader": "A link is pasted and the video arrives",
   "odd-keys": "Three notes fall onto the keys of a piano, and each key is pressed in time",

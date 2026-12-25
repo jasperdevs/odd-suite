@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..")
 read = lambda *p: open(os.path.join(ROOT, *p), encoding="utf-8").read()
 onest = base64.b64encode(open(os.path.join(HERE, "..", "node_modules", "@fontsource-variable", "onest", "files", "onest-latin-wght-normal.woff2"), "rb").read()).decode()
-apps = "odd-snap odd-converter odd-pdfs odd-clipboard odd-uninstaller odd-voice odd-explorer odd-downloader odd-keys".split()
+apps = "odd-snap odd-converter odd-pdfs odd-clipboard odd-uninstaller odd-explorer odd-downloader odd-keys".split()
 colors = json.loads(read("design", "tokens.json"))["apps"]
 color = lambda n: next(c["color"] for name, c in colors.items() if name.lower() == n.replace("-", ""))
 shape = lambda n: re.search(r'evenodd" d="([^"]+)"', read("logos", n + ".svg"))[1]

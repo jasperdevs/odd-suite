@@ -22,9 +22,6 @@
     <Color x:Key="OddUninstallerColor">#4B5563</Color>
     <Color x:Key="OddUninstallerSolid">#4B5563</Color>
     <Color x:Key="OddUninstallerSoft">#A9B2BE</Color>
-    <Color x:Key="OddVoiceColor">#6D28C9</Color>
-    <Color x:Key="OddVoiceSolid">#6D28C9</Color>
-    <Color x:Key="OddVoiceSoft">#B99EFF</Color>
     <Color x:Key="OddExplorerColor">#067A94</Color>
     <Color x:Key="OddExplorerSolid">#067A94</Color>
     <Color x:Key="OddExplorerSoft">#7BBCD1</Color>

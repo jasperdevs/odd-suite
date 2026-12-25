@@ -4,7 +4,7 @@ Every app of the family has the same tile with one white shape on it. The tile h
 
 All numbers are pixels of a tile of 1024 x 1024. They were measured from OddSnap's own logo.
 
-![The ten logos in their colors](img/logo-family.svg)
+![The nine logos in their colors](img/logo-family.svg)
 
 ![The grid](img/logo-grid.svg)
 

@@ -34,10 +34,6 @@
   .scene .leftover { animation-name: s-leftover; }
   .scene .gone { animation-name: s-gone; }
 
-  .scene .loud { animation-name: s-loud; }
-  .scene .typed { animation-name: s-typed; animation-timing-function: linear; }
-  .scene .cursor { animation: s-blink 1.1s steps(2, jump-none) infinite; }
-
   .scene .search-word { animation-name: s-word; animation-timing-function: steps(7); }
   .scene .no-match { animation-name: s-no-match; }
   .scene .match { animation-name: s-match; }
@@ -76,11 +72,6 @@
 @keyframes s-leftover { 0%, 34% { opacity: 1; transform: none; } 50%, 92% { opacity: 0; transform: scale(0.6); } 100% { opacity: 1; transform: none; } }
 @keyframes s-gone { 0%, 58% { transform: scale(0); } 66%, 90% { transform: none; } 95%, 100% { transform: scale(0); } }
 .scene .leftover { animation-delay: calc(var(--i) * 0.14s); }
-
-@keyframes s-loud { 0%, 54%, 100% { transform: scaleY(0.16); } 6% { transform: scaleY(0.7); } 12% { transform: scaleY(0.3); } 18% { transform: none; } 24% { transform: scaleY(0.45); } 30% { transform: scaleY(0.9); } 36% { transform: scaleY(0.35); } 44% { transform: scaleY(0.8); } }
-.scene .loud { animation-delay: calc(var(--i) * -0.09s); }
-@keyframes s-typed { 0%, 8% { clip-path: inset(0 100% 50% 0); } 34% { clip-path: inset(0 0 50% 0); } 34.1% { clip-path: inset(0 0 50% 0); } 40%, 94% { clip-path: inset(0); } 95%, 100% { clip-path: inset(0 100% 50% 0); } }
-@keyframes s-blink { from { opacity: 1; } to { opacity: 0; } }
 
 @keyframes s-word { 0%, 10% { clip-path: inset(0 100% 0 0); } 34%, 94% { clip-path: inset(0); } 95%, 100% { clip-path: inset(0 100% 0 0); } }
 @keyframes s-no-match { 0%, 22% { opacity: 1; transform: none; } 36%, 93% { opacity: 0; transform: translateX(-14px); } 100% { opacity: 1; transform: none; } }

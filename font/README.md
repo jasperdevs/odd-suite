@@ -4,14 +4,14 @@ The letters of the OddSnap name, made into a whole typeface: heavy, square, a li
 
 ![Oddface](img/letters.webp)
 
-![The ten names, each with its logo as the O](img/names.webp)
+![The nine names, each with its logo as the O](img/names.webp)
 
 | File | For |
 |---|---|
 | [`Oddface-Regular.woff2`](Oddface-Regular.woff2) | websites, 40 KB |
 | [`Oddface-Regular.ttf`](Oddface-Regular.ttf) | Windows, apps, most programs |
 | [`Oddface-Regular.otf`](Oddface-Regular.otf) | drawing programs |
-| [`wordmarks/`](wordmarks) | the ten names as SVG, in the color of the text around them |
+| [`wordmarks/`](wordmarks) | the nine names as SVG, in the color of the text around them |
 
 ## Use it
 

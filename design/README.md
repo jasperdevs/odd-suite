@@ -6,7 +6,7 @@ This is how every app, website, and logo of the family looks and speaks. It was 
 
 ![OddSnap's Settings on Windows, macOS, and Linux](img/app-three.webp)
 
-![The ten logos in their colors](img/logo-family.svg)
+![The nine logos in their colors](img/logo-family.svg)
 
 ## In twelve lines
 
@@ -59,13 +59,12 @@ One word, two capitals. Each has its color, and [color.md](color.md) has the sha
 | OddPDFs | red | `#c2141b` |
 | OddClipboard | green | `#0a7d45` |
 | OddUninstaller | slate | `#4b5563` |
-| OddVoice | purple | `#6d28c9` |
 | OddExplorer | teal | `#067a94` |
 | OddDownloader | pink | `#c81e78` |
 | OddKeys | black | `#14171a` |
 | OddSuite, for all of them | black | `#15161a` |
 
-Gold, `#b87900`, is taken by an app that [rests](resting/README.md).
+Gold, `#b87900`, and violet, `#6d28c9`, are taken by apps that [rest](resting/README.md).
 
 ## Is it finished?
 

@@ -2,7 +2,7 @@
 
 Every app has its own color. The tile, the white burst, the font, and the layout are the same for all, so you know the family by its shapes and the app by its color.
 
-![The ten logos in their colors](img/logo-family.svg)
+![The nine logos in their colors](img/logo-family.svg)
 
 The numbers are in [`tokens.json`](tokens.json) under `apps`. [`tokens.css`](tokens.css) and [`tokens.xaml`](tokens.xaml) are made from it: use those, and never type a color into your code.
 

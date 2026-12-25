@@ -4,7 +4,6 @@
   { "name": "OddPDFs", "repo": "odd-pdfs", "logo": "assets/oddpdfs-square.svg", "about": "Read, sign, organize, and black out PDFs.", "wait": true },
   { "name": "OddClipboard", "repo": "odd-clipboard", "logo": "assets/logo/logo.svg", "about": "Find everything you copied again.", "wait": true },
   { "name": "OddUninstaller", "repo": "odd-uninstaller", "logo": "assets/odduninstaller.svg", "about": "Remove apps, and what they leave behind." },
-  { "name": "OddVoice", "repo": "odd-voice", "logo": "assets/logo/oddvoice.svg", "about": "Hold a shortcut, talk, and your words are typed.", "wait": true },
   { "name": "OddExplorer", "repo": "odd-explorer", "logo": "assets/logo/logo.svg", "about": "Browse your files, and find any of them while you type.", "wait": true },
   { "name": "OddDownloader", "repo": "odd-downloader", "logo": "assets/logo.svg", "about": "Paste a link and get the video or the sound.", "wait": true },
   { "name": "OddKeys", "repo": "odd-keys", "logo": "assets/logo/oddkeys.svg", "about": "Learn piano in your browser, with a teacher that listens.", "open": "https://jasperdevs.github.io/odd-keys/play/" }

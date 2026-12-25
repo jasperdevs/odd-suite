@@ -189,12 +189,11 @@ Ask only if all three are true. Everything else goes to Settings with a good def
 | OddUninstaller | Quiet uninstallers | |
 | OddDownloader | Save to, the helpers it needs | |
 | OddClipboard | Start when you sign in | Shortcut, then paste something |
-| OddVoice | What you speak, the speech model, start when you sign in | Shortcut, then say something |
 | OddExplorer | Which files it finds, start when you sign in | Shortcut, then find a file |
 
 A permission that a Mac or Linux needs is one more row on the page where it is used, with "Allow". Not here: updates, sounds, dark pages, your name, a history, the terminal, an account, an email, a donation.
 
-**Something to download first,** such as a speech model, is a row as well: what it is for, its size, and the button "Download". Nothing is loaded before that is pressed. Then the row shows how far it is, with "Cancel". "Start" works in the meantime, the download goes on, and the main window shows the same row until it is done. If it was not taken, the app asks when it is needed.
+**Something to download first,** such as a helper program, is a row as well: what it is for, its size, and the button "Download". Nothing is loaded before that is pressed. Then the row shows how far it is, with "Cancel". "Start" works in the meantime, the download goes on, and the main window shows the same row until it is done. If it was not taken, the app asks when it is needed.
 
 Right: logo on its color, one sentence, one question, "Start". Wrong: the logo without its tile, a window as high as its text, two windows, four pages, a question about updates, "Later" beside "Get them".
 

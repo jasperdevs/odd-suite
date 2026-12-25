@@ -200,40 +200,6 @@
     "stars": 0
   },
   {
-    "name": "OddVoice",
-    "repo": "odd-voice",
-    "about": "Hold a shortcut, talk, and your words are typed.",
-    "state": "works",
-    "source": "https://github.com/jasperdevs/odd-voice",
-    "site": "https://jasperdevs.github.io/odd-voice/",
-    "open": null,
-    "version": null,
-    "date": null,
-    "files": [],
-    "speed": [
-      {
-        "what": "Nine seconds of talking, until the text is there",
-        "runs": [
-          {
-            "name": "OddVoice",
-            "ms": 940.0
-          },
-          {
-            "name": "Handy with OddVoice's model",
-            "ms": 1500.0
-          },
-          {
-            "name": "Handy",
-            "ms": 2200.0
-          }
-        ],
-        "how": "Measured on December 25, 2026, on a small computer from GitHub (AMD EPYC 7763, 4 threads, 16 GB, Ubuntu 24.04), with OddVoice 0.2.0 and Handy 0.10.3. The middle of 5 runs.",
-        "source": "https://github.com/jasperdevs/odd-voice/blob/HEAD/docs-internal/SPEED.md"
-      }
-    ],
-    "stars": 0
-  },
-  {
     "name": "OddExplorer",
     "repo": "odd-explorer",
     "about": "Browse your files, and find any of them while you type.",

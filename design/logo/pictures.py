@@ -127,7 +127,7 @@ def family():
     """The logos of all apps that don't rest in their colors, from ../../logos."""
     body = ""
     for i, (name, (color, _)) in enumerate((n, c) for n, c in L.COLORS.items() if n not in json.load(open(os.path.join(HERE, "..", "tokens.json"), encoding="utf-8"))["resting"]):
-        x, y = 40 + i % 5 * 290, 40 + i // 5 * 290
+        x, y = 40 + i % 5 * 290 + i // 5 * 145, 40 + i // 5 * 290          # 5 and 4, the second row in the middle
         shape = L.path_of(L.Logo(os.path.join(HERE, "..", "..", "logos", re.sub("(?<!^)([A-Z].*)", r"-\1", name).lower() + ".svg")))
         body += f"<g transform='translate({x + 25} {y})'>{tile(0, 0, 200, shape, ground=color)}</g>" + text(x + 125, y + 234, name, 20, weight=600) + text(x + 125, y + 258, color, 17, QUIET, weight=400)
     save("logo-family.svg", 1490, 620, body)

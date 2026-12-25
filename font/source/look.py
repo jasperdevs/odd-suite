@@ -7,7 +7,7 @@ CSS = f"<style>@font-face{{font-family:O;src:url(data:font/woff2;base64,{font})}
 SHEETS = {
     "all": "ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ<br>abcdefghijklm<br>nopqrstuvwxyz<br>0123456789 $€£¥¢<br>.,:;!?¡¿…·•'\"‘’“”‚„«»‹›<br>-–—_()[]{}/\\|¦@&amp;#%*†‡§¶<br>+−×÷=≠±&lt;&gt;≤≥~^°ªº¹²³½¼¾©®™<br>←↑→↓∞✓ßæœÆŒðÐþÞøØłŁđĐħĦ",
     "accents": "ÀÁÂÃÄÅĀĂĄĆĈĊČÇĎ ĒĔĖĘĚÈÉÊË<br>ĜĞĠĢĤĨĪĬĮİÌÍÎÏĴĶĹĻĽ<br>ŃŅŇÑŌŎŐÒÓÔÕÖŔŖŘŚŜŞŠȘŢŤȚ<br>ŨŪŬŮŰŲÙÚÛÜŴŶŸÝŹŻŽ<br>àáâãäåāăąćĉċčçďēĕėęěèéêë<br>ĝğġģĥĩīĭįìíîïıĵķĺļľńņňñ<br>ōŏőòóôõöŕŗřśŝşšșţťț<br>ũūŭůűųùúûüŵŷÿýźżž<br>ẠẢẤẦẨẪẬẮẰẶẸẾỀỂỄỆỊỌỐỒỔỖỘỚỢỤỨỪỰỲỴỶỸ<br>ạảấầẩẫậắằặẹếềểễệịọốồổỗộớợụứừựỳỵỷỹ",
-    "words": "OddConverter OddPDFs OddKeys<br>OddClipboard OddUninstaller<br>OddVoice OddExplorer OddSuite<br>OddDownloader OddSnap<br>Take your first screenshot<br>Tylko Avatar WAVE LTV Type Yo To. AVOWAL<br>The quick brown fox jumps over 13 lazy dogs<br>Přátelé žluťoučký kůň Größe garçon señor Việt<br>26,846 downloads, 19 MB, 0.1 s, 35 MB, 100%",
+    "words": "OddConverter OddPDFs OddKeys<br>OddClipboard OddUninstaller<br>OddExplorer OddSuite<br>OddDownloader OddSnap<br>Take your first screenshot<br>Tylko Avatar WAVE LTV Type Yo To. AVOWAL<br>The quick brown fox jumps over 13 lazy dogs<br>Přátelé žluťoučký kůň Größe garçon señor Việt<br>26,846 downloads, 19 MB, 0.1 s, 35 MB, 100%",
     "small": "".join(f"<div style='font-size:{s}px'>{s} px: Your new favorite free apps, all in one place. OddSuite 0123456789</div>" for s in (48, 32, 24, 18, 14, 12)),
 }
 with sync_playwright() as p:
