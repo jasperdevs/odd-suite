@@ -1,0 +1,52 @@
+# Asks GitHub how far the apps are, writes that into the README, and publishes the website.
+name: Site
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: "17 */4 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: site, cancel-in-progress: false }
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: { name: github-pages, url: "${{ steps.pages.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - run: pip install --quiet numpy pillow fonttools uharfbuzz
+
+      - name: Check the design files
+        run: |
+          python design/build.py --check
+          python design/logo/logo.py check design/logo/oddsnap.svg design/logo/oddsuite.svg design/logo/oddmail.svg design/logo/template.svg
+
+      - name: How far are the apps?
+        continue-on-error: true # then the website keeps what it knew
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          python scripts/update.py
+          python font/wordmark.py --all
+
+      - name: Save what changed
+        run: |
+          git add README.md data/family.json logos font/wordmarks
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the apps' states and logos"
+          git push
+
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: site/package-lock.json }
+      - run: npm ci
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: site/dist }
+      - id: pages
+        uses: actions/deploy-pages@v4

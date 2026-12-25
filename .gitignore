@@ -4,3 +4,4 @@ __pycache__/
 node_modules/
 dist/
 /docs-internal/study/
+/site/dist-server/
