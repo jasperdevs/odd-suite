@@ -59,7 +59,23 @@
     "version": null,
     "date": null,
     "files": [],
-    "speed": [],
+    "speed": [
+      {
+        "what": "100 HEIC photos to JPG",
+        "runs": [
+          {
+            "name": "OddConverter 0.1.0",
+            "ms": 59400.0
+          },
+          {
+            "name": "ImageMagick 7.1.2-25",
+            "ms": 132000.0
+          }
+        ],
+        "how": "Measured on December 25, 2026, on a computer of GitHub with AMD EPYC 9V74 (4 threads), 16 GB and AMD EPYC 7763 (4 threads), 16 GB, and Windows. The middle of 5 runs.",
+        "source": "https://github.com/jasperdevs/odd-converter/blob/HEAD/docs-internal/SPEED.md"
+      }
+    ],
     "stars": 0
   },
   {
@@ -105,13 +121,66 @@
     "name": "OddUninstaller",
     "repo": "odd-uninstaller",
     "about": "Remove apps, and what they leave behind.",
-    "state": "works",
+    "state": "released",
     "source": "https://github.com/jasperdevs/odd-uninstaller",
     "site": "https://jasperdevs.github.io/odd-uninstaller/",
-    "version": null,
-    "date": null,
-    "files": [],
-    "speed": [],
+    "version": "0.1.0",
+    "date": "2026-12-25",
+    "files": [
+      {
+        "system": "linux",
+        "chip": "arm64",
+        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.1.0/App-OddUninstaller-Linux-arm64.AppImage",
+        "mb": 46.7
+      },
+      {
+        "system": "linux",
+        "chip": "x64",
+        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.1.0/App-OddUninstaller-Linux-x64.AppImage",
+        "mb": 48.9
+      },
+      {
+        "system": "mac",
+        "chip": "arm64",
+        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.1.0/App-OddUninstaller-Mac-arm64.dmg",
+        "mb": 50.4
+      },
+      {
+        "system": "mac",
+        "chip": "x64",
+        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.1.0/App-OddUninstaller-Mac-x64.dmg",
+        "mb": 52.9
+      },
+      {
+        "system": "windows",
+        "chip": "arm64",
+        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.1.0/App-OddUninstaller-Setup-arm64.exe",
+        "mb": 8.7
+      },
+      {
+        "system": "windows",
+        "chip": "x64",
+        "url": "https://github.com/jasperdevs/odd-uninstaller/releases/download/v0.1.0/App-OddUninstaller-Setup-x64.exe",
+        "mb": 8.8
+      }
+    ],
+    "speed": [
+      {
+        "what": "Finding what belongs to Notepad++",
+        "runs": [
+          {
+            "name": "OddUninstaller 0.1.0",
+            "ms": 1400.0
+          },
+          {
+            "name": "Bulk Crap Uninstaller 6.3",
+            "ms": 30700.0
+          }
+        ],
+        "how": "Measured on December 25, 2026, on a clean GitHub machine with 4 processors, Windows Server 2025, and 62 apps. The middle of 7 runs. Bulk Crap Uninstaller does more in that time. It also searches all drives for programs that have no uninstaller.",
+        "source": "https://github.com/jasperdevs/odd-uninstaller/blob/HEAD/docs-internal/SPEED.md"
+      }
+    ],
     "stars": 0
   },
   {
