@@ -19,7 +19,7 @@ The app sounds like a friend who knows the thing well and has no time for speech
 
 | Text | Words | Example |
 |---|---|---|
-| Headline | 2 to 7 | Take your first screenshot |
+| Headline | 2 to 9 | Take your first screenshot |
 | Feature | title 1 to 4, then one sentence of about 11 | **Fit a size limit.** Too big to send? Pick a size, like 10 MB, and get a copy that fits. |
 | Button | 1 or 2, a verb | Download, Keep, Discard |
 | Setting | title about 3, then one sentence of about 7 | **Countdown.** Time to get ready before recording starts. |

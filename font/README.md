@@ -28,14 +28,14 @@ The letters of the OddSnap name, made into a whole typeface: heavy, square, a li
 - 24 px or more. Below that take Onest.
 - No letter spacing. The space between letters is made for big words.
 - A name, a word, a number. A sentence of six words at most, never a paragraph.
-- White on blue, blue on white, or the color of the text. No outline, shadow, or gradient.
+- White on the app's color, the app's color on white, or the color of the text. No outline, shadow, or gradient.
 
 ## The name of an app
 
 The logo is the O. This writes it, with the right size and distance:
 
 ```
-pip install fonttools uharfbuzz numpy pillow
+pip install fonttools uharfbuzz numpy pillow       wordmark.py doesn't run without them
 python font/wordmark.py OddMail oddmail-square.svg oddmail-name.svg
 python font/wordmark.py OddMail oddmail-square.svg oddmail-name-white.svg --color "#ffffff"
 ```

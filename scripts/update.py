@@ -63,7 +63,7 @@ def answers(url):
 def update_logo(app):
     """Takes the newest logo that passes the check, on a clean tile."""
     if "logo" not in app: return             # OddSnap's is the one the others are measured by, see design/logo
-    out = os.path.join(ROOT, "logos", app["repo"] + ".svg")
+    out, color = os.path.join(ROOT, "logos", app["repo"] + ".svg"), L.color_of(app["name"])
     svg = get(f"https://raw.githubusercontent.com/{OWNER}/{app['repo']}/HEAD/{app['logo']}", api=False)
     if not svg: return print(f"  {app['name']}: no logo at {app['logo']}")
     temp = out.replace(".svg", ".new.svg")
@@ -77,12 +77,13 @@ def update_logo(app):
             x0, x1, y0, y1 = (f(p[i] for p in points) for i in (0, 1) for f in (min, max))
             k = min(816 / (x1 - x0), 816 / (y1 - y0))
             logo.lines = [[((x - (x0 + x1) / 2) * k + 512, (y - (y0 + y1) / 2) * k + 512) for x, y in l] for l in logo.lines]
-            open(temp, "w").write(L.logo_svg(L.path_of(logo)))
+            open(temp, "w").write(L.logo_svg(L.path_of(logo), color))
         d = L.path_of(logo)
         if not d: return print(f"  {app['name']}: no white shape in its logo")
-        fine = L.check(temp, say=lambda *a: None)
+        open(temp, "w").write(L.logo_svg(d, color))         # always on the tile of the family, in the app's own color
+        fine = L.check(temp, color, say=lambda *a: None)
         if not fine: print(f"  {app['name']}: its logo breaks a rule, see logo.py check")
-        if fine or not os.path.exists(out): open(out, "w", encoding="utf-8", newline="\n").write(L.logo_svg(d))
+        if fine or not os.path.exists(out): open(out, "w", encoding="utf-8", newline="\n").write(L.logo_svg(d, color))
     finally: os.remove(temp)
 
 

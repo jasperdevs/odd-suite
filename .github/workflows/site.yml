@@ -22,7 +22,9 @@ jobs:
       - name: Check the design files
         run: |
           python design/build.py --check
-          python design/logo/logo.py check design/logo/oddsnap.svg design/logo/oddsuite.svg design/logo/oddmail.svg design/logo/template.svg
+          python design/logo/logo.py check design/logo/oddsnap.svg design/logo/template.svg --name OddSnap
+          python design/logo/logo.py check design/logo/oddsuite.svg --name OddSuite
+          python design/logo/logo.py check design/logo/oddmail.svg --color "#5f7a0a"
 
       - name: How far are the apps?
         continue-on-error: true # then the website keeps what it knew

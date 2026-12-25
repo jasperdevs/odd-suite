@@ -8,6 +8,8 @@
 | **Onest** | everything else on the website | the app |
 | **The system's own** | everything in the app: Segoe UI Variable, San Francisco, Adwaita Sans | the website, except in languages Onest doesn't have |
 
+Onest comes from the npm package `@fontsource-variable/onest`. Without npm, take the woff2 from [Google Fonts](https://fonts.google.com/specimen/Onest) and put it beside your page. Never load it from there.
+
 The headline of the website is Onest, as on OddSnap's. Oddface stands above it, as the name.
 
 Onest has no Arabic, Greek, Hebrew, Hindi, Japanese, Korean, Thai, or Chinese, and OddSnap uses the system's font for Vietnamese too. Those pages use it for all text, with no letter spacing and a line height of 1.25 in headings. A word in two fonts is hard to read.
@@ -24,7 +26,7 @@ Onest has no Arabic, Greek, Hebrew, Hindi, Japanese, Korean, Thai, or Chinese, a
 | Under a headline | 19 px, at most 34em wide | 1.6 | 0 | 400 |
 | Quiet | 15 px | 1.6 | 0 | 400 |
 | Button | 17 px | 1.25 | 0 | 550 |
-| Big number | 40 to 64 px, blue | 1.1 | -0.03em | 650 |
+| Big number | 40 to 64 px, `--main` | 1.1 | -0.03em | 650 |
 
 ## Sizes in the app
 
@@ -81,7 +83,7 @@ Movement shows where something came from. It is short, and it never makes anyone
 
 - On the website things **spring**: they go a little too far and come back. In the app they don't.
 - Everything stops with `prefers-reduced-motion`, with the system's own setting, and with "Disable animations" in the app. A moving picture then shows its still.
-- What moves by itself for longer than 5 seconds has a pause button, and stops while nobody can see it.
+- What moves by itself for longer than 5 seconds has a pause button, and stops while nobody can see it. The logo that reacts now and then needs none if it moves for less than 1 second at a time.
 
 ## Sounds
 
@@ -98,4 +100,5 @@ Few, short, and quiet. A sound says that what you asked for is done, or that som
 - For the result, for an error, and for the start and end of a recording. Not for a click, a page, a hover, or the start of the app.
 - One switch turns them all off. OddSnap also lets you choose other packs.
 - Make them yourself from tones, so that no license is needed.
+- An alarm or a timer is the exception: a sound the person asked for goes on until they stop it, and may be louder. It has its own switch and volume.
 - Nothing on the website has a sound.

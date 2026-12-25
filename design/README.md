@@ -6,16 +6,16 @@ This is how every app, website, and logo of the family looks and speaks. It was 
 
 ![OddSnap's Settings on Windows, macOS, and Linux](img/app-three.webp)
 
-![How the logo is built](img/logo-grid.svg)
+![The ten logos in their colors](img/logo-family.svg)
 
 ## In ten lines
 
-1. One blue, `#0b2fb8`, white, black, greys. No gradients.
-2. Every logo is a white burst on a blue tile. The hole in the middle shows what the app is about.
+1. Every app has one color of its own, and besides it only white, black, and greys. No gradients.
+2. Every logo is a white burst on a tile in that color. The hole in the middle shows what the app is about.
 3. Names are set in Oddface with the logo as the O. Website text is Onest. The app uses the font of the system.
-4. The website is blue and playful. The app is quiet and looks like a part of the system.
-5. In the app the accent is the person's own, never our blue.
-6. Flat: no outlines, no shadows but those of the system, and under a picture on blue.
+4. The website has the app's color and is playful. The app is quiet and looks like a part of the system.
+5. In the app the accent is the person's own, never the app's color.
+6. Flat: no outlines, no shadows but those of the system, and under a picture on the color.
 7. On the website things spring. In the app they are short and still.
 8. Short sentences, everyday words, what you do and what happens. A joke only about ourselves.
 9. Only true things: no made-up numbers, reviews, or downloads.
@@ -43,16 +43,29 @@ https://raw.githubusercontent.com/jasperdevs/odd-suite/main/design/logo/logo.py
 https://raw.githubusercontent.com/jasperdevs/odd-suite/main/font/Oddface-Regular.woff2
 ```
 
-## The names
+## The names and colors
 
-OddSnap, OddConverter, OddPDFs, OddClipboard, OddZip, OddUninstaller, OddVoice, OddExplorer, OddDownloader, and OddSuite for all of them. One word, two capitals.
+One word, two capitals. Each has its color, and [color.md](color.md) has the shades.
+
+| App | Color | |
+|---|---|---|
+| OddSnap | blue | `#0b2fb8` |
+| OddConverter | orange | `#d9480f` |
+| OddPDFs | red | `#c2141b` |
+| OddClipboard | green | `#0a7d45` |
+| OddZip | gold | `#b87900` |
+| OddUninstaller | slate | `#4b5563` |
+| OddVoice | purple | `#6d28c9` |
+| OddExplorer | teal | `#067a94` |
+| OddDownloader | pink | `#c81e78` |
+| OddSuite, for all of them | black | `#15161a` |
 
 ## Is it finished?
 
 Hold your work against this list. Every line is yes or no.
 
 **Logo**
-- [ ] `python design/logo/logo.py check your.svg` ends with "passes"
+- [ ] `python design/logo/logo.py check your.svg --name OddZip` says "This logo passes"
 - [ ] At 16 px you still see rays and a hole
 - [ ] Beside the other logos (`logo.py compare`) it is as heavy as they are
 
@@ -70,6 +83,7 @@ Hold your work against this list. Every line is yes or no.
 - [ ] No white flash when a window opens
 
 **Website**
+- [ ] `data-app` is set, and no blue is left over, unless it is OddSnap
 - [ ] Looked at 1440 and 390 wide, in light and dark. Nothing scrolls sideways
 - [ ] The first screen says what it is, and the first button is on it, also on a phone
 - [ ] The demo shows one whole job, and its last picture makes sense alone

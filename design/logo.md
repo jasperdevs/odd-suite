@@ -1,8 +1,10 @@
 # The logo
 
-Every app of the family has the same tile in the same blue, with one white shape on it. The shape is a burst: thick rays around a hole. Only the shape says which app it is.
+Every app of the family has the same tile with one white shape on it. The tile has the color of the app. The shape is a burst: thick rays around a hole. The color and the hole say which app it is.
 
 All numbers are pixels of a tile of 1024 x 1024. They were measured from OddSnap's own logo.
+
+![The ten logos in their colors](img/logo-family.svg)
 
 ![The grid](img/logo-grid.svg)
 
@@ -10,7 +12,7 @@ All numbers are pixels of a tile of 1024 x 1024. They were measured from OddSnap
 
 | Rule | Number | OddSnap |
 |---|---|---|
-| Blue | exactly `#0b2fb8`, one flat color | |
+| Tile | exactly the app's `color` from [color.md](color.md), one flat color | `#0b2fb8` |
 | Shape | exactly `#ffffff`, one connected piece | |
 | Tile corner | 232, that is 22.66 % of the side | 232 |
 | Space at the edge | never less than 92 | 108 at the sides, 157 at the top and bottom |
@@ -22,12 +24,13 @@ All numbers are pixels of a tile of 1024 x 1024. They were measured from OddSnap
 | Length of a ray | 157 short, 293 long | |
 | Wall around the hole | 69 to 87 | |
 | Thinnest white part | never less than 40, better 60 | 69 |
+| Holes | one, or two if the thing needs it. OddSuite's four are the exception | 1 |
 | Hole | at least 1.9 % of the tile, so it stays open at 16 px | 7.2 %, 328 x 232 |
 | Corners | 21 where the shape sticks out, 31 where it goes in, 24 in the hole | |
 
 ![One ray](img/logo-ray.svg)
 
-No gradient, shadow, outline, thin line or third color, in no version. There is no light and dark logo either: the tile is the same on every background.
+No gradient, shadow, outline, thin line or second color, in no version. The hole shows the tile. There is no light and dark logo either: the tile is the same on every background.
 
 ## From a thing to a burst
 
@@ -51,17 +54,19 @@ You need Python with Pillow and numpy.
 **From corners** is the easiest way. Copy [`logo/oddsnap.json`](logo/oddsnap.json) and move the points. You give the right half from top to bottom, and the tool mirrors it and rounds the corners. Leave out `"mirror"` and give all points if your shape has no equal halves.
 
 ```
-python logo/logo.py draw    mine.json mine.svg
-python logo/logo.py check   mine.svg
+python logo/logo.py draw    mine.json mine.svg --name OddZip
+python logo/logo.py check   mine.svg --name OddZip
 python logo/logo.py compare logo/oddsnap.svg mine.svg side-by-side.png
-python logo/logo.py build   mine.svg out --name OddMail
+python logo/logo.py build   mine.svg out --name OddZip
 ```
+
+The name decides the color. Without one, `check` looks up whose color the tile has. If your logo is on the wrong tile, for example a blue one, `python logo/logo.py color old.svg new.svg --name OddZip` changes only that. An app that isn't in the table yet takes `--color "#5f7a0a"` as well.
 
 **From a drawing program:** open [`logo/template.svg`](logo/template.svg), replace the white path, and delete the group with the help lines.
 
-`check` measures everything in the table. `FAIL` is a broken rule. `look` is a hint. It works for a finished square png too. It can't tell whether the logo is any good, so look at the picture from `compare`. OddSnap's and yours should look as if one person drew them on the same day.
+`check` measures the tile, margins, size, weight, number of rays, thinnest part, and holes, and it finds sharp corners. The width and length of the rays, the wall, and the three radii it does not measure: take them from the table. `FAIL` is a broken rule. `look` is a hint. It works for a finished square png too. It can't tell whether the logo is any good, so look at the picture from `compare`. OddSnap's and yours should look as if one person drew them on the same day.
 
-[`oddmail.json`](logo/oddmail.json) is the example from the pictures above, for an app that doesn't exist.
+[`oddmail.json`](logo/oddmail.json) is the example from the pictures above, for an app that doesn't exist. Its olive is not in the table, so it needs `--color`.
 
 ## Small sizes
 
@@ -93,7 +98,7 @@ Inside the app, for example at the top of Settings, it is also the shape without
 | `app/<name>.icns` | Mac. The tile is 824 of 1024 with a corner of 187, as Apple wants it. |
 | `app/linux/` | Icon theme sizes 16 to 512, one that scales, one symbolic |
 | `<name>-square.png` and `.svg` | README, stores, social pictures |
-| `site/` | `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, icons for the manifest, `logo.svg` in white, and `burst.svg` in `#1b44d2` for the big shapes behind text |
+| `site/` | `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, icons for the manifest, `logo.svg` in white, and `burst.svg` in the app's `light` for the big shapes behind text |
 | `logo-path.txt` | The shape as a path, for `LOGO` in `Logo.tsx` |
 
 `site/apple-touch-icon.png` and `icon-maskable-512.png` have square corners on purpose: the phone rounds them.

@@ -1,24 +1,42 @@
 <!-- Made from tokens.json by build.py. Do not change it here. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
-    <Color x:Key="OddBrandBlueColor">#0B2FB8</Color>
     <Color x:Key="OddBrandWhiteColor">#FFFFFF</Color>
-    <Color x:Key="OddBrandBlueDarkColor">#08228A</Color>
-    <Color x:Key="OddBrandBlueLightColor">#1B44D2</Color>
-    <Color x:Key="OddBrandBluePaleColor">#5B7CF2</Color>
-    <Color x:Key="OddBrandBlueSoftColor">#8EA6FF</Color>
-    <Color x:Key="OddBrandBlueFaintColor">#C3D0FF</Color>
     <Color x:Key="OddBrandInkColor">#14171A</Color>
     <Color x:Key="OddBrandDetailColor">#FF5A4F</Color>
-    <SolidColorBrush x:Key="OddBrandBlueBrush" Color="#0B2FB8" />
     <SolidColorBrush x:Key="OddBrandWhiteBrush" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="OddBrandBlueDarkBrush" Color="#08228A" />
-    <SolidColorBrush x:Key="OddBrandBlueLightBrush" Color="#1B44D2" />
-    <SolidColorBrush x:Key="OddBrandBluePaleBrush" Color="#5B7CF2" />
-    <SolidColorBrush x:Key="OddBrandBlueSoftBrush" Color="#8EA6FF" />
-    <SolidColorBrush x:Key="OddBrandBlueFaintBrush" Color="#C3D0FF" />
     <SolidColorBrush x:Key="OddBrandInkBrush" Color="#14171A" />
     <SolidColorBrush x:Key="OddBrandDetailBrush" Color="#FF5A4F" />
+    <Color x:Key="OddSnapColor">#0B2FB8</Color>
+    <Color x:Key="OddSnapSolid">#0B2FB8</Color>
+    <Color x:Key="OddSnapSoft">#8EA6FF</Color>
+    <Color x:Key="OddConverterColor">#D9480F</Color>
+    <Color x:Key="OddConverterSolid">#C83F02</Color>
+    <Color x:Key="OddConverterSoft">#FD8E6C</Color>
+    <Color x:Key="OddPDFsColor">#C2141B</Color>
+    <Color x:Key="OddPDFsSolid">#C2141B</Color>
+    <Color x:Key="OddPDFsSoft">#FF8B7F</Color>
+    <Color x:Key="OddClipboardColor">#0A7D45</Color>
+    <Color x:Key="OddClipboardSolid">#0A7D45</Color>
+    <Color x:Key="OddClipboardSoft">#7FC395</Color>
+    <Color x:Key="OddZipColor">#B87900</Color>
+    <Color x:Key="OddZipSolid">#996403</Color>
+    <Color x:Key="OddZipSoft">#DAA969</Color>
+    <Color x:Key="OddUninstallerColor">#4B5563</Color>
+    <Color x:Key="OddUninstallerSolid">#4B5563</Color>
+    <Color x:Key="OddUninstallerSoft">#A9B2BE</Color>
+    <Color x:Key="OddVoiceColor">#6D28C9</Color>
+    <Color x:Key="OddVoiceSolid">#6D28C9</Color>
+    <Color x:Key="OddVoiceSoft">#B99EFF</Color>
+    <Color x:Key="OddExplorerColor">#067A94</Color>
+    <Color x:Key="OddExplorerSolid">#067A94</Color>
+    <Color x:Key="OddExplorerSoft">#7BBCD1</Color>
+    <Color x:Key="OddDownloaderColor">#C81E78</Color>
+    <Color x:Key="OddDownloaderSolid">#C81E78</Color>
+    <Color x:Key="OddDownloaderSoft">#FD83B5</Color>
+    <Color x:Key="OddSuiteColor">#15161A</Color>
+    <Color x:Key="OddSuiteSolid">#15161A</Color>
+    <Color x:Key="OddSuiteSoft">#DFE2EA</Color>
     <sys:Double x:Key="OddTextSizeSmall">12</sys:Double>
     <sys:Double x:Key="OddTextSizeText">14</sys:Double>
     <sys:Double x:Key="OddTextSizeSubtitle">20</sys:Double>

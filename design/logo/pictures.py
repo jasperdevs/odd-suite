@@ -6,7 +6,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "img")
 FONT = "font-family='Onest,system-ui,Segoe UI,sans-serif'"
-INK, QUIET, RED, GUIDE = "#14171a", "#59616b", "#d3271c", "#ff5a4f"
+INK, QUIET, RED, GUIDE, SNAP = "#14171a", "#59616b", "#d3271c", "#ff5a4f", L.COLORS["OddSnap"][0]
 load = lambda n: json.load(open(os.path.join(HERE, n), encoding="utf-8"))
 path = lambda n: L.shape_path(load(n))
 
@@ -15,7 +15,7 @@ def text(x, y, words, size=26, color=INK, anchor="middle", weight=500):
     return f"<text x='{x}' y='{y}' font-size='{size}' {FONT} fill='{color}' text-anchor='{anchor}' font-weight='{weight}'>{words}</text>"
 
 
-def tile(x, y, size, d, fill="#fff", ground="#0b2fb8", radius=L.TILE_RADIUS, extra=""):
+def tile(x, y, size, d, fill="#fff", ground=SNAP, radius=L.TILE_RADIUS, extra=""):
     return f"<g transform='translate({x} {y}) scale({size / 1024})'><rect width='1024' height='1024' rx='{radius}' fill='{ground}'/><path fill='{fill}' fill-rule='evenodd' d='{d}'/>{extra}</g>"
 
 
@@ -64,6 +64,7 @@ def ray():
 
 
 def steps():
+    mail = "#5f7a0a"                       # OddMail doesn't exist, so its color is not in the table
     full, shape = path("oddmail.json"), load("oddmail.json")
     body, titles = "", ("1. The thing, as the hole", "2. A wall around it, 69 to 87", "3. Eight rays with 78 wide tips", "4. Round every corner")
     holes = "".join(L.corner_path(h, 24, 24) for h in shape["holes"])
@@ -71,8 +72,8 @@ def steps():
     outline = shape["outline"] + [[1024 - c[0], c[1]] for c in reversed(shape["outline"])]
     raw = "".join(sharp(h) for h in shape["holes"])
     env = "M340 372H684V656H340Z"
-    flap = "<path d='M340 372L512 494L684 372V446L512 568L340 446Z' fill='#0b2fb8'/>"
-    drawn = [tile(0, 0, 320, env, extra=flap), tile(0, 0, 320, "M262 294H762V734H262Z" + raw), tile(0, 0, 320, sharp(outline) + raw), tile(0, 0, 320, full)]
+    flap = f"<path d='M340 372L512 494L684 372V446L512 568L340 446Z' fill='{mail}'/>"
+    drawn = [tile(0, 0, 320, env, ground=mail, extra=flap), tile(0, 0, 320, "M262 294H762V734H262Z" + raw, ground=mail), tile(0, 0, 320, sharp(outline) + raw, ground=mail), tile(0, 0, 320, full, ground=mail)]
     for i, (g, t) in enumerate(zip(drawn, titles)):
         body += f"<g transform='translate({40 + i * 370} 40)'>{g}</g>" + text(200 + i * 370, 412, t, 22)
     save("logo-steps.svg", 1510, 445, body)
@@ -91,7 +92,7 @@ def wrong():
         ("no thin lines", tile(0, 0, 230, "", extra=thin)), ("no sharp corners", tile(0, 0, 230, sharp)), ("never without a hole", tile(0, 0, 230, solid)),
         ("never without rays", tile(0, 0, 230, can)), ("another tile corner", tile(0, 0, 230, d, radius=90)),
         ("too close to the edge", tile(0, 0, 230, "", extra=f"<path transform='translate(-102 -102) scale(1.2)' fill='#fff' fill-rule='evenodd' d='{d}'/>")),
-        ("another blue", tile(0, 0, 230, d, ground="#2f6bff")),
+        ("a color not in the table", tile(0, 0, 230, d, ground="#39b54a")),
     ]
     body = ""
     for i, (t, g) in enumerate(items):
@@ -116,10 +117,20 @@ def small():
     for i, s in enumerate((16, 20, 24, 32, 48)):
         plain = logo.mask(s, oversample=16); fitted = L.tile(logo, s)
         import numpy as np
-        a = np.zeros((s, s, 4)); a[..., :3] = np.array(L.BLUE) + plain[..., None] * (255 - np.array(L.BLUE)); a[..., 3] = np.asarray(fitted)[..., 3]
+        a = np.zeros((s, s, 4)); a[..., :3] = np.array(logo.ground) + plain[..., None] * (255 - np.array(logo.ground)); a[..., 3] = np.asarray(fitted)[..., 3]
         for y, im in ((20, Image.fromarray(a.round().astype("uint8"))), (320, fitted)):
             sheet.alpha_composite(im.resize((s * (270 // s),) * 2, Image.NEAREST), (20 + i * 282, y))
     sheet.convert("RGB").save(os.path.join(OUT, "logo-small.png"), optimize=True)
 
 
-for make in (grid, ray, steps, wrong, tray, small): make()
+def family():
+    """The ten logos in their colors, from ../../logos."""
+    body = ""
+    for i, (name, (color, _)) in enumerate(L.COLORS.items()):
+        x, y = 40 + i % 5 * 290, 40 + i // 5 * 290
+        shape = L.path_of(L.Logo(os.path.join(HERE, "..", "..", "logos", re.sub("(?<!^)([A-Z].*)", r"-\1", name).lower() + ".svg")))
+        body += f"<g transform='translate({x + 25} {y})'>{tile(0, 0, 200, shape, ground=color)}</g>" + text(x + 125, y + 234, name, 20, weight=600) + text(x + 125, y + 258, color, 17, QUIET, weight=400)
+    save("logo-family.svg", 1490, 620, body)
+
+
+for make in (grid, ray, steps, wrong, tray, small, family): make()

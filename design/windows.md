@@ -1,6 +1,6 @@
 # Windows of the app
 
-One layout, three faces. The app looks at home on each system: same pages, same rows, same words, but the fonts, controls, colors, corners, and the order of buttons are the system's. Nothing in a window is blue because the family is blue.
+One layout, three faces. The app looks at home on each system: same pages, same rows, same words, but the fonts, controls, colors, corners, and the order of buttons are the system's. Nothing in a window has the color of the logo.
 
 ![OddSnap's Settings on Windows, macOS, and Linux](img/app-three.webp)
 
@@ -31,11 +31,12 @@ Colors and corners per system are in [`tokens.json`](tokens.json) under `app`. T
 ![Settings with their sizes on the three systems](img/windows-settings.svg)
 
 - **Window:** 800 x 634, never smaller than 500 x 440. It opens in the middle of the screen.
-- **Sidebar:** logo without the tile, name, version, search, then the pages. Mac has the search first. The chosen page has a grey ground and, on Windows only, a pill of 3 x 16 in the accent.
+- **Sidebar:** logo without the tile, 40 x 36, name, version, search, then the pages. On Windows the title bar says "Settings" in 12. Mac has the search first. The chosen page has a grey ground and, on Windows only, a pill of 3 x 16 in the accent.
 - **Order of pages:** General first, then one page per part of the app, then a line, then what is kept (History), a line, and About last.
 - **General** always starts with these sections: Startup, Appearance, your own, Sound, Back up and reset.
 - **About** has Updates, Help, Links, Support, Uninstall. At the end the logo, the version, and one line: "Free and open source screenshot tool".
 - **A row** is a title, one sentence, and one control at the right. Two controls are two rows. Windows gives each row its own card with an icon of 20, and leaves 4 between them. Mac and Linux join the rows of a section into one box and show no icons.
+- **Switches** are the system's own control. Windows puts the word On or Off at the left of it, Mac and Linux don't. Text and marks on the accent are white in the light and black in the dark on Windows, white on the others.
 - **A change works at once.** There is no Save or Apply. A row that opens something is one big button with an arrow at its end.
 - **Search** finds settings by title and sentence from the second letter, shows up to 8 with "Page > Section" under them, jumps to the row, and marks it for 1.2 s. Nothing found: "No matching settings".
 - **Narrow**, under 760: the sidebar goes away and slides over the page from a menu button.
@@ -72,7 +73,7 @@ If your app starts with nothing, like OddZip or OddPDFs, the empty window is the
 
 - 196 to 360 wide, 8 from the edges, bottom right on the screen with the pointer. Padding 16 at the left, else 12.
 - They fade in for 140 ms without moving and slide out for 150 ms.
-- They stay 4 seconds, 10 if there is a button, and as long as the pointer is on them.
+- They stay 4 seconds, 10 if there is a button, and as long as the pointer is on them. One that rings, such as a timer that is up, stays until it is answered.
 - **One at a time.** A new one takes the place of the old one.
 - A good result has no color and no check mark. An error has the error icon of the system, a warning its warning icon.
 - If the result is a picture or a file, the toast *is* the picture, up to 332 x 220, and it can be dragged into another app. Its buttons of 32 x 32 come in when you point at it.
@@ -99,7 +100,7 @@ If your app starts with nothing, like OddZip or OddPDFs, the empty window is the
 
 ## Tray and menu bar
 
-- The burst without the tile. White on a dark taskbar, black on a light one, a template picture on a Mac. No blue there. `logo.py build` makes them all.
+- The burst without the tile. White on a dark taskbar, black on a light one, a template picture on a Mac. The app's color isn't there. `logo.py build` makes them all.
 - A click does the main thing. The person can change that in Settings. The menu has what the app does first, a line, its windows, a line, "Quit" last.
 - Only an app that does something in the background has an icon there.
 - A small red dot at the lower right shows that something is running, such as a recording.
