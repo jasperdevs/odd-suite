@@ -10,7 +10,7 @@ public sealed class Ask
 {
     private readonly ArrayBufferWriter<byte> _to = new();
 
-    private Kept? _kept;
+    internal List<Kept> Held { get; } = [];
 
     internal ReadOnlySpan<byte> Written => _to.WrittenSpan;
 
@@ -27,10 +27,10 @@ public sealed class Ask
         return this;
     }
 
-    /// <summary>Something that stays in Rust. It is not given back while the call runs.</summary>
+    /// <summary>Something that stays in Rust. When it is disposed while the call runs, it closes after it.</summary>
     public Ask Kept(Kept kept)
     {
-        _kept = kept;
+        Held.Add(kept);
         return Number(kept.Number);
     }
 

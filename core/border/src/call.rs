@@ -52,6 +52,7 @@ impl<'a> Call<'a> {
     pub fn send(&self, part: Answer) -> Result<()> {
         self.check()?;
         let mut take = self.take.lock().unwrap_or_else(PoisonError::into_inner);
+        self.check()?; // It may have been canceled while others were sending.
         if take(&part.into_bytes()) { Ok(()) } else { Err(canceled()) }
     }
 }
@@ -60,7 +61,8 @@ fn canceled() -> Trouble {
     Trouble::new(Kind::Canceled, String::new())
 }
 
-/// Collects small parts and sends them together: the first at once, then after 64 KB or 50 ms.
+/// Collects small parts and sends them together: the first at once, then after 64 KB or 50 ms. It has no clock of its
+/// own, so call its `check` in the loop. Otherwise a part waits until the next one is found.
 pub struct Parts<'a, 'c> {
     call: &'a Call<'c>,
     waiting: Mutex<(Answer, Option<Instant>)>,
@@ -77,12 +79,25 @@ impl<'a, 'c> Parts<'a, 'c> {
             let mut waiting = self.waiting.lock().unwrap_or_else(PoisonError::into_inner);
             let (block, sent) = &mut *waiting;
             *block = write(std::mem::take(block));
-            let late = sent.is_none_or(|sent| sent.elapsed() > Duration::from_millis(50));
-            if !late && block.len() < 64 * 1024 {
+            if !late(sent) && block.len() < 64 * 1024 {
                 return Ok(());
             }
             *sent = Some(Instant::now());
             std::mem::take(block)
+        };
+        self.call.send(ready)
+    }
+
+    /// The same as `call.check()`. It also sends what has waited for 50 ms.
+    pub fn check(&self) -> Result<()> {
+        self.call.check()?;
+        let ready = {
+            let mut waiting = self.waiting.lock().unwrap_or_else(PoisonError::into_inner);
+            if waiting.0.len() == 0 || !late(&waiting.1) {
+                return Ok(());
+            }
+            waiting.1 = Some(Instant::now());
+            std::mem::take(&mut waiting.0)
         };
         self.call.send(ready)
     }
@@ -92,6 +107,10 @@ impl<'a, 'c> Parts<'a, 'c> {
         let (rest, _) = self.waiting.into_inner().unwrap_or_else(PoisonError::into_inner);
         if rest.len() == 0 { Ok(()) } else { self.call.send(rest) }
     }
+}
+
+fn late(sent: &Option<Instant>) -> bool {
+    sent.is_none_or(|sent| sent.elapsed() > Duration::from_millis(50))
 }
 
 #[cfg(test)]
@@ -119,6 +138,23 @@ mod tests {
         drop(call);
         assert_eq!(sum, 40_000);
         assert!(trips < 1_000, "{trips} trips");
+    }
+
+    #[test]
+    fn a_part_does_not_wait_for_the_next_one() {
+        let (signal, got) = (Signal::default(), AtomicU64::new(0));
+        let call = Call::new(&signal, |_| got.fetch_add(1, Relaxed) < 9);
+        let parts = Parts::new(&call);
+        parts.add(|to| to.number(1)).unwrap();
+        parts.add(|to| to.number(2)).unwrap();
+        parts.check().unwrap();
+        assert_eq!(got.load(Relaxed), 1);
+        std::thread::sleep(Duration::from_millis(60));
+        parts.check().unwrap();
+        parts.check().unwrap();
+        assert_eq!(got.load(Relaxed), 2);
+        parts.end().unwrap();
+        assert_eq!(got.load(Relaxed), 2);
     }
 
     #[test]

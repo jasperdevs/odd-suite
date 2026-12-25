@@ -98,8 +98,15 @@ public static unsafe partial class Engine
         var taker = new Taker(take);
         var handle = GCHandle.Alloc(taker);
         Block block = default;
+        var held = 0;
         try
         {
+            // What it asks about stays open until it is done, even when somebody disposes it now.
+            for (; held < ask?.Held.Count; held++)
+            {
+                var added = false;
+                ask.Held[held].DangerousAddRef(ref added);
+            }
             int code;
             var link = new Link
             {
@@ -112,6 +119,7 @@ public static unsafe partial class Engine
 
             var answer = new Answer(new ReadOnlySpan<byte>(block.Start, checked((int)block.Length)));
             taker.Error?.Throw();
+            watch.Error?.Throw();
             if (code == (int)Trouble.Canceled)
                 throw new OperationCanceledException(cancel);
             if (code != 0)
@@ -126,7 +134,8 @@ public static unsafe partial class Engine
             if (block.Start is not null)
                 NativeFree(block);
             handle.Free();
-            GC.KeepAlive(ask); // and with it what it asks about, see Ask.Kept
+            while (held > 0)
+                ask!.Held[--held].DangerousRelease();
         }
     }
 
@@ -146,6 +155,8 @@ public static unsafe partial class Engine
     private static int TakePart(void* state, byte* start, nuint length)
     {
         var taker = (Taker)GCHandle.FromIntPtr((nint)state).Target!;
+        if (taker.Error is not null)
+            return 0; // Other threads of the engine may still have had a part. The first exception counts.
         try
         {
             var part = new Answer(new ReadOnlySpan<byte>(start, checked((int)length)));
@@ -170,11 +181,14 @@ public static unsafe partial class Engine
         private Progress _last;
         private bool _gone;
 
+        /// <summary>What the app's progress threw on the clock's thread. There it would end the whole app.</summary>
+        public ExceptionDispatchInfo? Error { get; private set; }
+
         public Watch(IProgress<Progress>? progress)
         {
             _progress = progress;
             if (progress is not null)
-                _timer = new Timer(static w => ((Watch)w!).Report(), this, 100, 100);
+                _timer = new Timer(static w => ((Watch)w!).Tick(), this, 100, 100);
         }
 
         public void Cancel()
@@ -182,6 +196,25 @@ public static unsafe partial class Engine
             lock (_gate)
                 if (!_gone)
                     Volatile.Write(ref Signal->Canceled, 1);
+        }
+
+        private void Tick()
+        {
+            if (Error is not null || !_telling.TryEnter())
+                return; // The last report is still going on.
+            try
+            {
+                Report();
+            }
+            catch (Exception e)
+            {
+                Error = ExceptionDispatchInfo.Capture(e);
+                Cancel();
+            }
+            finally
+            {
+                _telling.Exit();
+            }
         }
 
         public void Report()

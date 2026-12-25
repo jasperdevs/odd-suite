@@ -19,7 +19,9 @@ The base of every Odd app is Rust: the engine does the heavy work, and C# keeps 
 4. In `core.yml` point `CSHARP_TESTS` to your tests of the engine, and take out the step with the example and the job `cross`.
 5. In the release build for Windows add `rustup target add aarch64-pc-windows-msvc i686-pc-windows-msvc`. Mac and Linux are built on a machine of their own and need nothing.
 
-`dotnet build` and `dotnet publish -r win-arm64` now build the engine too, always as a release. Something wrong or missing in the border? Change it here, not in your copy. When this folder changes, copy everything again except `engine/`.
+`dotnet build` and `dotnet publish -r win-arm64` now build the engine too, always as a release. Something wrong or missing in the border? Change it here, not in your copy. When this folder changes, copy `border/`, `walk/`, and the two in `csharp/` again. `engine/`, `Cargo.toml`, and `Cargo.lock` stay yours.
+
+After you add a library to `engine/Cargo.toml`, run `cargo build` once and commit `Cargo.lock` with it.
 
 ## A function
 
@@ -48,11 +50,11 @@ public static Task<long> CountLinesAsync(string file, IProgress<Progress>? progr
 | A list | `Answer::list`, `ask.list` | `ask.List`, `answer.List` |
 | Results while it still works | `Parts::new(call)`, `add`, `end` | the `take` of `RunAsync` |
 | Progress | `call.total`, `call.done` | an `IProgress<Progress>` |
-| Cancel | `call.check()?` in every loop | a `CancellationToken` |
+| Cancel | `call.check()?` in every loop, or `parts.check()?` when you have `Parts` | a `CancellationToken` |
 | Something that stays, like an index | `Shelf` | `Kept` |
 | An error | `Trouble`, with a `Kind` | `EngineException`. Say it in your own words, by `Trouble` |
 
-A file name is always `path`, never `text`: Windows allows names that are no proper text, and only `path` keeps them whole.
+A file name is always `path`, never `text`: Windows allows names that are no proper text, and only `path` keeps them whole. A folder there can also end in a dot or a space. `walk` lists it rightly, but `File.Open` in C# drops the dot and opens something else. Put `\\?\` in front of such a path before you open or delete it.
 
 ## Rules
 

@@ -1,6 +1,7 @@
 //! Lists everything in a folder, with several threads. The base for a search, an index, a size count, or a pile of
 //! files to pack. Links are listed but never followed, so there are no circles.
 
+use std::borrow::Cow;
 use std::ffi::OsString;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -72,10 +73,12 @@ pub fn walk<E: Send>(
         }
     };
     std::thread::scope(|scope| {
-        for _ in 1..options.threads {
-            scope.spawn(work);
-        }
+        let others: Vec<_> = (1..options.threads).map(|_| scope.spawn(work)).collect();
         work();
+        for other in others {
+            // With its own message. Without this it would only be "a scoped thread panicked".
+            other.join().unwrap_or_else(|payload| std::panic::resume_unwind(payload));
+        }
     });
     let state = pile.state.into_inner().unwrap_or_else(PoisonError::into_inner);
     state.error.map_or(Ok(()), Err)
@@ -84,7 +87,7 @@ pub fn walk<E: Send>(
 /// Lists one folder.
 pub fn list(path: PathBuf, details: bool) -> Folder {
     let mut folder = Folder { path, entries: Vec::new(), trouble: None };
-    let reader = match std::fs::read_dir(&folder.path) {
+    let reader = match std::fs::read_dir(real(&folder.path)) {
         Ok(reader) => reader,
         Err(error) => return Folder { trouble: Some(error), ..folder },
     };
@@ -97,6 +100,41 @@ pub fn list(path: PathBuf, details: bool) -> Folder {
         }
     }
     folder
+}
+
+/// Windows drops a dot or a space at the end of a name, and then "foo." would show what is in "foo". Folders like
+/// that come from Linux, a Mac, or an archive. With \\?\ in front it takes the path as it is.
+#[cfg(windows)]
+fn real(path: &Path) -> Cow<'_, Path> {
+    use std::path::{Component, Prefix};
+    let ends = |part| matches!(part, Component::Normal(name) if name.as_encoded_bytes().ends_with(b".") || name.as_encoded_bytes().ends_with(b" "));
+    let mut parts = path.components();
+    if !path.is_absolute() || !path.components().any(ends) || path.components().any(|part| part == Component::ParentDir)
+    {
+        return path.into();
+    }
+    let mut real = OsString::from(r"\\?\");
+    match parts.next() {
+        Some(Component::Prefix(prefix)) => match prefix.kind() {
+            Prefix::Disk(_) => real.push(prefix.as_os_str()),
+            Prefix::UNC(server, share) => {
+                [r"UNC\".as_ref(), server, r"\".as_ref(), share].iter().for_each(|p| real.push(p))
+            }
+            _ => return path.into(),
+        },
+        _ => return path.into(),
+    }
+    for part in parts {
+        if let Component::Normal(name) = part {
+            real.push(r"\");
+            real.push(name);
+        }
+    }
+    PathBuf::from(real).into()
+}
+#[cfg(not(windows))]
+fn real(path: &Path) -> Cow<'_, Path> {
+    path.into()
 }
 
 fn read(entry: &std::fs::DirEntry, details: bool) -> io::Result<Entry> {
@@ -251,7 +289,7 @@ mod tests {
     }
 
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "on purpose")]
     fn a_panic_ends_it_too() {
         let tree = Tree::new("panic");
         let _ = walk(vec![tree.0.clone()], &Options::default(), |folder| {
@@ -260,6 +298,21 @@ mod tests {
             }
             Ok::<_, ()>(())
         });
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn a_dot_at_the_end_belongs_to_the_name() {
+        let tree = Tree::new("dot");
+        let inside = |name: &str| PathBuf::from(format!(r"\\?\{}\{name}", tree.0.display()));
+        for (folder, file) in [("foo", "right"), ("foo.", "dot"), ("foo ", "space")] {
+            fs::create_dir(inside(folder)).unwrap();
+            fs::write(inside(folder).join(file), "").unwrap();
+            let found = list(tree.0.join(folder), true).entries;
+            assert_eq!(found.iter().map(|e| e.name.to_str().unwrap()).collect::<Vec<_>>(), [file]);
+        }
+        assert_eq!(real(Path::new(r"\\server\share\a.\b")), Path::new(r"\\?\UNC\server\share\a.\b"));
+        ["foo", "foo.", "foo "].iter().for_each(|name| fs::remove_dir_all(inside(name)).unwrap());
     }
 
     #[cfg(unix)]

@@ -78,9 +78,15 @@ jobs:
       - name: Publish the example and run it
         run: |
           dotnet publish csharp/Example -c Release -r ${{ matrix.rid }} --self-contained false -p:PublishSingleFile=true -o target/example
+          test -f target/example/*odd_engine.*
           target/example/Example .
+      # This is what -p:OddEngineFolder takes.
+      - name: Keep the library
+        run: |
           mkdir -p target/finished/${{ matrix.rid }}
-          cp target/example/*odd_engine.* target/finished/${{ matrix.rid }}/
+          target=$(rustc -vV | sed -n 's/host: //p')
+          cargo build --release --locked -p odd-engine --target "$target"
+          cp target/$target/release/*odd_engine.{dll,dylib,so} target/finished/${{ matrix.rid }}/ 2>/dev/null || true
           ls -l target/finished/*
       - uses: actions/upload-artifact@v4
         with:

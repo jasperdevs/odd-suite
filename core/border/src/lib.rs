@@ -14,7 +14,7 @@ pub use shelf::Shelf;
 pub use trouble::{At, Kind, Result, Trouble};
 
 use std::ffi::c_void;
-use std::panic::{AssertUnwindSafe, catch_unwind, panic_any};
+use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 use std::sync::{Mutex, Once, PoisonError};
 
 /// Goes up when the two sides no longer fit together. C# asks for it once, see `Engine.Version`.
@@ -84,12 +84,12 @@ pub unsafe fn enter(
         Ok(answer)
     };
     let result = catch_unwind(AssertUnwindSafe(run)).unwrap_or_else(|payload| {
+        let text = text_of(&*payload);
         // Dropping it could panic once more.
         if let Err(again) = catch_unwind(AssertUnwindSafe(|| drop(payload))) {
             std::mem::forget(again);
         }
-        let text = LAST_PANIC.lock().unwrap_or_else(PoisonError::into_inner).take();
-        Err(Trouble::new(Kind::Crashed, text.unwrap_or_default()))
+        Err(Trouble::new(Kind::Crashed, text))
     });
     let (code, answer) = match result {
         Ok(answer) => (0, answer),
@@ -119,21 +119,31 @@ unsafe fn bytes<'a>((start, length): (*const u8, usize)) -> &'a [u8] {
     unsafe { std::slice::from_raw_parts(start, length) }
 }
 
-static LAST_PANIC: Mutex<Option<String>> = Mutex::new(None);
+static LAST_PANIC: Mutex<String> = Mutex::new(String::new());
+
+/// The message of a panic. Also with its place in the code, unless another call has crashed since.
+fn text_of(payload: &(dyn std::any::Any + Send)) -> String {
+    let text = payload.downcast_ref::<&str>().copied().or_else(|| payload.downcast_ref::<String>().map(String::as_str));
+    let last = LAST_PANIC.lock().unwrap_or_else(PoisonError::into_inner);
+    match text {
+        Some(text) if !last.contains(text) => text.into(),
+        _ => last.clone(),
+    }
+}
 
 /// A panic becomes the detail of the trouble instead of text in a console that nobody sees.
 fn keep_panics_quiet() {
     static ONCE: Once = Once::new();
     ONCE.call_once(|| {
         std::panic::set_hook(Box::new(|panic| {
-            *LAST_PANIC.lock().unwrap_or_else(PoisonError::into_inner) = Some(panic.to_string());
+            *LAST_PANIC.lock().unwrap_or_else(PoisonError::into_inner) = panic.to_string();
         }));
     });
 }
 
 /// Waits for a thread, and lets its panic go on here, so that it reaches the border.
 pub fn join<T>(thread: std::thread::ScopedJoinHandle<'_, T>) -> T {
-    thread.join().unwrap_or_else(|payload| panic_any(payload))
+    thread.join().unwrap_or_else(|payload| resume_unwind(payload))
 }
 
 /// Writes the three functions that C# finds in the library: `engine! { walk, find }`.
@@ -224,8 +234,12 @@ mod tests {
 
     #[test]
     fn a_panic_stays_here() {
-        for name in ["crash", "crash_beside"] {
-            assert_eq!(run(name, &[], &ALONE).0, Kind::Crashed as i32);
+        for (name, text) in [("crash", "on purpose"), ("crash_beside", "beside")] {
+            let (code, answer) = run(name, &[], &ALONE);
+            let mut answer = Ask::new(&answer);
+            answer.path().unwrap();
+            assert_eq!(code, Kind::Crashed as i32);
+            assert!(answer.text().unwrap().contains(text));
         }
         assert_eq!(run("double", &Answer::new().number(1).into_bytes(), &ALONE).0, 0);
     }

@@ -158,6 +158,36 @@ public sealed class EngineTests : IDisposable
     }
 
     [Fact]
+    public async Task An_exception_in_the_progress_comes_out()
+    {
+        var big = Path.Combine(_root, "big");
+        using (var file = File.Create(big))
+            file.SetLength(3_000_000_000);
+        var progress = new Waits(() => throw new FormatException("mine"));
+        await Assert.ThrowsAsync<FormatException>(() => Files.CountLinesAsync(big, progress, Stop));
+    }
+
+    [Fact]
+    public async Task What_a_call_uses_closes_after_it()
+    {
+        Write("a.txt", "");
+        for (var i = 0; i < 200; i++)
+        {
+            var names = await Names.OpenAsync(_root, Stop);
+            var find = Task.Run(() => names.Find("a"), Stop);
+            names.Dispose();
+            try
+            {
+                Assert.Single(await find);
+            }
+            catch (ObjectDisposedException)
+            {
+                // It was closed before the call began. That is fine too, a trouble with a file is not.
+            }
+        }
+    }
+
+    [Fact]
     public async Task Progress_ends_at_the_total()
     {
         var file = Write("lines.txt", string.Concat(Enumerable.Repeat("line\n", 200_000)));
