@@ -23,7 +23,7 @@
     <OddLibrary Condition="'$(OddEngineFolder)' != ''">$([System.IO.Path]::GetFullPath('$(OddEngineFolder)/$(OddRid)/$(OddFile)'))</OddLibrary>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="$(OddLibrary)" Link="$(OddFile)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(OddLibrary)" Link="$(OddFile)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" Visible="false" />
   </ItemGroup>
   <Target Name="BuildOddEngine" BeforeTargets="PrepareForBuild" Condition="'$(OddEngineFolder)' == '' and '$(DesignTimeBuild)' != 'true'">
     <Error Condition="'$(OddTriple)' == ''" Text="The engine can't be built for $(OddRid)." />

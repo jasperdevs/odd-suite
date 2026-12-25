@@ -84,8 +84,10 @@ pub unsafe fn enter(
         Ok(answer)
     };
     let result = catch_unwind(AssertUnwindSafe(run)).unwrap_or_else(|payload| {
-        // Dropping it could panic again, and then nobody would be there to catch it.
-        std::mem::forget(payload);
+        // Dropping it could panic once more.
+        if let Err(again) = catch_unwind(AssertUnwindSafe(|| drop(payload))) {
+            std::mem::forget(again);
+        }
         let text = LAST_PANIC.lock().unwrap_or_else(PoisonError::into_inner).take();
         Err(Trouble::new(Kind::Crashed, text.unwrap_or_default()))
     });
