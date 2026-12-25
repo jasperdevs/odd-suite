@@ -100,4 +100,4 @@ Inside the app, for example at the top of Settings, it is also the shape without
 
 ## The name
 
-The logo is the O of the name. The other letters come from the family's font, [Oddface](../font/README.md), which is drawn from OddSnap's name. Don't type an O and don't put the tile in the name: the shape stands there in the color of the letters.
+The logo is the O of the name. The other letters come from the family's font, [Oddface](../font/README.md), which is drawn from OddSnap's name. Don't type an O and don't put the tile in the name: the shape stands there in the color of the letters. [`font/wordmark.py`](../font/wordmark.py) writes it for you, and the ten names are in [`font/wordmarks`](../font/wordmarks).
