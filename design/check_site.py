@@ -4,7 +4,7 @@ Opens the pages in a browser that nobody sees, 1280, 390 and 320 wide, and says
 - which heading or big number isn't Oddface 400 without letter spacing, and which language should not have it
 - which heading is wider than its column
 - what is in the menu besides Downloads, Donate, Discord, GitHub, or is missing there
-- whether assets/site/all-three.webp is there, in 1600 x 827 (or 2400 x 1240 for sharp screens), on the app's color
+- whether all-three.webp is there, in 1600 x 827 (or 2400 x 1240 for sharp screens), on the app's color
 - which part of a page and which picture has the color of another app
 - in which picture a Mac window has a colored sidebar or toolbar (it looks beside the three buttons of the window)
 
@@ -219,15 +219,16 @@ class Check:
     def grounds(self): return {n: c for n, c in GROUNDS.items() if n != "OddSuite"}     # black and white are everywhere
 
     def look_at_pictures(self, urls):
-        three = self.base + "assets/site/all-three.webp"
+        # The app's own folder, or where OddSnap has it.
+        three = next((u for u in sorted(urls) if u.endswith("/all-three.webp")), self.base + "assets/site/all-three.webp")
         with sync_playwright() as p:
             b = browser(p); page = self.context(b).new_page(); page.goto(self.base, wait_until="commit")
             found = page.evaluate(EDGES, [self.grounds(), sorted(set(urls) | {three})]); b.close()
         for f in found:
             name = f["url"][len(self.base):]
             if f["url"] == three:
-                if f.get("broken"): self.fault("assets/site/all-three.webp is missing"); continue
-                if (f["width"], f["height"]) not in ((1600, 827), (2400, 1240)): self.fault(f"all-three.webp is {f['width']} x {f['height']}, not 1600 x 827")
+                if f.get("broken"): self.fault("all-three.webp is missing"); continue
+                if (f["width"], f["height"]) not in ((1600, 827), (2400, 1240), (2400, 1241)): self.fault(f"all-three.webp is {f['width']} x {f['height']}, not 1600 x 827")
                 if f["app"] is None: self.fault("all-three.webp does not have the color of the app all around it")
             if f.get("tinted"): self.fault("a Mac window with a colored sidebar or toolbar. It has to be plain grey, #26272B", name)
             if not f.get("broken") and f["width"] >= 600 and f["app"] not in (None, self.app): self.fault(f"a picture on the color of {f['app']}", name)

@@ -187,7 +187,7 @@ python design/check_site.py path/to/dist              what you built
 python design/check_site.py https://jasperdevs.github.io/odd-zip/
 ```
 
-It opens the pages in a browser that nobody sees, 1280, 390, and 320 wide, and says which heading or number isn't Oddface or is wider than its column, what is wrong in the menu, whether `all-three.webp` has the right size, which picture lies on the color of another app, and in which one a Mac window has a colored sidebar or toolbar. It doesn't look into videos. It takes less than a minute, needs only `pip install playwright` and Edge, Chrome, or Chromium, and ends with 1 when something is off. Copy it into your repository and run it after each build.
+It opens the pages in a browser that nobody sees, 1280, 390, and 320 wide, and says which heading or number isn't Oddface or is wider than its column, what is wrong in the menu, whether `all-three.webp` has the right size, which picture lies on the color of another app, and in which one a Mac window has a colored sidebar or toolbar. It doesn't look into videos or at a window that is built in HTML, so look at those yourself. It takes less than a minute, needs only `pip install playwright` and Edge, Chrome, or Chromium, and ends with 1 when something is off. Copy it into your repository and run it after each build.
 
 Then open your site next to getoddsnap.com, 1280 and 390 wide, and compare part by part. A script doesn't see whether something is beautiful.
 
