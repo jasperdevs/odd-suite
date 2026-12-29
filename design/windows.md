@@ -72,7 +72,7 @@ There is one sidebar, in Settings and in every main window that has pages. From 
 | 4. A line, then "Settings" and "About" | the same | the same | the same |
 
 - **The search is always there and never moves.** In a main window it finds what the window is about, "Find an app" or "Find a download", and in Settings it finds settings. A page has no second search.
-- **Settings is one page here,** with its groups under each other. "General", "Files", and "Sites" are groups on it, not pages in the sidebar. An app without a sidebar opens [Settings](#settings) as a window of its own, and there every group is a page.
+- **Settings is one page here,** and its groups are tabs at the top of it, one seen at a time: "General", "Downloading", "Files", "Sites". They are not pages in the sidebar, and not one long page to scroll. What most people never change sits behind a row with an arrow. With fewer than ten settings there are no tabs. An app without a sidebar opens [Settings](#settings) as a window of its own, and there every group is a page.
 - **The version** has a "v" in front, everywhere.
 - **The page** beside it starts with its title in 28. What filters or sorts comes under that at the right, a quiet line such as "168 apps, 106.6 GB" at the left.
 - **Narrow**, under 760: the sidebar goes away and slides over the page from a menu button.
@@ -94,7 +94,7 @@ Right: logo, search, pages, a line, Settings, About. Wrong: no search, Settings 
 - **A change works at once.** There is no Save or Apply. A row that opens something is one big button with an arrow at its end.
 - **Search** finds settings by title and sentence from the second letter, shows up to 8 with "Page > Section" under them, jumps to the row, and marks it for 1.2 s. Nothing found: "No matching settings".
 
-Right: "**Countdown.** Time to get ready before recording starts." with a list at the right. Wrong: a tab bar on top, a tree, a gear inside Settings, a row with a paragraph, an OK button.
+Right: "**Countdown.** Time to get ready before recording starts." with a list at the right. Wrong: a tab bar on top of a window that has this sidebar for its groups, a tree, a gear inside Settings, a row with a paragraph, an OK button.
 
 ## Lists
 
