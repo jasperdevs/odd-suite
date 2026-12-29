@@ -26,7 +26,7 @@ MIDDLE = 337                  # its middle above the baseline
 GAP = 37                      # least space between a ray and the letter after it
 TOP, BOTTOM, SIDE = -760, 226, 12   # every name has the same height, so that the letters are as large in all of them
 NAMES = {"OddSnap": "odd-snap", "OddConverter": "odd-converter", "OddUninstaller": "odd-uninstaller",
-         "OddDownloader": "odd-downloader", "OddKeys": "odd-keys", "OddSuite": "odd-suite"}
+         "OddDownloader": "odd-downloader", "OddKeys": "odd-keys", "OddViewer": "odd-viewer", "OddSuite": "odd-suite"}
 
 
 def letters(words):

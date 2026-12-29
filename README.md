@@ -1,8 +1,8 @@
-<p align="center"><img src="font/img/names.webp" width="880" alt="OddSnap, OddSuite, OddConverter, OddUninstaller, OddDownloader, OddKeys"></p>
+<p align="center"><img src="font/img/names.webp" width="880" alt="OddSnap, OddSuite, OddConverter, OddUninstaller, OddDownloader, OddKeys, OddViewer"></p>
 
 # OddSuite
 
-Small free apps, one odd family. Each does one job, on Windows, Mac, and Linux, and has to be **fast, free, open source, and modern**. OddKeys does its job in your browser. They need no account and work on your own computer.
+Small free apps, one odd family. Each does one job, on Windows, Mac, and Linux, and has to be **fast, free, open source, and modern**. OddKeys does its job in your browser, and OddViewer is only for Windows so far. They need no account and work on your own computer.
 
 Fast is a number here: an app shows its speed below as soon as it is measured. And what works in the window of an app that you install has to work [from the command line](design/command-line.md) too.
 
@@ -18,6 +18,7 @@ Fast is a number here: an app shows its speed below as soon as it is measured. A
 | <img src="logos/odd-uninstaller.svg" width="48" alt=""> | **OddUninstaller** | Remove apps, and what they leave behind.<br>Finding what belongs to Notepad++: OddUninstaller 0.2.0 700 ms, Bulk Crap Uninstaller 6.3 24.2 s. [Measured](https://github.com/jasperdevs/odd-uninstaller/blob/HEAD/docs-internal/SPEED.md) | [Download 0.3.1](https://github.com/jasperdevs/odd-uninstaller/releases/latest)<br>Windows, Mac, Linux | [Website](https://jasperdevs.github.io/odd-uninstaller/) · [Source](https://github.com/jasperdevs/odd-uninstaller) |
 | <img src="logos/odd-downloader.svg" width="48" alt=""> | **OddDownloader** | Paste a link and get the video or the sound.<br>Opening the app on Windows: OddDownloader 0.1.0 491 ms, Parabolic 2026.5.0 487 ms, Open Video Downloader 3.2.1 1.02 s, ytDownloader 4.3.0 253 ms. [Measured](https://github.com/jasperdevs/odd-downloader/blob/HEAD/docs-internal/SPEED.md) | In the works | [Website](https://jasperdevs.github.io/odd-downloader/) · [Source](https://github.com/jasperdevs/odd-downloader) |
 | <img src="logos/odd-keys.svg" width="48" alt=""> | **OddKeys** | Learn piano in your browser, with a teacher that listens. | [Open](https://jasperdevs.github.io/odd-keys/play/)<br>In your browser | [Website](https://jasperdevs.github.io/odd-keys/) · [Source](https://github.com/jasperdevs/odd-keys) |
+| <img src="logos/odd-viewer.svg" width="48" alt=""> | **OddViewer** | Open pictures, videos, PDFs, code, and nearly every other file.<br>Opening a photo of 4000 x 2667 pixels: OddViewer 0.1.0 30 ms. [Measured](https://github.com/jasperdevs/odd-viewer/blob/HEAD/docs-internal/SPEED.md) | [Download 0.1.0](https://github.com/jasperdevs/odd-viewer/releases/latest)<br>Windows | [Website](https://jasperdevs.github.io/odd-viewer/) · [Source](https://github.com/jasperdevs/odd-viewer) |
 <!-- /apps -->
 
 This table is made from what GitHub says, several times a day. An app without a release has no download, and a website is linked only once it answers.

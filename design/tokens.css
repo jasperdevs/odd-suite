@@ -150,6 +150,26 @@
   --behind: color-mix(in srgb, #14171a 7.5%, transparent);
 }
 
+[data-app="OddViewer"] {
+  --brand-color: #5f7a0a;
+  --brand-solid: #5b7509;
+  --brand-over: #455a03;
+  --brand-dark: #455a03;
+  --brand-light: #657f1a;
+  --brand-pale: #839f43;
+  --brand-soft: #a4bc75;
+  --brand-faint: #cedaba;
+  --brand-on-soft: #374803;
+  --main: #5b7509;
+  --main-over: #455a03;
+  --on-main: #ffffff;
+  --name: #5b7509;
+  --band: #f2f4ef;
+  --raised: #f5f6f4;
+  --raised-on-band: #e2e7da;
+  --behind: color-mix(in srgb, #5b7509 7.5%, transparent);
+}
+
 [data-app="OddSuite"] {
   --brand-color: #15161a;
   --brand-solid: #15161a;
@@ -211,6 +231,13 @@
     --on-main: #14171a;
     --name: #ffffff;
     --behind: color-mix(in srgb, #8b939c 12%, transparent);
+  }
+  [data-app="OddViewer"] {
+    --main: #a4bc75;
+    --main-over: #cedaba;
+    --on-main: #374803;
+    --name: #ffffff;
+    --behind: color-mix(in srgb, #839f43 12%, transparent);
   }
   [data-app="OddSuite"] {
     --main: #dfe2ea;

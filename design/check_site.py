@@ -33,6 +33,7 @@ GROUNDS = {
     "OddExplorer": ["#067a94", "#02586c", "#18819c"],
     "OddDownloader": ["#c81e78", "#980058", "#d63084"],
     "OddKeys": ["#14171a", "#000000", "#2a2f35"],
+    "OddViewer": ["#5b7509", "#5f7a0a", "#455a03", "#657f1a"],
     "OddSuite": ["#15161a", "#000000", "#272930"],
 }
 BLACK = ("OddKeys", "OddSuite")

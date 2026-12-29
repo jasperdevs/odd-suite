@@ -198,5 +198,38 @@
     "files": [],
     "speed": [],
     "stars": 0
+  },
+  {
+    "name": "OddViewer",
+    "repo": "odd-viewer",
+    "about": "Open pictures, videos, PDFs, code, and nearly every other file.",
+    "state": "released",
+    "source": "https://github.com/jasperdevs/odd-viewer",
+    "site": "https://jasperdevs.github.io/odd-viewer/",
+    "open": null,
+    "version": "0.1.0",
+    "date": "2026-12-29",
+    "files": [
+      {
+        "system": "windows",
+        "chip": "x64",
+        "url": "https://github.com/jasperdevs/odd-viewer/releases/download/v0.1.0/App-OddViewer-Setup-x64.exe",
+        "mb": 65.8
+      }
+    ],
+    "speed": [
+      {
+        "what": "Opening a photo of 4000 x 2667 pixels",
+        "runs": [
+          {
+            "name": "OddViewer 0.1.0",
+            "ms": 30.0
+          }
+        ],
+        "how": "Measured on December 29, 2026, inside the app, on a PC with Windows 11 and an RTX 5070.",
+        "source": "https://github.com/jasperdevs/odd-viewer/blob/HEAD/docs-internal/SPEED.md"
+      }
+    ],
+    "stars": 0
   }
 ]

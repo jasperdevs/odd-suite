@@ -28,6 +28,7 @@ COLORS = {
     "OddExplorer": ("#067a94", "#18819c"),
     "OddDownloader": ("#c81e78", "#d63084"),
     "OddKeys": ("#14171a", "#2a2f35"),
+    "OddViewer": ("#5f7a0a", "#657f1a"),
     "OddSuite": ("#15161a", "#272930"),
 }
 WHITE = (255, 255, 255)

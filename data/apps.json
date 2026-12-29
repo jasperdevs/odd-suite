@@ -3,5 +3,6 @@
   { "name": "OddConverter", "repo": "odd-converter", "logo": "assets/oddconverter-square.svg", "about": "Turn pictures, videos, sounds, PDFs, and tables into another format.", "wait": true },
   { "name": "OddUninstaller", "repo": "odd-uninstaller", "logo": "assets/odduninstaller.svg", "about": "Remove apps, and what they leave behind." },
   { "name": "OddDownloader", "repo": "odd-downloader", "logo": "assets/logo.svg", "about": "Paste a link and get the video or the sound.", "wait": true },
-  { "name": "OddKeys", "repo": "odd-keys", "logo": "assets/logo/oddkeys.svg", "about": "Learn piano in your browser, with a teacher that listens.", "open": "https://jasperdevs.github.io/odd-keys/play/" }
+  { "name": "OddKeys", "repo": "odd-keys", "logo": "assets/logo/oddkeys.svg", "about": "Learn piano in your browser, with a teacher that listens.", "open": "https://jasperdevs.github.io/odd-keys/play/" },
+  { "name": "OddViewer", "repo": "odd-viewer", "logo": "assets/oddviewer.svg", "about": "Open pictures, videos, PDFs, code, and nearly every other file." }
 ]

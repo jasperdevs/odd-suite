@@ -22,6 +22,9 @@
     <Color x:Key="OddKeysColor">#14171A</Color>
     <Color x:Key="OddKeysSolid">#14171A</Color>
     <Color x:Key="OddKeysSoft">#DFE3E8</Color>
+    <Color x:Key="OddViewerColor">#5F7A0A</Color>
+    <Color x:Key="OddViewerSolid">#5B7509</Color>
+    <Color x:Key="OddViewerSoft">#A4BC75</Color>
     <Color x:Key="OddSuiteColor">#15161A</Color>
     <Color x:Key="OddSuiteSolid">#15161A</Color>
     <Color x:Key="OddSuiteSoft">#DFE2EA</Color>

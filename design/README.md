@@ -59,6 +59,7 @@ One word, two capitals. Each has its color, and [color.md](color.md) has the sha
 | OddUninstaller | slate | `#4b5563` |
 | OddDownloader | pink | `#c81e78` |
 | OddKeys | black | `#14171a` |
+| OddViewer | olive | `#5f7a0a` |
 | OddSuite, for all of them | black | `#15161a` |
 
 Red, `#c2141b`, green, `#0a7d45`, teal, `#067a94`, gold, `#b87900`, and violet, `#6d28c9`, are taken by apps that [rest](resting/README.md).
