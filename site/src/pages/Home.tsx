@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { chipNames, colors, coming, discord, family, fast, listed, here, names, repo, states, systemNames, systems, useHere, type OddApp } from "../data";
+import { chipNames, colors, coming, family, fast, listed, here, names, repo, states, systemNames, systems, useHere, type OddApp } from "../data";
 import Field from "../components/Field";
 import { ArrowIcon, DownloadIcon, GitHubIcon, systemIcons } from "../components/Icons";
 import { AppLinks, Lights, Name, Shape, Tile, Title, useSeen } from "../components/Parts";
@@ -63,8 +63,8 @@ const questions: [string, ReactNode][] = [
   ["Is there one program that installs everything?", "No. OddSuite is this website, the design, and the font that the apps share. It is not a program."],
   ["Who makes them?", <>The maker of <a href="https://getoddsnap.com/">OddSnap</a>, which was the first of them. The code is public, so you can check it.</>],
   ["How are they paid for?", <>With <Link to="/donate/">donations</Link>. No ads, and nobody gets your data.</>],
-  ["Where do I get help?", <>In the <a href={discord}>Discord</a>. It is one server for all apps.</>],
-  ["I found a bug. Where do I say it?", "On GitHub, under Issues, in the repository of the app. There it doesn't get lost."],
+  ["Where do I get help?", "On GitHub, under Issues, in the repository of the app. Questions are welcome there too."],
+  ["I found a bug. Where do I say it?", "In the same place. There it doesn't get lost."],
 ];
 
 export default function Home() {

@@ -88,7 +88,7 @@ How to get there: take out the word for the machinery (prune, overlay, verify), 
 
 **Coming, not here yet.** Say so, and offer nothing to download. "OddPDFs is in the works."
 
-**Discord.** The link is called "Discord", a button "Join the Discord". One sentence says what it is for: "Ask in the Discord. It is one server for all apps." Never "our community" or "join the conversation". It goes to `https://discord.gg/SbqR2C2wBC`.
+**Help.** One sentence says where to ask: "Ask on GitHub, under Issues." It links to the Issues of the app. Never "our community" or "join the conversation".
 
 ## The four words
 

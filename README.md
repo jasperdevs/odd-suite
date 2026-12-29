@@ -6,7 +6,7 @@ Small free apps, one odd family. Each does one job, on Windows, Mac, and Linux, 
 
 Fast is a number here: an app shows its speed below as soon as it is measured. And what works in the window of an app that you install has to work [from the command line](design/command-line.md) too.
 
-**[Website](https://jasperdevs.github.io/odd-suite/)** · **[Design language](design/README.md)** · **[Font](font/README.md)** · **[Discord](https://discord.gg/SbqR2C2wBC)**
+**[Website](https://jasperdevs.github.io/odd-suite/)** · **[Design language](design/README.md)** · **[Font](font/README.md)**
 
 ## The apps
 
@@ -42,7 +42,7 @@ OddSuite is not an app. It is what the apps share:
 
 ## Help
 
-Ask in the [Discord](https://discord.gg/SbqR2C2wBC). It is one server for all apps. A bug goes to the Issues of the app it is in, so that it doesn't get lost.
+A question or a bug goes to the Issues of the app it is about, so that it doesn't get lost. Anything about all of them goes to the [Issues here](https://github.com/jasperdevs/odd-suite/issues).
 
 ## Work on it
 

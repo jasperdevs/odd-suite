@@ -26,9 +26,9 @@ React, Vite, TypeScript, one stylesheet written by hand, Onest from `@fontsource
 
 **Don't copy** the white frame with four dots that you see in the picture above, the dragged selection, the pointer that selects headings, or the falling through a selection. They mean "screenshot". Look at what your app does with the hand. OddUninstaller sweeps, OddClipboard stacks. Take that one movement and use it in all those places. Without the frame the color goes to the edges, and `--brand-dark` is only for the box around the demo.
 
-## Discord
+## Help
 
-The family has one server for all apps: `https://discord.gg/SbqR2C2wBC`. Link it beside every GitHub link, on the first screen excepted, and in the question "Where do I get help?". Only a plain link: no widget, no member count, no script or picture from Discord. Bugs still go to the Issues of the app on GitHub.
+Questions and bugs go to the Issues of the app on GitHub. Link them in the question "Where do I get help?". There is no chat server.
 
 ## Speed
 
@@ -69,9 +69,9 @@ The first row is the app. Times are in `ms`, `s`, or `min`. Under the table: whe
 
 **Buttons.** One main button per screen. It is filled: `--main` on paper, white on the color. The second has an outline of 1: `--line` on paper, white at 55 % on the color. The icon moves a little when you point at it: a download drops 3 px.
 
-**Header.** The wordmark with the logo as its O at the left. At the right Downloads, Donate, the Discord icon, the GitHub icon, in this order and nothing else, on phones too. No Compare, no Blog, no language: they are in the footer and on the home page. It is the same before the first release. GitHub may have the number of its stars beside it. The wordmark is 34 high, and on phones only the logo stays from it. Over the first screen the header is see-through and white.
+**Header.** The wordmark with the logo as its O at the left. At the right Downloads, Donate, the GitHub icon, in this order and nothing else, on phones too. No Compare, no Blog, no language: they are in the footer and on the home page. It is the same before the first release. GitHub may have the number of its stars beside it. The wordmark is 34 high, and on phones only the logo stays from it. Over the first screen the header is see-through and white.
 
-**Footer.** One line, wordmark, license, then GitHub, Discord, Blog, Changelog, Privacy, language, and "Part of [OddSuite]" once that is up.
+**Footer.** One line, wordmark, license, then GitHub, Blog, Changelog, Privacy, language, and "Part of [OddSuite]" once that is up.
 
 ## The home page, in order
 
@@ -100,7 +100,7 @@ A new app may start with 1, 2, 5, 9, and 10. Fewer parts that are good beat ten 
 
 **Without a release:** the first button says "Coming soon" and does nothing else: `<button disabled>`, not a link. The second is still GitHub. No third button, no "Follow us", no date. The Downloads page is there and says "There is nothing to download yet", with the systems it will run on. Not "Download" as a button that leads there, and not "almost ready": nobody knows that. The same goes for the README. When the first release is out, the button changes by itself, because it asks GitHub.
 
-**An app that runs in the browser**, such as OddKeys, has nothing to download. The first button says "Open OddKeys" and leads to the app, and the menu has only Donate, Discord, and GitHub. There is no Downloads page and no picture of the three systems. Its pictures show the page without a browser around it. This website follows the rules here. In the app, once something has to be learned or done, the screen is quiet.
+**An app that runs in the browser**, such as OddKeys, has nothing to download. The first button says "Open OddKeys" and leads to the app, and the menu has only Donate and GitHub. There is no Downloads page and no picture of the three systems. Its pictures show the page without a browser around it. This website follows the rules here. In the app, once something has to be learned or done, the screen is quiet.
 
 ## The download button
 

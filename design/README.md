@@ -31,7 +31,7 @@ This is how every app, website, and logo of the family looks and speaks. It was 
 | a window, a dialog, a toast | [windows.md](windows.md), [type.md](type.md) | [`tokens.xaml`](tokens.xaml) or [`tokens.json`](tokens.json) |
 | a website or a page | [website.md](website.md), [color.md](color.md), [type.md](type.md) | [`tokens.css`](tokens.css), [the font](../font/README.md) |
 | sure that a website is like the others | [website.md](website.md#check-it) | [`check_site.py`](check_site.py) |
-| a link for help | [website.md](website.md#discord) | `https://discord.gg/SbqR2C2wBC` |
+| a link for help | [website.md](website.md#help) | the Issues of the app on GitHub |
 | a command for the terminal | [command-line.md](command-line.md) | [the code](../cli/README.md) |
 | any text at all | [words.md](words.md) | |
 | a picture for a post, a banner | [website.md](website.md#pictures), [color.md](color.md) | the font, `logo.py build` |

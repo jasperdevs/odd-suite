@@ -3,7 +3,7 @@
 Opens the pages in a browser that nobody sees, 1280, 390 and 320 wide, and says
 - which heading or big number isn't Oddface 400 without letter spacing, and which language should not have it
 - which heading is wider than its column
-- what is in the menu besides Downloads, Donate, Discord, GitHub, or is missing there (an app that runs in the browser has no Downloads)
+- what is in the menu besides Downloads, Donate, GitHub, or is missing there (an app that runs in the browser has no Downloads)
 - whether the first button says "Download" although the Downloads page has no file
 - whether a picture or another file of the site is missing
 - whether all-three.webp is there, in 1600 x 827 (or 2400 x 1240 for sharp screens), on the app's color
@@ -75,7 +75,7 @@ LOOK = r"""(plain) => {
 
 MENU = r"""() => [...document.querySelectorAll('header nav a, header nav button')].filter(e => e.checkVisibility() && e.getBoundingClientRect().width > 2).map(e => {
   const to = e.href || '';
-  return /\/downloads\/?$/.test(to) ? 'Downloads' : /\/donate\/?$/.test(to) ? 'Donate' : to === 'https://discord.gg/SbqR2C2wBC' ? 'Discord' : /^https:\/\/github\.com\/jasperdevs\/[\w-]+\/?$/.test(to) ? 'GitHub' : `"${(e.getAttribute('aria-label') || e.innerText).trim()}"`;
+  return /\/downloads\/?$/.test(to) ? 'Downloads' : /\/donate\/?$/.test(to) ? 'Donate' : /^https:\/\/github\.com\/jasperdevs\/[\w-]+\/?$/.test(to) ? 'GitHub' : `"${(e.getAttribute('aria-label') || e.innerText).trim()}"`;
 })"""
 
 PICTURES = """() => [...document.querySelectorAll('img, source, video')].flatMap(e => [e.currentSrc, e.src, e.poster, ...(e.srcset || '').split(',').map(s => s.trim().split(' ')[0])])
@@ -190,7 +190,7 @@ class Check:
         self.app = next((known[h.lower()] for h in hints if h.lower() in known), None)
         if not self.app: sys.exit("Which app is this? Add <html data-app=\"OddPDFs\">, see design/color.md.")
         if self.app != "OddSnap" and app[0] != self.app: self.fault(f'<html data-app="{self.app}"> is missing, so the page has no color of its own')
-        right = ["Downloads"] * (self.app not in IN_BROWSER) + ["Donate", "Discord", "GitHub"]
+        right = ["Downloads"] * (self.app not in IN_BROWSER) + ["Donate", "GitHub"]
         for width, menu in menus.items():
             if menu != right: self.fault(f"the menu at {width} is {', '.join(menu) or 'empty'}. It has to be {', '.join(right)}")
         names = list(dict.fromkeys([""] + [l[len(home):] for l in links if l.startswith(home) and not re.search(r"\.\w+$", l)]))
