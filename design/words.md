@@ -86,7 +86,7 @@ How to get there: take out the word for the machinery (prune, overlay, verify), 
 
 **Other apps.** Fair, with a date and a source. "Not listed" when you found nothing, not "No". Say who should stay with the other app.
 
-**Coming, not here yet.** Say so, and offer nothing to download. "OddPDFs is in the works."
+**Coming, not here yet.** Say so, and offer nothing to download. "OddConverter is in the works."
 
 **Help.** One sentence says where to ask: "Ask on GitHub, under Issues." It links to the Issues of the app. Never "our community" or "join the conversation".
 

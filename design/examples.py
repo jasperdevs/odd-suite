@@ -27,9 +27,9 @@ CSS = f"""@font-face{{font-family:Oddface;src:url(data:font/woff2;base64,{data("
 def window(system="mac", dark=True, side="grey", page="solid", place="left:13%;top:14%;width:74%;height:74%", doc=True):
     """A window with a sidebar and a page. Pictures have a grey sidebar. Glass blurs what lies behind the window, as the system does it."""
     c = T["app"][system]["dark" if dark else "light"]
-    glass = {"grey": "background:#26272b", "glass": "background:rgb(38 39 42/.52);backdrop-filter:blur(26px) saturate(1.5)", "tint": "background:#91020d", "mica": "background:rgb(243 243 243/.62);backdrop-filter:blur(26px) saturate(1.5)"}
+    glass = {"grey": "background:#26272b", "glass": "background:rgb(38 39 42/.52);backdrop-filter:blur(26px) saturate(1.5)", "tint": "background:#942c02", "mica": "background:rgb(243 243 243/.62);backdrop-filter:blur(26px) saturate(1.5)"}
     solid = lambda k: f"background:{c[k][:7]}"
-    top = '<div class="lights">' + "".join(f'<i style="background:{x}"></i>' for x in ("#ff5f57", "#febc2e", "#28c840")) + "</div>" if system == "mac" else '<div style="padding:0 9px 12px">OddPDFs</div>'
+    top = '<div class="lights">' + "".join(f'<i style="background:{x}"></i>' for x in ("#ff5f57", "#febc2e", "#28c840")) + "</div>" if system == "mac" else '<div style="padding:0 9px 12px">OddConverter</div>'
     rows = "".join(f'<div class="row" style="background:{"rgb(255 255 255/.08)" if dark else "#fff"}">{t}</div>' for t in ("Beach.jpg", "Mountains.jpg", "Tickets.pdf", "Read me.txt"))
     inside = '<div class="doc"><strong>Rental agreement</strong>For the flat at 14 Harbour Street.<i style="width:92%"></i><i></i><i style="width:80%"></i><i style="width:95%"></i><i style="width:52%"></i></div>' if doc else rows
     chosen = "chosen" if system == "mac" else ""
@@ -51,16 +51,16 @@ def figure(what, words, right=False): return f'<figure class="{"" if right else 
 
 def pictures():
     cut = window(place="left:-12%;top:24%;width:96%;height:96%")
-    return [figure(ground("OddPDFs", window() + POINTER), "Right: on a Mac, dark, a plain grey sidebar, a light document, its own color, one big logo, the black pointer.", True),
-            figure(ground("OddSnap", window() + POINTER), "OddSnap's blue behind OddPDFs."),
-            figure(ground("OddPDFs", window("windows", False, side="solid") + POINTER), "A light window from Windows."),
-            figure(ground("OddPDFs", window(side="glass") + POINTER), "A sidebar in the color of the app."),
-            figure(ground("OddPDFs", cut + '<div class="big" style="position:absolute;left:6%;top:5%;color:#fff;font-size:30px">Sign anything!</div>'), "Words on the picture, a window that is cut off."),
-            figure(ground("OddPDFs", window() + POINTER, False, WALL), "A wallpaper as the ground.")]
+    return [figure(ground("OddConverter", window() + POINTER), "Right: on a Mac, dark, a plain grey sidebar, a light document, its own color, one big logo, the black pointer.", True),
+            figure(ground("OddSnap", window() + POINTER), "OddSnap's blue behind OddConverter."),
+            figure(ground("OddConverter", window("windows", False, side="solid") + POINTER), "A light window from Windows."),
+            figure(ground("OddConverter", window(side="glass") + POINTER), "A sidebar in the color of the app."),
+            figure(ground("OddConverter", cut + '<div class="big" style="position:absolute;left:6%;top:5%;color:#fff;font-size:30px">Convert anything!</div>'), "Words on the picture, a window that is cut off."),
+            figure(ground("OddConverter", window() + POINTER, False, WALL), "A wallpaper as the ground.")]
 
 
 def glass():
-    wall = lambda inside: ground("OddPDFs", inside, False, WALL)
+    wall = lambda inside: ground("OddConverter", inside, False, WALL)
     return [figure(wall(window(side="glass", doc=False)), "Right on a Mac: the sidebar is glass and shows the wallpaper, the list beside it is solid.", True),
             figure(wall(window("windows", True, side="solid", doc=False)), "Right on Windows, and on Linux: everything is solid.", True),
             figure(wall(window(side="glass", page="glass", doc=False)), "The list is on glass too. Over a bright photo nobody can read it."),
@@ -71,7 +71,7 @@ def glass():
 
 def headings():
     def part(h, n, title):
-        return f'<div style="border-radius:14px;background:#fcf1ef;padding:30px 32px;height:var(--h)"><div style="{h};font-size:38px;line-height:1.14">What\'s so odd about it?</div><p style="margin:12px 0 26px;color:#59616b">It opens every PDF and never asks who you are.</p><div style="display:flex;gap:44px"><div><div style="{n};font-size:56px;line-height:1.1;color:#c2141b">3</div>systems</div><div><div style="{title};font-size:22px;line-height:1.3;margin-top:8px">Stays on your computer</div><p style="color:#59616b">No account, no cloud.</p></div></div></div>'
+        return f'<div style="border-radius:14px;background:#fbf1ee;padding:30px 32px;height:var(--h)"><div style="{h};font-size:38px;line-height:1.14">What\'s so odd about it?</div><p style="margin:12px 0 26px;color:#59616b">It opens every file and never asks who you are.</p><div style="display:flex;gap:44px"><div><div style="{n};font-size:56px;line-height:1.1;color:#c2141b">3</div>systems</div><div><div style="{title};font-size:22px;line-height:1.3;margin-top:8px">Stays on your computer</div><p style="color:#59616b">No account, no cloud.</p></div></div></div>'
     odd, onest = "font-family:Oddface;font-weight:400;letter-spacing:0", "font-family:Onest;font-weight:600;letter-spacing:-.022em"
     fat = "font-family:Oddface;font-weight:700;letter-spacing:-.03em"
     return [figure(part(odd, odd, odd), "Right: heading, number, and title in Oddface, 400, no letter spacing. The text is Onest.", True),

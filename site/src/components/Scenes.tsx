@@ -57,34 +57,6 @@ const scenes: Record<string, ReactNode> = {
       <Text x={240} y={256} size={17} fill={PALE} anchor="middle">holiday</Text>
     </>
   ),
-  "odd-pdfs": (
-    <>
-      <rect x="132" y="20" width="216" height="262" rx="10" fill={W} />
-      <Text x={156} y={58} size={18} weight={600}>Rental contract</Text>
-      <Lines x={156} y={78} widths={[168, 150, 160]} />
-      <Text x={156} y={142} size={13} fill={QUIET} weight={400}>Phone 555 0134</Text>
-      <Lines x={156} y={156} widths={[164, 120]} />
-      <rect className="cover" x="194" y="128" width="70" height="18" rx="3" fill={INK} />
-      <path d="M156 252h120" stroke={PALE} strokeWidth="3" strokeLinecap="round" />
-      <path className="sign" pathLength={1} d="M164 244c10-26 24-46 26-32s-18 34-8 32 14-22 20-20-6 20 2 18 10-16 16-14 0 14 8 12 10-10 20-10 12 6 24 2" fill="none" stroke={MAIN} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      <g className="sign-pen"><path d="m0 0 6-16 20-20 10 10-20 20Z" fill={INK} stroke={W} strokeWidth="2" strokeLinejoin="round" /></g>
-    </>
-  ),
-  "odd-clipboard": (
-    <>
-      <rect x="40" y="38" width="178" height="224" rx="12" fill={W} />
-      <Text x={60} y={70} size={17} weight={600}>Letter</Text>
-      <Lines x={60} y={84} widths={[136, 110]} />
-      <g className="pasted" transform="translate(60 124)"><g className="paste"><Photo w={138} h={86} /></g></g>
-      <Lines x={60} y={226} widths={[120, 84]} />
-      <g transform="translate(262 38)">
-        <rect width="178" height="64" rx="10" fill={W} /><Text x={16} y={29}>See you at eight</Text><Text x={16} y={49} size={12} fill={QUIET} weight={400}>just now</Text>
-        <rect y="80" width="178" height="64" rx="10" fill={W} /><g transform="translate(12 92)"><Photo w={62} h={40} /></g><Text x={88} y={109}>Picture</Text><Text x={88} y={129} size={12} fill={QUIET} weight={400}>2m ago</Text>
-        <rect y="160" width="178" height="64" rx="10" fill={W} /><rect x="12" y="172" width="40" height="40" rx="8" fill={MAIN} /><Text x={66} y={189}>#0A7D45</Text><Text x={66} y={209} size={12} fill={QUIET} weight={400}>5m ago</Text>
-        <rect className="choose" x="-4" y="76" width="186" height="72" rx="13" fill="none" stroke={SOFT} strokeWidth="4" />
-      </g>
-    </>
-  ),
   "odd-uninstaller": (
     <>
       {([[84, 78], [396, 70], [112, 222], [382, 226], [240, 262]] as const).map(([x, y], i) => (
@@ -97,15 +69,6 @@ const scenes: Record<string, ReactNode> = {
         <g className="program"><rect x="-46" y="-46" width="92" height="92" rx="22" fill={W} /><circle r="22" fill={MID} /><rect x="-7" y="-7" width="14" height="14" rx="3" fill={W} /></g>
         <g className="gone"><circle r="44" fill={W} /><path d="m-18 1 13 13 24-27" fill="none" stroke={MAIN} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" /></g>
       </g>
-    </>
-  ),
-  "odd-explorer": (
-    <>
-      <rect x="70" y="24" width="340" height="252" rx="12" fill={W} />
-      <rect x="88" y="40" width="304" height="42" rx="9" fill={PALE} fillOpacity=".35" /><circle cx="110" cy="60" r="7" fill="none" stroke={MAIN} strokeWidth="3" /><path d="m115 65 6 6" stroke={MAIN} strokeWidth="3" strokeLinecap="round" />
-      <g className="search-word"><Text x={132} y={67} size={18}>invoice</Text></g>
-      {["Beach.jpg", "Budget.xlsx", "Notes.txt"].map((name, i) => <g key={name} className="no-match" style={{ "--i": i } as CSSProperties}><rect x="96" y={102 + i * 42} width="22" height="26" rx="4" fill={PALE} /><Text x={132} y={121 + i * 42}>{name}</Text></g>)}
-      <g className="match"><rect className="found" x="82" y="92" width="316" height="46" rx="8" fill={PALE} fillOpacity=".6" /><rect x="96" y="102" width="22" height="26" rx="4" fill={MAIN} /><Text x={132} y={121} fill={MAIN} weight={650}>Invoice 2041.pdf</Text></g>
     </>
   ),
   "odd-downloader": (
@@ -137,10 +100,7 @@ const scenes: Record<string, ReactNode> = {
 const told: Record<string, string> = {
   "odd-snap": "An area of a chart is selected and becomes a picture",
   "odd-converter": "A HEIC picture goes in and a JPG comes out",
-  "odd-pdfs": "A phone number in a contract gets blacked out, then the contract is signed",
-  "odd-clipboard": "A picture that was copied earlier is chosen and pasted into a letter",
   "odd-uninstaller": "An app disappears together with the files around it",
-  "odd-explorer": "A few letters are typed and only the right file is left",
   "odd-downloader": "A link is pasted and the video arrives",
   "odd-keys": "Three notes fall onto the keys of a piano, and each key is pressed in time",
 };

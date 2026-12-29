@@ -6,10 +6,10 @@ OddSnap started it: `OddSnap.exe capture`, `text`, `pin a.png`. One everyday wor
 
 ## Names
 
-One command per app, its name in small letters: `oddconverter`, `oddpdfs`, `oddclipboard`, `odduninstaller`, `oddexplorer`, `odddownloader`. OddKeys runs in the browser and has none. No short forms such as `op`, because nobody guesses them.
+One command per app, its name in small letters: `oddconverter`, `odduninstaller`, `odddownloader`. OddKeys runs in the browser and has none. No short forms such as `od`, because nobody guesses them.
 
-- **A command is a verb the person would say:** `oddpdfs merge a.pdf b.pdf -o all.pdf`. A list may be a noun: `odduninstaller history`.
-- **The word is the one in the window.** If the button says "Black out", the command is `black-out`.
+- **A command is a verb the person would say:** `odddownloader convert talk.mp4 --to mp3`. A list may be a noun: `odduninstaller history`.
+- **The word is the one in the window.** If the page says "History", the command is `history`.
 - **What you work on comes first, what comes out has `-o`.** Never the result as the first word: it is too easy to write over a file.
 - **One main job may do without a verb:** `oddconverter photo.heic --to jpg`.
 
@@ -43,18 +43,18 @@ Your own options are whole words from the window, `--quality`, not `-q`. `--fast
 
 ## What it writes
 
-**Results go to the normal output, and nothing else does.** Notes, questions, errors, and progress go to the error output. So `oddpdfs text a.pdf > a.txt` has only the text in it.
+**Results go to the normal output, and nothing else does.** Notes, questions, errors, and progress go to the error output. So `odduninstaller list > apps.txt` has only the apps in it.
 
 A command that makes something writes the full path of it, one on each line, so that the next program can go on with it.
 
 **Errors** are one sentence on what happened, with the name of the program in front. A mistake also says where to look:
 
 ```
-oddpdfs: rental.pdf: There is no such file.
+oddconverter: beach.heic: There is no such file.
 ```
 ```
-oddpdfs: There is no option --ouput. Did you mean --output?
-See: oddpdfs merge --help
+odddownloader: There is no option --ouput. Did you mean --output?
+See: odddownloader convert --help
 ```
 
 The rules for errors in [words.md](words.md) hold here too: no "failed", no "invalid", no "sorry". One file that doesn't work never stops the others.
@@ -92,17 +92,17 @@ One object on each line for each result, as soon as it is there. PowerShell read
 
 ## Help
 
-`oddpdfs` alone shows all commands. `oddpdfs help merge` and `oddpdfs merge --help` show one, with every option and examples. Each command has at least one example that works when it is copied. It fits in 80 columns.
+`odddownloader` alone shows all commands. `odddownloader help convert` and `odddownloader convert --help` show one, with every option and examples. Each command has at least one example that works when it is copied. It fits in 80 columns.
 
 ```
-oddpdfs reads, changes, signs, and blacks out PDFs.
+odddownloader gets the video or the sound of a link.
 
-  merge FILE...  Makes one PDF of PDFs and pictures, in this order.
-  delete FILE    Deletes pages.
-  text FILE      Writes the text of the pages.
+  search WORDS     Looks for videos.
+  info LINK        Shows the sizes, chapters, and subtitles.
+  convert FILE...  Makes another kind of file.
 
 Examples:
-  oddpdfs merge a.pdf b.pdf -o all.pdf
+  odddownloader convert talk.mp4 --to mp3
 ```
 
 The sentence of a command begins with a verb and ends with a period. That of an option begins small and has none.
@@ -119,11 +119,11 @@ The command comes with every download, and works in the next terminal that is op
 
 | | |
 |---|---|
-| Windows | The program is in a folder of its own beside the app, `command\oddpdfs.exe`. Windows takes `oddpdfs.exe` and `OddPDFs.exe` for the same file, so they can't be neighbors. Setup and updates put this folder on the person's own path, and removing the app takes it off |
+| Windows | The program is in a folder of its own beside the app, `command\odddownloader.exe`. Windows takes `odddownloader.exe` and `OddDownloader.exe` for the same file, so they can't be neighbors. Setup and updates put this folder on the person's own path, and removing the app takes it off |
 | Linux | A `.deb` puts it into `/usr/bin`. An AppImage makes a link in `~/.local/bin` on its first start |
 | Mac | A link in `~/.local/bin`. A Mac doesn't look there by itself, so Settings offers to add it to `~/.zprofile`, and says so |
 
-Settings has a switch for it: **Use in the terminal.** "Type oddpdfs in any new terminal." A portable copy leaves the path alone until this is on.
+Settings has a switch for it: **Use in the terminal.** "Type odddownloader in any new terminal." A portable copy leaves the path alone until this is on.
 
 ## On the website
 

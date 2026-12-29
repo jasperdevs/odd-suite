@@ -54,13 +54,13 @@ You need Python with Pillow and numpy.
 **From corners** is the easiest way. Copy [`logo/oddsnap.json`](logo/oddsnap.json) and move the points. You give the right half from top to bottom, and the tool mirrors it and rounds the corners. Leave out `"mirror"` and give all points if your shape has no equal halves.
 
 ```
-python logo/logo.py draw    mine.json mine.svg --name OddPDFs
-python logo/logo.py check   mine.svg --name OddPDFs
+python logo/logo.py draw    mine.json mine.svg --name OddDownloader
+python logo/logo.py check   mine.svg --name OddDownloader
 python logo/logo.py compare logo/oddsnap.svg mine.svg side-by-side.png
-python logo/logo.py build   mine.svg out --name OddPDFs
+python logo/logo.py build   mine.svg out --name OddDownloader
 ```
 
-The name decides the color. Without one, `check` looks up whose color the tile has. If your logo is on the wrong tile, for example a blue one, `python logo/logo.py color old.svg new.svg --name OddPDFs` changes only that. An app that isn't in the table yet takes `--color "#5f7a0a"` as well.
+The name decides the color. Without one, `check` looks up whose color the tile has. If your logo is on the wrong tile, for example a blue one, `python logo/logo.py color old.svg new.svg --name OddDownloader` changes only that. An app that isn't in the table yet takes `--color "#5f7a0a"` as well.
 
 **From a drawing program:** open [`logo/template.svg`](logo/template.svg), replace the white path, and delete the group with the help lines.
 

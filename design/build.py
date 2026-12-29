@@ -20,7 +20,7 @@ def app_css(c):
 def css():
     s, line = T["site"], lambda d, gap: [f"{gap}{k if k.startswith('--') else '--' + k}: {v};" for k, v in d.items()]
     apps = {n: app_css(c) for n, c in SHOWN.items()}
-    out = [f"/* {NOTE}", "", '   Say which app the site is for: <html data-app="OddPDFs">. Without it you get OddSnap. It works on a part of a page too. */', ":root {", "  color-scheme: light dark;"]
+    out = [f"/* {NOTE}", "", '   Say which app the site is for: <html data-app="OddDownloader">. Without it you get OddSnap. It works on a part of a page too. */', ":root {", "  color-scheme: light dark;"]
     out += [f"  --brand-{dash(k)}: {v};" for k, v in T["brand"].items()] + [f"  --{dash(k)}: {v};" for k, v in s["light"].items()]
     for group in ("font", "weight", "size", "space", "radius", "motion"):
         for k, v in s[group].items():

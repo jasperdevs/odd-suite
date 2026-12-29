@@ -20,19 +20,19 @@ The numbers are in [`tokens.json`](tokens.json) under `apps`. [`tokens.css`](tok
 | `faint` | pale fills, `soft` pointed at |
 | `band`, `raised`, `raisedOnBand` | grounds in the light, with a breath of the color |
 
-- **One app, one color.** On the site of OddPDFs nothing is blue. The color of another app shows up only in that app's own logo or card.
+- **One app, one color.** On the site of OddDownloader nothing is blue. The color of another app shows up only in that app's own logo or card.
 - **OddKeys is the one exception.** It is black and white like the keys of a piano, so it is nearly as black as OddSuite. Between the two only the hole makes the difference. No other app may be black.
 - White, black, and the greys are the same for all. No gradients. Shadow only under a picture on the color.
-- `#ff5a4f` is for one small detail, such as a recording dot in a picture. Not for buttons, and never two on a page. OddPDFs and OddConverter take white for it.
+- `#ff5a4f` is for one small detail, such as a recording dot in a picture. Not for buttons, and never two on a page. OddDownloader and OddConverter take white for it.
 - `python design/build.py --check` measures the contrast of every pair of text and ground above. All have 4.5.
 
 ## Say which app it is
 
 ```html
-<html data-app="OddPDFs">
+<html data-app="OddDownloader">
 ```
 
-That is all. Every name in `tokens.css` now has the shade of OddPDFs, light and dark. Without it you get OddSnap. It works on a part of a page too: OddSuite's site puts it on the card of each app.
+That is all. Every name in `tokens.css` now has the shade of OddDownloader, light and dark. Without it you get OddSnap. It works on a part of a page too: OddSuite's site puts it on the card of each app.
 
 If you copy OddSnap's style sheet, its names `--blue`, `--blue-over`, `--on-blue`, `--brand`, and `--faint` work as they are, in your color. In new rules write `--main`, `--main-over`, `--on-main`, `--name`, and `--behind`. Then look for blue that is typed in: `#0b2fb8`, `#08228a`, `#1b44d2`, `#5b7cf2`, `#8ea6ff`, `#c3d0ff`, also in pictures, `theme-color`, and the manifest.
 
@@ -78,4 +78,4 @@ The windows don't have the color of the app. They have the colors of the system,
 - **Contrast themes** of Windows replace every color, and there everything gets its outline of 1 back. Never paint over them.
 - The app's color appears only where the logo's tile does: the program's icon and the first start.
 
-Right: OddPDFs as a grey window with the person's green accent. Wrong: a red title bar, a red main button on a PC with a blue accent, a card with a border and a shadow.
+Right: OddDownloader as a grey window with the person's green accent. Wrong: a pink title bar, a pink main button on a PC with a blue accent, a card with a border and a shadow.

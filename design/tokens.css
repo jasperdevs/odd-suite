@@ -1,6 +1,6 @@
 /* Made from tokens.json by build.py. Do not change it here.
 
-   Say which app the site is for: <html data-app="OddPDFs">. Without it you get OddSnap. It works on a part of a page too. */
+   Say which app the site is for: <html data-app="OddDownloader">. Without it you get OddSnap. It works on a part of a page too. */
 :root {
   color-scheme: light dark;
   --brand-white: #ffffff;
@@ -90,46 +90,6 @@
   --behind: color-mix(in srgb, #c83f02 7.5%, transparent);
 }
 
-[data-app="OddPDFs"] {
-  --brand-color: #c2141b;
-  --brand-solid: #c2141b;
-  --brand-over: #91020d;
-  --brand-dark: #91020d;
-  --brand-light: #d6302e;
-  --brand-pale: #f1564d;
-  --brand-soft: #ff8b7f;
-  --brand-faint: #fec4bc;
-  --brand-on-soft: #77080d;
-  --main: #c2141b;
-  --main-over: #91020d;
-  --on-main: #ffffff;
-  --name: #c2141b;
-  --band: #fcf1ef;
-  --raised: #faf4f3;
-  --raised-on-band: #f7deda;
-  --behind: color-mix(in srgb, #c2141b 7.5%, transparent);
-}
-
-[data-app="OddClipboard"] {
-  --brand-color: #0a7d45;
-  --brand-solid: #0a7d45;
-  --brand-over: #015b30;
-  --brand-dark: #015b30;
-  --brand-light: #1e874f;
-  --brand-pale: #4da870;
-  --brand-soft: #7fc395;
-  --brand-faint: #bfddc7;
-  --brand-on-soft: #004825;
-  --main: #0a7d45;
-  --main-over: #015b30;
-  --on-main: #ffffff;
-  --name: #0a7d45;
-  --band: #f0f5f1;
-  --raised: #f4f6f5;
-  --raised-on-band: #dce8df;
-  --behind: color-mix(in srgb, #0a7d45 7.5%, transparent);
-}
-
 [data-app="OddUninstaller"] {
   --brand-color: #4b5563;
   --brand-solid: #4b5563;
@@ -148,26 +108,6 @@
   --raised: #f5f6f6;
   --raised-on-band: #e3e5e7;
   --behind: color-mix(in srgb, #4b5563 7.5%, transparent);
-}
-
-[data-app="OddExplorer"] {
-  --brand-color: #067a94;
-  --brand-solid: #067a94;
-  --brand-over: #02586c;
-  --brand-dark: #02586c;
-  --brand-light: #18819c;
-  --brand-pale: #479fb9;
-  --brand-soft: #7bbcd1;
-  --brand-faint: #bddae4;
-  --brand-on-soft: #004453;
-  --main: #067a94;
-  --main-over: #02586c;
-  --on-main: #ffffff;
-  --name: #067a94;
-  --band: #f1f6f8;
-  --raised: #f4f6f7;
-  --raised-on-band: #dbe7eb;
-  --behind: color-mix(in srgb, #067a94 7.5%, transparent);
 }
 
 [data-app="OddDownloader"] {
@@ -251,33 +191,12 @@
     --name: #ffffff;
     --behind: color-mix(in srgb, #f96e41 12%, transparent);
   }
-  [data-app="OddPDFs"] {
-    --main: #ff8b7f;
-    --main-over: #fec4bc;
-    --on-main: #77080d;
-    --name: #ffffff;
-    --behind: color-mix(in srgb, #f1564d 12%, transparent);
-  }
-  [data-app="OddClipboard"] {
-    --main: #7fc395;
-    --main-over: #bfddc7;
-    --on-main: #004825;
-    --name: #ffffff;
-    --behind: color-mix(in srgb, #4da870 12%, transparent);
-  }
   [data-app="OddUninstaller"] {
     --main: #a9b2be;
     --main-over: #d0d5da;
     --on-main: #343d49;
     --name: #ffffff;
     --behind: color-mix(in srgb, #8993a2 12%, transparent);
-  }
-  [data-app="OddExplorer"] {
-    --main: #7bbcd1;
-    --main-over: #bddae4;
-    --on-main: #004453;
-    --name: #ffffff;
-    --behind: color-mix(in srgb, #479fb9 12%, transparent);
   }
   [data-app="OddDownloader"] {
     --main: #fd83b5;

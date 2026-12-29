@@ -69,16 +69,15 @@ There is one sidebar, in Settings and in every main window that has pages. From 
 | 1. Logo without the tile, 40 x 36, name in 14 semibold, under it the version in 12: "v0.1.0" | first | second | first |
 | 2. Search | second, 32 high | first, 28 high, under the three buttons | second |
 | 3. The app's own pages, the main one first | 36 high | 32 | 38 |
-| 4. A line, then "Settings" and "About" | the same | the same | the same |
+| 4. A line, "Settings" in 12 and its pages, a line, "About" | the same | the same | the same |
 
 - **The search is always there and never moves.** In a main window it finds what the window is about, "Find an app" or "Find a download", and in Settings it finds settings. A page has no second search.
-- **Settings is one page here,** and its groups are tabs at the top of it, one seen at a time: "General", "Downloading", "Files", "Sites". They are not pages in the sidebar, and not one long page to scroll. What most people never change sits behind a row with an arrow. With fewer than ten settings there are no tabs. An app without a sidebar opens [Settings](#settings) as a window of its own, and there every group is a page.
+- **The settings are pages here too,** one for each group, under a small grey "Settings": "General", "Downloading", "Files", "Sites". It is the sidebar of OddSnap, so nobody scrolls past the others. What most people never change sits behind a row with an arrow. An app with fewer than ten settings has one page, "Settings". An app without a sidebar opens [Settings](#settings) as a window of its own, with the same pages.
 - **The version** has a "v" in front, everywhere.
 - **The page** beside it starts with its title in 28. What filters or sorts comes under that at the right, a quiet line such as "168 apps, 106.6 GB" at the left.
 - **Narrow**, under 760: the sidebar goes away and slides over the page from a menu button.
-- The places and folders of OddExplorer are its content, not pages. Its Settings have this sidebar like all others.
 
-Right: logo, search, pages, a line, Settings, About. Wrong: no search, Settings spread over three pages, a version without "v", an own order.
+Right: logo, search, pages, a line, the pages of the settings, a line, About. Wrong: no search, all settings on one long page, a version without "v", an own order.
 
 ## Settings
 
@@ -185,11 +184,8 @@ Ask only if all three are true. Everything else goes to Settings with a good def
 | App | First page | Second page |
 |---|---|---|
 | OddConverter | Show in the right-click menu | |
-| OddPDFs | Open PDFs with OddPDFs | |
 | OddUninstaller | Quiet uninstallers | |
 | OddDownloader | Save to, the helpers it needs | |
-| OddClipboard | Start when you sign in | Shortcut, then paste something |
-| OddExplorer | Which files it finds, start when you sign in | Shortcut, then find a file |
 
 A permission that a Mac or Linux needs is one more row on the page where it is used, with "Allow". Not here: updates, sounds, dark pages, your name, a history, the terminal, an account, an email, a donation.
 

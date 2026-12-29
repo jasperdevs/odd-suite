@@ -56,22 +56,19 @@ One word, two capitals. Each has its color, and [color.md](color.md) has the sha
 |---|---|---|
 | OddSnap | blue | `#0b2fb8` |
 | OddConverter | orange | `#d9480f` |
-| OddPDFs | red | `#c2141b` |
-| OddClipboard | green | `#0a7d45` |
 | OddUninstaller | slate | `#4b5563` |
-| OddExplorer | teal | `#067a94` |
 | OddDownloader | pink | `#c81e78` |
 | OddKeys | black | `#14171a` |
 | OddSuite, for all of them | black | `#15161a` |
 
-Gold, `#b87900`, and violet, `#6d28c9`, are taken by apps that [rest](resting/README.md).
+Red, `#c2141b`, green, `#0a7d45`, teal, `#067a94`, gold, `#b87900`, and violet, `#6d28c9`, are taken by apps that [rest](resting/README.md).
 
 ## Is it finished?
 
 Hold your work against this list. Every line is yes or no.
 
 **Logo**
-- [ ] `python design/logo/logo.py check your.svg --name OddPDFs` says "This logo passes"
+- [ ] `python design/logo/logo.py check your.svg --name OddDownloader` says "This logo passes"
 - [ ] At 16 px you still see rays and a hole
 - [ ] Beside the other logos (`logo.py compare`) it is as heavy as they are
 

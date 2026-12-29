@@ -244,7 +244,7 @@ def side(s, h, items, chosen=0, search="Find a letter", version="v1.0.0"):
     return g
 
 
-GOOD = ("Letters", "Drafts", "Archive", None, "Settings", "About")
+GOOD = ("Letters", "Drafts", "Archive", None, "General", "Sending", None, "About")
 
 
 def main_window(s, w, h, inside, **more):
@@ -263,7 +263,7 @@ def sidebar():
         return g
     b = label(60, 38, "Windows, and Linux in the same order", True) + at(60, 60, main_window("windows", W, H, letters(244), items=GOOD) + across(0, 220, H + 14, "220", False) + down(72, 104, -12, "32", True) + down(116, 152, W + 12, "36"))
     b += label(780, 38, "On a Mac the search comes first", True) + at(780, 60, main_window("mac", W, H, letters(256, 0.55, 40), items=GOOD) + across(0, 232, H + 14, "232", False))
-    b += label(60, 528, "No search, and Settings is spread over the sidebar", False) + at(60, 550, main_window("windows", W, 340, letters(244), items=("Letters", None, "General", "Files", "Sending", None, "About"), search=None))
+    b += label(60, 528, "No search, and no lines between the parts", False) + at(60, 550, main_window("windows", W, 340, letters(244), items=("Letters", "General", "Files", "Sending", "About"), search=None))
     b += label(780, 528, "The search is on the page, the version has no v", False) + at(780, 550, main_window("windows", W, 340, letters(244) + box(320, 88, 120, 32, c["control"], 4) + word(334, 109, "Find", 14, c["textSecondary"]), items=("Letters", "Drafts", "Settings", "Archive", "About"), search=None, version="1.0.0"))
     save("windows-sidebar.svg", 1450, 930, b)
 
