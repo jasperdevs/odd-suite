@@ -207,14 +207,14 @@
     "source": "https://github.com/jasperdevs/odd-viewer",
     "site": "https://jasperdevs.github.io/odd-viewer/",
     "open": null,
-    "version": "0.1.0",
-    "date": "2026-12-29",
+    "version": "0.1.1",
+    "date": "2026-12-31",
     "files": [
       {
         "system": "windows",
         "chip": "x64",
-        "url": "https://github.com/jasperdevs/odd-viewer/releases/download/v0.1.0/App-OddViewer-Setup-x64.exe",
-        "mb": 65.8
+        "url": "https://github.com/jasperdevs/odd-viewer/releases/download/v0.1.1/App-OddViewer-Setup-x64.exe",
+        "mb": 39.8
       }
     ],
     "speed": [
@@ -230,6 +230,6 @@
         "source": "https://github.com/jasperdevs/odd-viewer/blob/HEAD/docs-internal/SPEED.md"
       }
     ],
-    "stars": 0
+    "stars": 1
   }
 ]
